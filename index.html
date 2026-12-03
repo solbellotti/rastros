@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rastros</title>
+<meta name="description" content="Rastros — Que queden rastros de la memoria, en tu memoria.">
+<!-- Adobe Fonts: Seismic Latin Variable + Calling Code -->
+<link rel="stylesheet" href="https://use.typekit.net/pcq1izl.css">
+<!-- Google Fonts usadas en el Figma: DM Mono y Darker Grotesque -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Darker+Grotesque:wght@600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/inicio.css">
+<link rel="stylesheet" href="css/pantallas.css">
+<link rel="stylesheet" href="css/secciones.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= INICIO ================= -->
+  <section class="screen st-c" id="s-inicio" data-route="inicio">
+    <div class="noise"></div>
+    <div id="h-scroll"><div id="canvas"><div id="lienzo"></div></div></div>
+
+    <p class="abs s-semi" id="titulo">Que queden rastros de la memoria, en tu memoria.</p>
+    <button id="empezar" aria-label="empezar"><span class="glow"></span><span class="txt"><span class="s-semi">e</span><span class="s-semi-a">m</span><span class="s-semi">pezar</span></span></button>
+
+    <div class="ui-tardia s">
+      <div class="cat" id="cat-tema" data-cat="tema" style="left:477.09px;width:70.79px;--c:#000"><span class="box"></span><span class="t cc" style="left:14.1px">Tema</span></div>
+      <div class="cat" id="cat-tiempo" data-cat="tiempo" style="left:591.09px;width:83.3px;--c:#8594ff"><span class="box"></span><span class="t cc" style="left:8.7px">Tiempo</span></div>
+      <div class="cat" id="cat-valores" data-cat="valores" style="left:704.09px;width:98.01px;--c:#00855d"><span class="box"></span><span class="t cc" style="left:11.8px">Valores</span></div>
+      <div class="cat dash" id="cat-territorio" data-cat="territorio" style="left:834.09px;width:128.83px;--c:#000"><svg width="128.83" height="32.06"><rect x=".73" y=".73" width="127.37" height="30.6"/></svg><span class="box"></span><span class="t cc" style="left:11.1px">Territorio</span></div>
+
+      <div class="lista" id="lista-territorio" style="width:389px">
+        <span class="item" data-item="bajotierra" style="left:0">Bajo tierra</span>
+        <span class="item" data-item="rio" style="left:142px">El Río como protagonista</span>
+      </div>
+      <div class="lista" id="lista-tema" style="width:1198px">
+        <span class="item" data-item="llegados" style="left:0">Ciudad de los llegados</span>
+        <span class="item" data-item="ayudaron" style="left:265px">Los que ayudaron</span>
+        <span class="item" data-item="persecucion" style="left:476px">Persecución</span>
+        <span class="item" data-item="comunidad" style="left:634px">Comunidad Judía</span>
+        <span class="item" data-item="justicia_pendiente" style="left:844px">Justicia pendiente</span>
+        <span class="item" data-item="mitos" style="left:1061px">Mitos globales</span>
+      </div>
+      <div class="lista" id="lista-tiempo" style="width:922px">
+        <span class="item" data-item="dictadura" style="left:0">La ciudad durante la dictadura</span>
+        <span class="item" data-item="democracia" style="left:332px">La democracia</span>
+        <span class="item" data-item="rock" style="left:513px">El rock</span>
+        <span class="item" data-item="amia" style="left:624px">Amia</span>
+        <span class="item" data-item="evitar" style="left:719px">Lo que se pudo evitar</span>
+      </div>
+      <div class="lista" id="lista-valores" style="width:330px">
+        <span class="item" data-item="justicia" style="left:0">Justicia</span>
+        <span class="item" data-item="vinculos" style="left:115px">Vínculos</span>
+        <span class="item" data-item="identidad" style="left:238px">Identidad</span>
+      </div>
+    </div>
+    <div class="ui-tardia" id="minimapa"><div id="ventana"></div></div>
+  </section>
+
+  <!-- ================= MAPA ================= -->
+  <section class="screen" id="s-mapa" data-route="mapa" style="height:1024px">
+    <div class="mp-capa mp-glow"><img src="mapa/glow.webp" alt="" style="left:282.17px;top:112.63px;width:965.58px;height:911.37px"></div>
+    <div class="mp-capa mp-barrios"><img src="mapa/barrios.webp" alt="" style="left:340.43px;top:182.12px;width:821.68px;height:793.53px"></div>
+    <svg class="mp-capa mp-con" viewBox="0 0 1440 1024" width="1440" height="1024" aria-hidden="true"><defs><filter id="mpblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.526"/></filter><mask id="mk0" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 474.6,832.4 C 506.3,757.9 510.4,751.7 463.4,625.1 C 416.4,498.4 393.4,385.2 445,326.7 C 496.6,268.3 514.7,224 559.4,197 C 604.1,170 642.3,221.4 690.2,248.1 C 851.5,338.1 886.3,659.8 951.7,642.4 C 1017.1,625.1 992.6,570.9 1038.5,564.8 C 1084.5,558.7 1125.4,754.8 1084.5,771.2" pathLength="1" style="--i:0"/></mask><mask id="mk1" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 953.8,644.2 C 969.1,604 925.7,584.1 912,574.5 C 898.2,565 700.2,254.6 690.2,247.4 C 680.3,240.2 522.7,361.7 444.6,325.9" pathLength="1" style="--i:1"/></mask><mask id="mk2" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 559.6,853.4 C 648.4,665.9 759.6,638.9 857.8,623.7 C 886.1,619.4 842.9,578.1 872,552 C 901.2,525.8 876.5,489.2 882.5,466 C 888.5,442.9 1049.2,516.1 1088.8,563.9 C 1128.4,611.8 1179.3,762.7 1112.3,864.7" pathLength="1" style="--i:2"/></mask><mask id="mk3" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 882.9,715.1 C 882.9,715.1 885.4,684.1 866.1,674.4 C 846.8,664.7 824.5,588.3 843,521.1" pathLength="1" style="--i:3"/></mask><mask id="mk4" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 881,713 C 888.7,704.2 900.5,702.1 900.6,690.5 C 900.7,674.2 877.3,680.5 862.7,673.1 C 678.9,580.8 584,453.4 548.1,250.9" pathLength="1" style="--i:4"/></mask><mask id="mk5" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 926,668.5 C 929.2,653.3 926,650.1 906.4,643.8 C 886.7,637.4 906.4,615.4 900.6,615.4 C 894.9,615.4 675.8,385.6 658.6,241.6" pathLength="1" style="--i:5"/></mask><mask id="mk6" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 443.9,327.4 C 443.9,327.4 501.3,267.8 549.3,250.9 C 590.1,236.5 617,232.7 659.6,240.3 C 671.6,242.4 678.2,244.1 689.7,248" pathLength="1" style="--i:6"/></mask><mask id="mk7" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 865.8,676.3 C 877.1,656.4 853.7,621.1 856.7,622.5 C 859.7,623.9 898.7,612.3 900.6,614.8 C 902.4,617.4 901.8,634.9 907.5,645.9 C 912.6,655.7 925.8,656.3 925.9,667.3 C 925.9,680.3 909.6,679.5 900.6,688.8 C 892.5,697.2 889.1,702.8 881.8,711.8" pathLength="1" style="--i:7"/></mask><mask id="mk8" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 872.5,548.3 C 879.7,571.6 908.2,560.5 911.4,574.4 C 914.7,588.3 955.3,748.3 1007.3,703.9 C 1059.4,659.4 1057.2,686.2 1059.8,688.4" pathLength="1" style="--i:8"/></mask><mask id="mk9" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 1112.5,864.3 C 1071.7,802.3 1010.7,779.7 1008.1,705.5 C 1007.4,687.2 997.3,669.1 1012.4,658.8 C 1030.6,646.4 1065,676.5 1059.5,689.6" pathLength="1" style="--i:9"/></mask><mask id="mk10" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 992.2,558.5 C 1005,572.3 1017.2,567.5 1036.4,564.6 C 1055.6,561.7 1067.3,564.6 1087.1,564.6" pathLength="1" style="--i:10"/></mask><mask id="mk11" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 873.3,548.9 C 861,538.6 847.4,537.5 841.8,522.5 C 832,496.4 876.5,492.6 885.5,466.2 C 894.6,439.8 845.4,417.1 831.2,441.1" pathLength="1" style="--i:11"/></mask><mask id="mk12" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 1113.1,864.4 C 1113.1,864.4 1124.9,587.9 1087.7,565.3 C 1050.4,542.6 1037.4,565.3 1037.4,565.3 C 1037.4,565.3 708.5,205.5 690.4,248.1 C 672.4,290.7 657.5,240.7 657.5,240.7" pathLength="1" style="--i:12"/></mask><mask id="mk13" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 829.8,440.8 C 912.3,440.8 1066.8,474.4 1086.8,564 C 1106.8,653.6 1086,662.5 1060.6,690.7 C 1035.3,718.9 982.4,759.7 858.4,619.3" pathLength="1" style="--i:13"/></mask><mask id="mk14" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 445.2,327.3 C 445.2,327.3 730.1,440.3 829.9,441.5 C 929.8,442.8 1002.6,555.7 994,559.6 C 985.3,563.4 897.6,613.7 902.3,616.4 C 907,619.1 908.3,633.4 909.1,644.8 C 910.9,673.7 877.3,671.9 881.7,713.8" pathLength="1" style="--i:14"/></mask><mask id="mk15" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 561.7,197 C 536.1,209 526,232.1 549.2,251.5 C 572.5,270.9 473.1,785 459.9,803.8 C 453.6,812.8 442.4,842 472.2,832.5 C 576.9,734.8 823.9,419.9 831.7,441.1 C 846.5,481.7 985.6,552.2 992.9,557.7 C 1000.1,563.1 890.2,574.1 910.2,577.5 C 930.2,580.9 978.3,620.8 1012.7,658.5 C 1047.5,696.6 1056.5,726 1084.6,769.2" pathLength="1" style="--i:15"/></mask><mask id="mk16" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 995.4,560.8 C 968.4,602.5 965.3,698.1 926.2,667.5 C 917.6,660.8 913.4,655.6 908.5,645.9 C 902.5,633.8 900.2,661.2 902.2,612 C 904.2,562.8 866.1,497.5 831,440.5 C 795.9,383.4 442.7,327.7 442.7,327.7 C 442.7,327.7 591.3,297 657.5,241.6" pathLength="1" style="--i:16"/></mask><mask id="mk17" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 993.1,561.1 C 986.6,570 905.8,636.8 907.7,643.8 C 909.6,650.7 933.2,631.6 927.5,667.8 C 921.9,704.1 334.7,298.8 549.4,247.9 C 591.1,238 614.6,289.8 659.1,241.2" pathLength="1" style="--i:17"/></mask><mask id="mk18" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 559.2,851.4 C 594.6,782 485.5,621.8 463.3,621.8 C 441.2,621.8 882.9,459.4 883.9,465.7 C 885,472.1 831.6,498 842.3,523.7 C 848.4,538.4 866.4,535.2 874.3,549 C 888.3,573.6 865.1,592.2 859.2,619.9" pathLength="1" style="--i:18"/></mask><mask id="mk19" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 1112.8,863.3 C 971.1,875.1 467.9,605.4 465.4,624.1 C 462.9,642.7 567.3,822.9 558.6,852.7 C 549.9,882.5 843.5,682.2 859.3,624.1" pathLength="1" style="--i:19"/></mask><mask id="mk20" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 444.6,329.1 C 468.9,439.7 473.4,511 463.2,623.8 C 452.9,736.6 493.1,769.8 557.7,852" pathLength="1" style="--i:20"/></mask><mask id="mk21" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 864.7,673.8 C 859.9,645.6 889.2,600.5 900.8,616 C 912.4,631.4 908.1,634.2 903.4,645.6 C 898.6,657 911.3,663.8 926.1,668.5 C 940.8,673.1 1061.9,764.6 1085.1,771.5 C 1108.4,778.4 586.6,1042.1 473.6,830.5 C 467.4,818.8 484.6,808.5 459.2,799.8 C 433.9,791.2 408.8,364.6 443.5,327.1 C 478.2,289.7 528.2,296.8 549.3,250.3 C 558,231.1 535.4,199 561.1,197.5 C 586.9,196.1 658,251.7 658,242 C 658,232.2 711.3,202.8 691.4,249.8" pathLength="1" style="--i:21"/></mask><mask id="mk22" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 555.4,852.9 C 838.8,947.5 1140.3,897.6 1112.1,865.9 C 1084,834.2 1005.1,569.7 993,559.7 C 980.9,549.7 919.5,590 901.2,615.4 C 882.8,640.8 892.4,667.6 898.8,690.7 C 905.3,713.7 879.9,711.9 879.9,711.9" pathLength="1" style="--i:22"/></mask><mask id="mk23" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1024"><path class="mk" d="M 830.1,441 C 830.1,441 873.9,445.3 882.2,466.4 C 892.4,492.4 858.5,514.7 840.7,524.7 C 822.9,534.8 792.5,570.5 873.5,547.8 C 954.5,525.2 987,633.4 1012.4,658.9 C 1037.9,684.3 1053.6,685.4 1060.5,689.8 C 1067.4,694.2 1040.2,740.4 1008.3,705.8" pathLength="1" style="--i:23"/></mask></defs><g class="cx-g" filter="url(#mpblur)" fill="none"><path class="cx" data-cat="tiempo" d="M 474.6,832.4 C 506.3,757.9 510.4,751.7 463.4,625.1 C 416.4,498.4 393.4,385.2 445,326.7 C 496.6,268.3 514.7,224 559.4,197 C 604.1,170 642.3,221.4 690.2,248.1 C 851.5,338.1 886.3,659.8 951.7,642.4 C 1017.1,625.1 992.6,570.9 1038.5,564.8 C 1084.5,558.7 1125.4,754.8 1084.5,771.2" stroke="#8594ff" stroke-opacity="1" stroke-width="0.436" mask="url(#mk0)"/><path class="cx" data-cat="tiempo" d="M 953.8,644.2 C 969.1,604 925.7,584.1 912,574.5 C 898.2,565 700.2,254.6 690.2,247.4 C 680.3,240.2 522.7,361.7 444.6,325.9" stroke="#8594ff" stroke-opacity="1" stroke-width="0.436" mask="url(#mk1)"/><path class="cx" data-cat="tiempo" d="M 559.6,853.4 C 648.4,665.9 759.6,638.9 857.8,623.7 C 886.1,619.4 842.9,578.1 872,552 C 901.2,525.8 876.5,489.2 882.5,466 C 888.5,442.9 1049.2,516.1 1088.8,563.9 C 1128.4,611.8 1179.3,762.7 1112.3,864.7" stroke="#8594ff" stroke-opacity="1" stroke-width="0.436" mask="url(#mk2)"/><path class="cx" data-cat="tiempo" d="M 882.9,715.1 C 882.9,715.1 885.4,684.1 866.1,674.4 C 846.8,664.7 824.5,588.3 843,521.1" stroke="#8594ff" stroke-opacity="1" stroke-width="0.436" mask="url(#mk3)"/><path class="cx" data-cat="tiempo" d="M 881,713 C 888.7,704.2 900.5,702.1 900.6,690.5 C 900.7,674.2 877.3,680.5 862.7,673.1 C 678.9,580.8 584,453.4 548.1,250.9" stroke="#8594ff" stroke-opacity="1" stroke-width="0.436" mask="url(#mk4)"/><path class="cx" data-cat="tiempo" d="M 926,668.5 C 929.2,653.3 926,650.1 906.4,643.8 C 886.7,637.4 906.4,615.4 900.6,615.4 C 894.9,615.4 675.8,385.6 658.6,241.6" stroke="#8594ff" stroke-opacity="1" stroke-width="0.436" mask="url(#mk5)"/><path class="cx" data-cat="territorio" d="M 443.9,327.4 C 443.9,327.4 501.3,267.8 549.3,250.9 C 590.1,236.5 617,232.7 659.6,240.3 C 671.6,242.4 678.2,244.1 689.7,248" stroke="#000" stroke-opacity="0.55" stroke-width="0.436" stroke-dasharray="5.23 5.23" mask="url(#mk6)"/><path class="cx" data-cat="territorio" d="M 865.8,676.3 C 877.1,656.4 853.7,621.1 856.7,622.5 C 859.7,623.9 898.7,612.3 900.6,614.8 C 902.4,617.4 901.8,634.9 907.5,645.9 C 912.6,655.7 925.8,656.3 925.9,667.3 C 925.9,680.3 909.6,679.5 900.6,688.8 C 892.5,697.2 889.1,702.8 881.8,711.8" stroke="#000" stroke-opacity="0.55" stroke-width="0.436" stroke-dasharray="5.23 5.23" mask="url(#mk7)"/><path class="cx" data-cat="tiempo" d="M 872.5,548.3 C 879.7,571.6 908.2,560.5 911.4,574.4 C 914.7,588.3 955.3,748.3 1007.3,703.9 C 1059.4,659.4 1057.2,686.2 1059.8,688.4" stroke="#000" stroke-opacity="0.55" stroke-width="0.436" mask="url(#mk8)"/><path class="cx" data-cat="territorio" d="M 1112.5,864.3 C 1071.7,802.3 1010.7,779.7 1008.1,705.5 C 1007.4,687.2 997.3,669.1 1012.4,658.8 C 1030.6,646.4 1065,676.5 1059.5,689.6" stroke="#000" stroke-opacity="0.55" stroke-width="0.436" stroke-dasharray="5.23 5.23" mask="url(#mk9)"/><path class="cx" data-cat="territorio" d="M 992.2,558.5 C 1005,572.3 1017.2,567.5 1036.4,564.6 C 1055.6,561.7 1067.3,564.6 1087.1,564.6" stroke="#000" stroke-opacity="0.55" stroke-width="0.436" stroke-dasharray="5.23 5.23" mask="url(#mk10)"/><path class="cx" data-cat="territorio" d="M 873.3,548.9 C 861,538.6 847.4,537.5 841.8,522.5 C 832,496.4 876.5,492.6 885.5,466.2 C 894.6,439.8 845.4,417.1 831.2,441.1" stroke="#000" stroke-opacity="0.55" stroke-width="0.436" stroke-dasharray="5.23 5.23" mask="url(#mk11)"/><path class="cx" data-cat="territorio" d="M 1113.1,864.4 C 1113.1,864.4 1124.9,587.9 1087.7,565.3 C 1050.4,542.6 1037.4,565.3 1037.4,565.3 C 1037.4,565.3 708.5,205.5 690.4,248.1 C 672.4,290.7 657.5,240.7 657.5,240.7" stroke="#000" stroke-opacity="0.55" stroke-width="0.436" stroke-dasharray="5.23 5.23" mask="url(#mk12)"/><path class="cx" data-cat="tema" d="M 829.8,440.8 C 912.3,440.8 1066.8,474.4 1086.8,564 C 1106.8,653.6 1086,662.5 1060.6,690.7 C 1035.3,718.9 982.4,759.7 858.4,619.3" stroke="#8a8a8a" stroke-opacity="1" stroke-width="0.436" mask="url(#mk13)"/><path class="cx" data-cat="tema" d="M 445.2,327.3 C 445.2,327.3 730.1,440.3 829.9,441.5 C 929.8,442.8 1002.6,555.7 994,559.6 C 985.3,563.4 897.6,613.7 902.3,616.4 C 907,619.1 908.3,633.4 909.1,644.8 C 910.9,673.7 877.3,671.9 881.7,713.8" stroke="#8a8a8a" stroke-opacity="1" stroke-width="0.436" mask="url(#mk14)"/><path class="cx" data-cat="tema" d="M 561.7,197 C 536.1,209 526,232.1 549.2,251.5 C 572.5,270.9 473.1,785 459.9,803.8 C 453.6,812.8 442.4,842 472.2,832.5 C 576.9,734.8 823.9,419.9 831.7,441.1 C 846.5,481.7 985.6,552.2 992.9,557.7 C 1000.1,563.1 890.2,574.1 910.2,577.5 C 930.2,580.9 978.3,620.8 1012.7,658.5 C 1047.5,696.6 1056.5,726 1084.6,769.2" stroke="#8a8a8a" stroke-opacity="1" stroke-width="0.436" mask="url(#mk15)"/><path class="cx" data-cat="tema" d="M 995.4,560.8 C 968.4,602.5 965.3,698.1 926.2,667.5 C 917.6,660.8 913.4,655.6 908.5,645.9 C 902.5,633.8 900.2,661.2 902.2,612 C 904.2,562.8 866.1,497.5 831,440.5 C 795.9,383.4 442.7,327.7 442.7,327.7 C 442.7,327.7 591.3,297 657.5,241.6" stroke="#8a8a8a" stroke-opacity="1" stroke-width="0.436" mask="url(#mk16)"/><path class="cx" data-cat="tema" d="M 993.1,561.1 C 986.6,570 905.8,636.8 907.7,643.8 C 909.6,650.7 933.2,631.6 927.5,667.8 C 921.9,704.1 334.7,298.8 549.4,247.9 C 591.1,238 614.6,289.8 659.1,241.2" stroke="#8a8a8a" stroke-opacity="1" stroke-width="0.436" mask="url(#mk17)"/><path class="cx" data-cat="tema" d="M 559.2,851.4 C 594.6,782 485.5,621.8 463.3,621.8 C 441.2,621.8 882.9,459.4 883.9,465.7 C 885,472.1 831.6,498 842.3,523.7 C 848.4,538.4 866.4,535.2 874.3,549 C 888.3,573.6 865.1,592.2 859.2,619.9" stroke="#8a8a8a" stroke-opacity="1" stroke-width="0.436" mask="url(#mk18)"/><path class="cx" data-cat="tema" d="M 1112.8,863.3 C 971.1,875.1 467.9,605.4 465.4,624.1 C 462.9,642.7 567.3,822.9 558.6,852.7 C 549.9,882.5 843.5,682.2 859.3,624.1" stroke="#8a8a8a" stroke-opacity="1" stroke-width="0.436" mask="url(#mk19)"/><path class="cx" data-cat="tema" d="M 444.6,329.1 C 468.9,439.7 473.4,511 463.2,623.8 C 452.9,736.6 493.1,769.8 557.7,852" stroke="#8a8a8a" stroke-opacity="1" stroke-width="0.436" mask="url(#mk20)"/><path class="cx" data-cat="valores" d="M 864.7,673.8 C 859.9,645.6 889.2,600.5 900.8,616 C 912.4,631.4 908.1,634.2 903.4,645.6 C 898.6,657 911.3,663.8 926.1,668.5 C 940.8,673.1 1061.9,764.6 1085.1,771.5 C 1108.4,778.4 586.6,1042.1 473.6,830.5 C 467.4,818.8 484.6,808.5 459.2,799.8 C 433.9,791.2 408.8,364.6 443.5,327.1 C 478.2,289.7 528.2,296.8 549.3,250.3 C 558,231.1 535.4,199 561.1,197.5 C 586.9,196.1 658,251.7 658,242 C 658,232.2 711.3,202.8 691.4,249.8" stroke="#00855d" stroke-opacity="1" stroke-width="0.436" stroke-dasharray="1.74 2.62" mask="url(#mk21)"/><path class="cx" data-cat="valores" d="M 555.4,852.9 C 838.8,947.5 1140.3,897.6 1112.1,865.9 C 1084,834.2 1005.1,569.7 993,559.7 C 980.9,549.7 919.5,590 901.2,615.4 C 882.8,640.8 892.4,667.6 898.8,690.7 C 905.3,713.7 879.9,711.9 879.9,711.9" stroke="#00855d" stroke-opacity="1" stroke-width="0.436" stroke-dasharray="1.74 2.62" mask="url(#mk22)"/><path class="cx" data-cat="valores" d="M 830.1,441 C 830.1,441 873.9,445.3 882.2,466.4 C 892.4,492.4 858.5,514.7 840.7,524.7 C 822.9,534.8 792.5,570.5 873.5,547.8 C 954.5,525.2 987,633.4 1012.4,658.9 C 1037.9,684.3 1053.6,685.4 1060.5,689.8 C 1067.4,694.2 1040.2,740.4 1008.3,705.8" stroke="#00855d" stroke-opacity="1" stroke-width="0.436" stroke-dasharray="1.74 2.62" mask="url(#mk23)"/></g><g class="pulsos" fill="none" stroke-linecap="round"><path d="M 474.6,832.4 C 506.3,757.9 510.4,751.7 463.4,625.1 C 416.4,498.4 393.4,385.2 445,326.7 C 496.6,268.3 514.7,224 559.4,197 C 604.1,170 642.3,221.4 690.2,248.1 C 851.5,338.1 886.3,659.8 951.7,642.4 C 1017.1,625.1 992.6,570.9 1038.5,564.8 C 1084.5,558.7 1125.4,754.8 1084.5,771.2" pathLength="1" stroke="#f6e7a1" style="--i:0;--t:7s"/><path d="M 953.8,644.2 C 969.1,604 925.7,584.1 912,574.5 C 898.2,565 700.2,254.6 690.2,247.4 C 680.3,240.2 522.7,361.7 444.6,325.9" pathLength="1" stroke="#f6e7a1" style="--i:1;--t:8s"/><path d="M 559.6,853.4 C 648.4,665.9 759.6,638.9 857.8,623.7 C 886.1,619.4 842.9,578.1 872,552 C 901.2,525.8 876.5,489.2 882.5,466 C 888.5,442.9 1049.2,516.1 1088.8,563.9 C 1128.4,611.8 1179.3,762.7 1112.3,864.7" pathLength="1" stroke="#f6e7a1" style="--i:2;--t:9s"/><path d="M 882.9,715.1 C 882.9,715.1 885.4,684.1 866.1,674.4 C 846.8,664.7 824.5,588.3 843,521.1" pathLength="1" stroke="#f6e7a1" style="--i:3;--t:10s"/><path d="M 881,713 C 888.7,704.2 900.5,702.1 900.6,690.5 C 900.7,674.2 877.3,680.5 862.7,673.1 C 678.9,580.8 584,453.4 548.1,250.9" pathLength="1" stroke="#f6e7a1" style="--i:4;--t:11s"/><path d="M 926,668.5 C 929.2,653.3 926,650.1 906.4,643.8 C 886.7,637.4 906.4,615.4 900.6,615.4 C 894.9,615.4 675.8,385.6 658.6,241.6" pathLength="1" stroke="#f6e7a1" style="--i:5;--t:12s"/><path d="M 443.9,327.4 C 443.9,327.4 501.3,267.8 549.3,250.9 C 590.1,236.5 617,232.7 659.6,240.3 C 671.6,242.4 678.2,244.1 689.7,248" pathLength="1" stroke="#f6e7a1" style="--i:6;--t:7s"/><path d="M 865.8,676.3 C 877.1,656.4 853.7,621.1 856.7,622.5 C 859.7,623.9 898.7,612.3 900.6,614.8 C 902.4,617.4 901.8,634.9 907.5,645.9 C 912.6,655.7 925.8,656.3 925.9,667.3 C 925.9,680.3 909.6,679.5 900.6,688.8 C 892.5,697.2 889.1,702.8 881.8,711.8" pathLength="1" stroke="#f6e7a1" style="--i:7;--t:8s"/><path d="M 872.5,548.3 C 879.7,571.6 908.2,560.5 911.4,574.4 C 914.7,588.3 955.3,748.3 1007.3,703.9 C 1059.4,659.4 1057.2,686.2 1059.8,688.4" pathLength="1" stroke="#f6e7a1" style="--i:8;--t:9s"/><path d="M 1112.5,864.3 C 1071.7,802.3 1010.7,779.7 1008.1,705.5 C 1007.4,687.2 997.3,669.1 1012.4,658.8 C 1030.6,646.4 1065,676.5 1059.5,689.6" pathLength="1" stroke="#f6e7a1" style="--i:9;--t:10s"/><path d="M 992.2,558.5 C 1005,572.3 1017.2,567.5 1036.4,564.6 C 1055.6,561.7 1067.3,564.6 1087.1,564.6" pathLength="1" stroke="#f6e7a1" style="--i:10;--t:11s"/><path d="M 873.3,548.9 C 861,538.6 847.4,537.5 841.8,522.5 C 832,496.4 876.5,492.6 885.5,466.2 C 894.6,439.8 845.4,417.1 831.2,441.1" pathLength="1" stroke="#f6e7a1" style="--i:11;--t:12s"/><path d="M 1113.1,864.4 C 1113.1,864.4 1124.9,587.9 1087.7,565.3 C 1050.4,542.6 1037.4,565.3 1037.4,565.3 C 1037.4,565.3 708.5,205.5 690.4,248.1 C 672.4,290.7 657.5,240.7 657.5,240.7" pathLength="1" stroke="#f6e7a1" style="--i:12;--t:7s"/><path d="M 829.8,440.8 C 912.3,440.8 1066.8,474.4 1086.8,564 C 1106.8,653.6 1086,662.5 1060.6,690.7 C 1035.3,718.9 982.4,759.7 858.4,619.3" pathLength="1" stroke="#f6e7a1" style="--i:13;--t:8s"/><path d="M 445.2,327.3 C 445.2,327.3 730.1,440.3 829.9,441.5 C 929.8,442.8 1002.6,555.7 994,559.6 C 985.3,563.4 897.6,613.7 902.3,616.4 C 907,619.1 908.3,633.4 909.1,644.8 C 910.9,673.7 877.3,671.9 881.7,713.8" pathLength="1" stroke="#f6e7a1" style="--i:14;--t:9s"/><path d="M 561.7,197 C 536.1,209 526,232.1 549.2,251.5 C 572.5,270.9 473.1,785 459.9,803.8 C 453.6,812.8 442.4,842 472.2,832.5 C 576.9,734.8 823.9,419.9 831.7,441.1 C 846.5,481.7 985.6,552.2 992.9,557.7 C 1000.1,563.1 890.2,574.1 910.2,577.5 C 930.2,580.9 978.3,620.8 1012.7,658.5 C 1047.5,696.6 1056.5,726 1084.6,769.2" pathLength="1" stroke="#f6e7a1" style="--i:15;--t:10s"/><path d="M 995.4,560.8 C 968.4,602.5 965.3,698.1 926.2,667.5 C 917.6,660.8 913.4,655.6 908.5,645.9 C 902.5,633.8 900.2,661.2 902.2,612 C 904.2,562.8 866.1,497.5 831,440.5 C 795.9,383.4 442.7,327.7 442.7,327.7 C 442.7,327.7 591.3,297 657.5,241.6" pathLength="1" stroke="#f6e7a1" style="--i:16;--t:11s"/><path d="M 993.1,561.1 C 986.6,570 905.8,636.8 907.7,643.8 C 909.6,650.7 933.2,631.6 927.5,667.8 C 921.9,704.1 334.7,298.8 549.4,247.9 C 591.1,238 614.6,289.8 659.1,241.2" pathLength="1" stroke="#f6e7a1" style="--i:17;--t:12s"/><path d="M 559.2,851.4 C 594.6,782 485.5,621.8 463.3,621.8 C 441.2,621.8 882.9,459.4 883.9,465.7 C 885,472.1 831.6,498 842.3,523.7 C 848.4,538.4 866.4,535.2 874.3,549 C 888.3,573.6 865.1,592.2 859.2,619.9" pathLength="1" stroke="#f6e7a1" style="--i:18;--t:7s"/><path d="M 1112.8,863.3 C 971.1,875.1 467.9,605.4 465.4,624.1 C 462.9,642.7 567.3,822.9 558.6,852.7 C 549.9,882.5 843.5,682.2 859.3,624.1" pathLength="1" stroke="#f6e7a1" style="--i:19;--t:8s"/><path d="M 444.6,329.1 C 468.9,439.7 473.4,511 463.2,623.8 C 452.9,736.6 493.1,769.8 557.7,852" pathLength="1" stroke="#f6e7a1" style="--i:20;--t:9s"/><path d="M 864.7,673.8 C 859.9,645.6 889.2,600.5 900.8,616 C 912.4,631.4 908.1,634.2 903.4,645.6 C 898.6,657 911.3,663.8 926.1,668.5 C 940.8,673.1 1061.9,764.6 1085.1,771.5 C 1108.4,778.4 586.6,1042.1 473.6,830.5 C 467.4,818.8 484.6,808.5 459.2,799.8 C 433.9,791.2 408.8,364.6 443.5,327.1 C 478.2,289.7 528.2,296.8 549.3,250.3 C 558,231.1 535.4,199 561.1,197.5 C 586.9,196.1 658,251.7 658,242 C 658,232.2 711.3,202.8 691.4,249.8" pathLength="1" stroke="#f6e7a1" style="--i:21;--t:10s"/><path d="M 555.4,852.9 C 838.8,947.5 1140.3,897.6 1112.1,865.9 C 1084,834.2 1005.1,569.7 993,559.7 C 980.9,549.7 919.5,590 901.2,615.4 C 882.8,640.8 892.4,667.6 898.8,690.7 C 905.3,713.7 879.9,711.9 879.9,711.9" pathLength="1" stroke="#f6e7a1" style="--i:22;--t:11s"/><path d="M 830.1,441 C 830.1,441 873.9,445.3 882.2,466.4 C 892.4,492.4 858.5,514.7 840.7,524.7 C 822.9,534.8 792.5,570.5 873.5,547.8 C 954.5,525.2 987,633.4 1012.4,658.9 C 1037.9,684.3 1053.6,685.4 1060.5,689.8 C 1067.4,694.2 1040.2,740.4 1008.3,705.8" pathLength="1" stroke="#f6e7a1" style="--i:23;--t:12s"/></g></svg>
+    <div class="mp-capa mp-puntos"><img src="mapa/puntos.webp" alt="" style="left:430.01px;top:182.42px;width:701.29px;height:693.88px"></div>
+    <svg class="mp-capa mp-brotes" viewBox="0 0 1440 1024" width="1440" height="1024" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="0.872"><path d="M 565.6,196.4 C 565.6,182.1 565.6,185.5 565.6,172.8 C 565.6,160.2 574.3,165.5 580,160.2 C 586.1,154.5 580.9,142.3 589.2,142.3 C 690.8,142.3 727.5,142.3 727.5,142.3" pathLength="1" style="--i:0"/><path d="M 663.3,239.1 C 663.3,224.8 663.3,228.2 663.3,215.6 C 663.3,202.9 672,208.3 677.7,202.9 C 683.8,197.2 678.5,185 686.9,185 C 788.5,185 764.1,185 764.1,185" pathLength="1" style="--i:1"/><path d="M 834.3,437.8 C 834.3,423.5 834.3,425.3 834.3,412.7 C 834.3,400 843,405.4 848.7,400 C 854.8,394.3 849.5,382.2 857.9,382.2 C 959.5,382.2 977.8,382.2 977.8,382.2" pathLength="1" style="--i:2"/><path d="M 887.5,465 C 887.5,450.7 887.5,454.1 887.5,441.5 C 887.5,428.8 896.2,434.2 901.9,428.8 C 908,423.1 902.7,410.9 911.1,410.9 C 1012.7,410.9 1067.6,410.9 1067.6,410.9" pathLength="1" style="--i:3"/><path d="M 875.3,546.1 C 875.3,531.8 875.3,535.2 875.3,522.6 C 875.3,509.9 884,515.3 889.7,509.9 C 895.8,504.2 890.5,492.1 898.8,492.1 C 1000.5,492.1 1028.4,492.1 1028.4,492.1" pathLength="1" style="--i:4"/><path d="M 915.4,571.4 C 915.4,557.1 915.4,560.5 915.4,547.9 C 915.4,535.2 924.1,540.6 929.8,535.2 C 935.9,529.5 930.6,517.4 939,517.4 C 1040.6,517.4 1123.5,517.4 1123.5,517.4" pathLength="1" style="--i:5"/><path d="M 1091.6,561.8 C 1091.6,549.2 1100.3,554.6 1106,549.2 C 1112.1,543.5 1106.8,531.3 1115.2,531.3 C 1216.8,531.3 1305.8,531.3 1305.8,531.3" pathLength="1" style="--i:6"/><path d="M 955.5,641.7 C 961.6,635.9 956.4,623.8 964.7,623.8 C 1066.3,623.8 1155.3,623.8 1155.3,623.8" pathLength="1" style="--i:7"/><path d="M 1041,563.6 C 1047.1,569.3 1041.8,581.5 1050.2,581.5 C 1151.8,581.5 1342,581.5 1342,581.5" pathLength="1" style="--i:8"/><path d="M 1016.6,656.9 C 1022.7,662.6 1017.4,674.8 1025.8,674.8 C 1127.4,674.8 1225.5,674.8 1225.5,674.8" pathLength="1" style="--i:9"/><path d="M 1063.7,685.7 C 1069.8,691.4 1064.5,703.6 1072.9,703.6 C 1174.5,703.6 1240.8,703.6 1240.8,703.6" pathLength="1" style="--i:10"/><path d="M 862.2,619.4 C 856.1,625.1 861.4,637.3 853.1,637.3 C 751.4,637.3 689.5,637.3 689.5,637.3" pathLength="1" style="--i:11"/><path d="M 869.2,670 C 863.1,675.7 868.4,687.9 860,687.9 C 758.4,687.9 696.5,687.9 696.5,687.9" pathLength="1" style="--i:12"/><path d="M 904.5,615.1 C 904.5,602.4 895.8,607.8 890.1,602.4 C 884,596.7 889.3,584.5 881,584.5 C 779.3,584.5 690.4,584.5 690.4,584.5" pathLength="1" style="--i:13"/><path d="M 910.6,641.2 C 910.6,628.6 901.9,633.9 896.2,628.6 C 890.1,622.9 895.4,610.7 887.1,610.7 C 785.5,610.7 664.8,610.7 664.8,610.7" pathLength="1" style="--i:14"/><path d="M 846.5,520.1 C 846.5,507.5 837.8,512.9 832.1,507.5 C 826,501.8 831.3,489.6 823,489.6 C 721.3,489.6 631.1,489.4 631.1,489.4" pathLength="1" style="--i:15"/><path d="M 1245.6,600.2 C 1245.6,600.2 1122.6,600.2 1021,600.2 C 1012.6,600.2 1017.9,588.1 1011.8,582.3 C 1006.1,577 997.4,582.3 997.4,569.7 L 997.4,557.5" pathLength="1" style="--i:16"/><path d="M 694.7,247 C 694.7,261.3 694.7,257.9 694.7,270.5 C 694.7,283.2 703.4,277.8 709.1,283.2 C 715.2,288.9 709.9,301 718.3,301 C 819.9,301 884.5,301 884.5,301" pathLength="1" style="--i:17"/><path d="M 551.3,247 C 551.3,232.7 551.3,236.1 551.3,223.4 C 551.3,210.8 542.6,216.1 536.9,210.8 C 530.8,205.1 536,192.9 527.7,192.9 C 426.1,192.9 322.7,192.9 322.7,192.9" pathLength="1" style="--i:18"/><path d="M 447.9,328.1 C 447.9,342.4 447.9,339 447.9,351.6 C 447.9,364.3 439.2,358.9 433.5,364.3 C 427.4,370 432.7,382.2 424.3,382.2 C 322.7,382.2 219.4,382.2 219.4,382.2" pathLength="1" style="--i:19"/><path d="M 465.3,799.1 C 465.3,813.4 465.3,810 465.3,822.6 C 465.3,835.3 456.7,829.9 450.9,835.3 C 444.9,841 450.1,853.2 441.8,853.2 C 340.2,853.2 236.8,853.2 236.8,853.2" pathLength="1" style="--i:20"/><path d="M 478.7,828.8 C 478.7,843.1 478.7,836.2 478.7,848.8 C 478.7,861.5 470.1,856.1 464.3,861.5 C 458.3,867.2 463.5,879.3 455.2,879.3 C 353.6,879.3 375.8,879.3 375.8,879.3" pathLength="1" style="--i:21"/><path d="M 904.1,687.4 C 898,693.2 903.3,705.3 894.9,705.3 C 793.3,705.3 731.4,705.3 731.4,705.3" pathLength="1" style="--i:22"/><path d="M 928.5,666.1 C 934.6,660.4 929.3,648.2 937.7,648.2 C 1039.3,648.2 1136.1,648.2 1136.1,648.2" pathLength="1" style="--i:23"/><path d="M 885.3,708.4 C 885.3,721 876.6,715.7 870.9,721 C 864.9,726.7 870.1,738.9 861.8,738.9 C 760.2,738.9 612.7,738.9 612.7,738.9" pathLength="1" style="--i:24"/><path d="M 561.6,848.8 C 561.6,863.1 561.6,859.7 561.6,872.4 C 561.6,885 552.9,879.6 547.2,885 C 541.1,890.7 546.4,902.9 538.1,902.9 C 436.4,902.9 387.7,902.9 387.7,902.9" pathLength="1" style="--i:25"/><path d="M 467.1,620.3 C 467.1,606 467.1,609.4 467.1,596.7 C 467.1,584.1 475.8,589.5 481.5,584.1 C 487.6,578.4 482.3,566.2 490.6,566.2 C 592.3,566.2 607.1,566.2 607.1,566.2" pathLength="1" style="--i:26"/><path d="M 1089.4,768.6 C 1089.4,781.2 1080.8,775.9 1075,781.2 C 1069,786.9 1074.2,799.1 1065.9,799.1 C 964.3,799.1 898,798.7 898,798.7" pathLength="1" style="--i:27"/><path d="M 1115.6,861 C 1115.6,873.7 1106.9,868.3 1101.2,873.7 C 1095.1,879.4 1100.4,891.6 1092,891.6 C 990.4,891.6 863.5,891.6 863.5,891.6" pathLength="1" style="--i:28"/><path d="M 1206.8,745 C 1206.8,745 1137.4,745 1035.8,745 C 1027.4,745 1032.7,732.8 1026.6,727.1 C 1020.9,721.8 1012.2,727.1 1012.2,714.5 L 1012.2,702.3" pathLength="1" style="--i:29"/></g></svg>
+    <span class="mp-nom s-med" style="left:589.2px;top:130.95px;--i:0">SITIO MEMORIA ESMA</span>
+    <span class="mp-nom s-med izq" style="left:321.42px;top:181.54px;--i:18">PLAZOLETA LUCILA YACONIS</span>
+    <span class="mp-nom s-med izq" style="left:217.62px;top:370.82px;--i:19">PLAZA RABINO MARSHALL M.</span>
+    <span class="mp-nom s-med" style="left:686.89px;top:173.69px;--i:1">PLAZA AMIA</span>
+    <span class="mp-nom s-med" style="left:857.85px;top:370.82px;--i:2">PLAZA DE LA SHOÁ</span>
+    <span class="mp-nom s-med" style="left:911.06px;top:399.61px;--i:3">CASA VICTORIA OCAMPO</span>
+    <span class="mp-nom s-med" style="left:898.85px;top:480.72px;--i:4">FUNDACIÓN BORGES</span>
+    <span class="mp-nom s-med" style="left:938.97px;top:506.02px;--i:5">ESTACIÓN CARLOS JAUREGUÍ</span>
+    <span class="mp-nom s-med" style="left:1130.86px;top:519.98px;--i:6">MUSEO DE LA INMIGRACIÓN</span>
+    <span class="mp-nom s-med" style="left:1089px;top:570.57px;--i:8">CENOTAFIO A LOS CAIDOS DE MALVINAS</span>
+    <span class="mp-nom s-med izq" style="left:1062.83px;top:589.76px;--i:16">PLAZA EMBAJADA DE ISRAEL</span>
+    <span class="mp-nom s-med" style="left:966.01px;top:612.44px;--i:7">MURAL HOSPITAL DE CLINICAS</span>
+    <span class="mp-nom s-med" style="left:1064.58px;top:663.9px;--i:9">PASEO DE LA DIVERSIDAD</span>
+    <span class="mp-nom s-med" style="left:1111.68px;top:692.68px;--i:10">CASA LUCA PRODAN</span>
+    <span class="mp-nom s-med izq" style="left:1053.24px;top:734.55px;--i:29">CASA FEDERICO MOURA</span>
+    <span class="mp-nom s-med" style="left:498.48px;top:554.87px;--i:26">LA CASA DE D1OS</span>
+    <span class="mp-nom s-med" style="left:727.01px;top:289.7px;--i:17">PARQUE DE LA MEMORIA</span>
+    <span class="mp-nom s-med izq" style="left:235.06px;top:841.84px;--i:20">AUTOMOTORES ORLETTI</span>
+    <span class="mp-nom s-med izq" style="left:374.94px;top:868.01px;--i:21">EL OLÍMPO</span>
+    <span class="mp-nom s-med izq" style="left:387.94px;top:891.56px;--i:25">CASA PAPA FRANCISCO</span>
+    <span class="mp-nom s-med izq" style="left:629.32px;top:478.11px;--i:15">ESQUINA CHARLY GARCÍA</span>
+    <span class="mp-nom s-med izq" style="left:689.5px;top:625.96px;--i:11">MUSEO CARLOS GARDEL</span>
+    <span class="mp-nom s-med izq" style="left:694.73px;top:676.98px;--i:12">MURAL 52 CORAZONES</span>
+    <span class="mp-nom s-med izq" style="left:730.5px;top:694.43px;--i:22">ESTACIÓN ONCE / 31.12</span>
+    <span class="mp-nom s-med" style="left:968.62px;top:636.86px;--i:23">ESTACIÓN PASTEUR - AMIA</span>
+    <span class="mp-nom s-med izq" style="left:612.75px;top:728.44px;--i:24">SANTUARIO VÍCTIMAS DE CROMAÑON</span>
+    <span class="mp-nom s-med izq" style="left:898.85px;top:787.76px;--i:27">CLUB ATLÉTICO / EX CCD</span>
+    <span class="mp-nom s-med izq" style="left:863.96px;top:880.22px;--i:28">CASA MUSEO QUINQUELA MARTÍN</span>
+    <span class="mp-nom s-med izq" style="left:688.64px;top:573.19px;--i:13">MURAL CLICS MODERNOS</span>
+    <span class="mp-nom s-med izq" style="left:665.14px;top:599.3px;--i:14">MEMORIAL ATENTADO AMIA</span>
+    <button class="cat mp-cat" data-cat="tema" style="left:501px;top:37px;width:71px;--c:#000"><span class="box"></span><span class="t cc" style="left:14px">Tema</span></button>
+    <button class="cat mp-cat" data-cat="tiempo" style="left:615px;top:37px;width:83px;--c:#8594ff"><span class="box"></span><span class="t cc" style="left:9px">Tiempo</span></button>
+    <button class="cat mp-cat" data-cat="valores" style="left:728px;top:37px;width:98px;--c:#00855d"><span class="box"></span><span class="t cc" style="left:12px">Valores</span></button>
+    <button class="cat mp-cat dash" data-cat="territorio" style="left:858px;top:37px;width:129px;--c:#000"><svg width="129" height="32"><rect x=".73" y=".73" width="127.54" height="30.54"/></svg><span class="box"></span><span class="t cc" style="left:11px">Territorio</span></button>
+    <span class="mp-late" style="left:888px;top:465px;--d:0.00s"></span>
+    <button class="mp-pt" data-i="0" style="left:876px;top:453px" aria-label="Casa Victoria Ocampo"><img src="mapa/p00.webp" alt=""></button>
+    <div class="mp-card" id="mpc0" data-i="0" style="left:908px;top:443px"><img src="mapa/t00.webp" alt="Casa Victoria Ocampo" loading="eager"><a class="vi" href="#casa-victoria-ocampo" aria-label="Ver info de Casa Victoria Ocampo"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Casa+Victoria+Ocampo,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Casa Victoria Ocampo (Google Maps)"></a></div>
+    <span class="mp-late" style="left:1017px;top:657px;--d:0.73s"></span>
+    <button class="mp-pt" data-i="1" style="left:1005px;top:645px" aria-label="Paseo de la Diversidad"><img src="mapa/p01.webp" alt=""></button>
+    <div class="mp-card" id="mpc1" data-i="1" style="left:1037px;top:635px"><img src="mapa/t01.webp" alt="Paseo de la Diversidad" loading="eager"><a class="vi" href="#paseo-de-la-diversidad" aria-label="Ver info de Paseo de la Diversidad"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Paseo+de+la+Diversidad,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Paseo de la Diversidad (Google Maps)"></a></div>
+    <span class="mp-late" style="left:904px;top:687px;--d:1.46s"></span>
+    <button class="mp-pt" data-i="2" style="left:892px;top:675px" aria-label="Estación Once–30 de Diciembre"><img src="mapa/p02.webp" alt=""></button>
+    <div class="mp-card" id="mpc2" data-i="2" style="left:924px;top:665px"><img src="mapa/t02.webp" alt="Estación Once–30 de Diciembre" loading="eager"><a class="vi" href="#estacion-once" aria-label="Ver info de Estación Once–30 de Diciembre"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Estación+Once+30+de+Diciembre,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Estación Once–30 de Diciembre (Google Maps)"></a></div>
+    <span class="mp-late" style="left:467px;top:620px;--d:2.19s"></span>
+    <button class="mp-pt" data-i="3" style="left:455px;top:608px" aria-label="La Casa de D10S"><img src="mapa/p03.webp" alt=""></button>
+    <div class="mp-card" id="mpc3" data-i="3" style="left:487px;top:598px"><img src="mapa/t03.webp" alt="La Casa de D10S" loading="eager"><a class="vi" href="#la-casa-de-d10s" aria-label="Ver info de La Casa de D10S"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=La+Casa+de+D10S,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a La Casa de D10S (Google Maps)"></a></div>
+    <span class="mp-late" style="left:695px;top:247px;--d:2.92s"></span>
+    <button class="mp-pt" data-i="4" style="left:683px;top:235px" aria-label="Parque de la Memoria"><img src="mapa/p04.webp" alt=""></button>
+    <div class="mp-card" id="mpc4" data-i="4" style="left:715px;top:225px"><img src="mapa/t04.webp" alt="Parque de la Memoria" loading="eager"><a class="vi" href="#parque-de-la-memoria" aria-label="Ver info de Parque de la Memoria"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Parque+de+la+Memoria,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Parque de la Memoria (Google Maps)"></a></div>
+    <span class="mp-late" style="left:1092px;top:562px;--d:3.65s"></span>
+    <button class="mp-pt" data-i="5" style="left:1080px;top:550px" aria-label="Museo de la Inmigración"><img src="mapa/p05.webp" alt=""></button>
+    <div class="mp-card" id="mpc5" data-i="5" style="left:1112px;top:540px"><img src="mapa/t05.webp" alt="Museo de la Inmigración" loading="eager"><a class="vi" href="#museo-de-la-inmigracion" aria-label="Ver info de Museo de la Inmigración"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Museo+de+la+Inmigración,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Museo de la Inmigración (Google Maps)"></a></div>
+    <span class="mp-late" style="left:663px;top:239px;--d:0.38s"></span>
+    <button class="mp-pt" data-i="6" style="left:651px;top:227px" aria-label="Plaza AMIA"><img src="mapa/p06.webp" alt=""></button>
+    <div class="mp-card" id="mpc6" data-i="6" style="left:683px;top:217px"><img src="mapa/t06.webp" alt="Plaza AMIA" loading="eager"><a class="vi" href="#plaza-amia" aria-label="Ver info de Plaza AMIA"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Plaza+AMIA,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Plaza AMIA (Google Maps)"></a></div>
+    <span class="mp-late" style="left:875px;top:546px;--d:1.11s"></span>
+    <button class="mp-pt" data-i="7" style="left:863px;top:534px" aria-label="Fundación Borges"><img src="mapa/p07.webp" alt=""></button>
+    <div class="mp-card" id="mpc7" data-i="7" style="left:895px;top:524px"><img src="mapa/t07.webp" alt="Fundación Borges" loading="eager"><a class="vi" href="#fundacion-borges" aria-label="Ver info de Fundación Borges"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Fundación+Borges,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Fundación Borges (Google Maps)"></a></div>
+    <span class="mp-late" style="left:847px;top:520px;--d:1.84s"></span>
+    <button class="mp-pt" data-i="8" style="left:835px;top:508px" aria-label="Esquina Charly García"><img src="mapa/p08.webp" alt=""></button>
+    <div class="mp-card" id="mpc8" data-i="8" style="left:867px;top:498px"><img src="mapa/t08.webp" alt="Esquina Charly García" loading="eager"><a class="vi" href="#esquina-charly-garcia" aria-label="Ver info de Esquina Charly García"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Esquina+Charly+García,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Esquina Charly García (Google Maps)"></a></div>
+    <span class="mp-late" style="left:566px;top:196px;--d:2.57s"></span>
+    <button class="mp-pt" data-i="9" style="left:554px;top:184px" aria-label="Museo Sitio de Memoria ESMA"><img src="mapa/p09.webp" alt=""></button>
+    <div class="mp-card" id="mpc9" data-i="9" style="left:586px;top:174px"><img src="mapa/t09.webp" alt="Museo Sitio de Memoria ESMA" loading="eager"><a class="vi" href="#museo-sitio-de-memoria-esma" aria-label="Ver info de Museo Sitio de Memoria ESMA"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Museo+Sitio+de+Memoria+ESMA,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Museo Sitio de Memoria ESMA (Google Maps)"></a></div>
+    <span class="mp-late" style="left:478px;top:829px;--d:3.30s"></span>
+    <button class="mp-pt" data-i="10" style="left:466px;top:817px" aria-label="El Olimpo"><img src="mapa/p10.webp" alt=""></button>
+    <div class="mp-card" id="mpc10" data-i="10" style="left:498px;top:667px"><img src="mapa/t10.webp" alt="El Olimpo" loading="eager"><a class="vi" href="#el-olimpo" aria-label="Ver info de El Olimpo"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=El+Olimpo,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a El Olimpo (Google Maps)"></a></div>
+    <span class="mp-late" style="left:956px;top:641px;--d:0.03s"></span>
+    <button class="mp-pt" data-i="11" style="left:944px;top:629px" aria-label="Mural Hospital de Clínicas"><img src="mapa/p11.webp" alt=""></button>
+    <div class="mp-card" id="mpc11" data-i="11" style="left:976px;top:619px"><img src="mapa/t11.webp" alt="Mural Hospital de Clínicas" loading="eager"><a class="vi" href="#mural-hospital-de-clinicas" aria-label="Ver info de Mural Hospital de Clínicas"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Mural+Hospital+de+Clínicas,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Mural Hospital de Clínicas (Google Maps)"></a></div>
+    <span class="mp-late" style="left:915px;top:571px;--d:0.76s"></span>
+    <button class="mp-pt" data-i="12" style="left:903px;top:559px" aria-label="Estación Carlos Jáuregui"><img src="mapa/p12.webp" alt=""></button>
+    <div class="mp-card" id="mpc12" data-i="12" style="left:935px;top:549px"><img src="mapa/t12.webp" alt="Estación Carlos Jáuregui" loading="eager"><a class="vi" href="#estacion-carlos-jauregui" aria-label="Ver info de Estación Carlos Jáuregui"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Estación+Carlos+Jáuregui,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Estación Carlos Jáuregui (Google Maps)"></a></div>
+    <span class="mp-late" style="left:1012px;top:702px;--d:1.49s"></span>
+    <button class="mp-pt" data-i="13" style="left:1000px;top:690px" aria-label="Casa Federico Moura"><img src="mapa/p13.webp" alt=""></button>
+    <div class="mp-card" id="mpc13" data-i="13" style="left:1032px;top:680px"><img src="mapa/t13.webp" alt="Casa Federico Moura" loading="eager"><a class="vi" href="#casa-federico-moura" aria-label="Ver info de Casa Federico Moura"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Casa+Federico+Moura,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Casa Federico Moura (Google Maps)"></a></div>
+    <span class="mp-late" style="left:561px;top:849px;--d:2.22s"></span>
+    <button class="mp-pt" data-i="14" style="left:549px;top:837px" aria-label="Casa Papa Francisco"><img src="mapa/p14.webp" alt=""></button>
+    <div class="mp-card" id="mpc14" data-i="14" style="left:581px;top:687px"><img src="mapa/t14.webp" alt="Casa Papa Francisco" loading="eager"><a class="vi" href="#casa-papa-francisco" aria-label="Ver info de Casa Papa Francisco"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Casa+Papa+Francisco,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Casa Papa Francisco (Google Maps)"></a></div>
+    <span class="mp-late" style="left:911px;top:641px;--d:2.95s"></span>
+    <button class="mp-pt" data-i="15" style="left:899px;top:629px" aria-label="Memorial Atentado AMIA"><img src="mapa/p15.webp" alt=""></button>
+    <div class="mp-card" id="mpc15" data-i="15" style="left:931px;top:619px"><img src="mapa/t15.webp" alt="Memorial Atentado AMIA" loading="eager"><a class="vi" href="#memorial-atentado-amia" aria-label="Ver info de Memorial Atentado AMIA"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Memorial+Atentado+AMIA,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Memorial Atentado AMIA (Google Maps)"></a></div>
+    <span class="mp-late" style="left:1116px;top:861px;--d:3.68s"></span>
+    <button class="mp-pt" data-i="16" style="left:1104px;top:849px" aria-label="Casa Museo Quinquela Martín"><img src="mapa/p16.webp" alt=""></button>
+    <div class="mp-card" id="mpc16" data-i="16" style="left:1136px;top:699px"><img src="mapa/t16.webp" alt="Casa Museo Quinquela Martín" loading="eager"><a class="vi" href="#casa-museo-quinquela-martin" aria-label="Ver info de Casa Museo Quinquela Martín"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Casa+Museo+Quinquela+Martín,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Casa Museo Quinquela Martín (Google Maps)"></a></div>
+    <span class="mp-late" style="left:997px;top:557px;--d:0.41s"></span>
+    <button class="mp-pt" data-i="17" style="left:985px;top:545px" aria-label="Plaza Embajada de Israel"><img src="mapa/p17.webp" alt=""></button>
+    <div class="mp-card" id="mpc17" data-i="17" style="left:1017px;top:535px"><img src="mapa/t17.webp" alt="Plaza Embajada de Israel" loading="eager"><a class="vi" href="#plaza-embajada-de-israel" aria-label="Ver info de Plaza Embajada de Israel"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Plaza+Embajada+de+Israel,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Plaza Embajada de Israel (Google Maps)"></a></div>
+    <span class="mp-late" style="left:869px;top:671px;--d:1.14s"></span>
+    <button class="mp-pt" data-i="18" style="left:857px;top:659px" aria-label="Mural 52 corazones"><img src="mapa/p18.webp" alt=""></button>
+    <div class="mp-card" id="mpc18" data-i="18" style="left:889px;top:649px"><img src="mapa/t18.webp" alt="Mural 52 corazones" loading="eager"><a class="vi" href="#mural-52-corazones" aria-label="Ver info de Mural 52 corazones"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Mural+52+corazones,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Mural 52 corazones (Google Maps)"></a></div>
+    <span class="mp-late" style="left:905px;top:614px;--d:1.87s"></span>
+    <button class="mp-pt" data-i="19" style="left:893px;top:602px" aria-label="Mural Clics Modernos"><img src="mapa/p19.webp" alt=""></button>
+    <div class="mp-card" id="mpc19" data-i="19" style="left:925px;top:592px"><img src="mapa/t19.webp" alt="Mural Clics Modernos" loading="eager"><a class="vi" href="#mural-clics-modernos" aria-label="Ver info de Mural Clics Modernos"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Mural+Clics+Modernos,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Mural Clics Modernos (Google Maps)"></a></div>
+    <span class="mp-late" style="left:886px;top:709px;--d:2.60s"></span>
+    <button class="mp-pt" data-i="20" style="left:874px;top:697px" aria-label="Santuario Víctimas de Cromañón"><img src="mapa/p20.webp" alt=""></button>
+    <div class="mp-card" id="mpc20" data-i="20" style="left:906px;top:687px"><img src="mapa/t20.webp" alt="Santuario Víctimas de Cromañón" loading="eager"><a class="vi" href="#santuario-cromanon" aria-label="Ver info de Santuario Víctimas de Cromañón"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Santuario+Víctimas+de+Cromañón,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Santuario Víctimas de Cromañón (Google Maps)"></a></div>
+    <span class="mp-late" style="left:929px;top:665px;--d:3.33s"></span>
+    <button class="mp-pt" data-i="21" style="left:917px;top:653px" aria-label="Estación Pasteur–AMIA"><img src="mapa/p21.webp" alt=""></button>
+    <div class="mp-card" id="mpc21" data-i="21" style="left:949px;top:643px"><img src="mapa/t21.webp" alt="Estación Pasteur–AMIA" loading="eager"><a class="vi" href="#estacion-pasteur-amia" aria-label="Ver info de Estación Pasteur–AMIA"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Estación+Pasteur+AMIA,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Estación Pasteur–AMIA (Google Maps)"></a></div>
+    <span class="mp-late" style="left:465px;top:797px;--d:0.06s"></span>
+    <button class="mp-pt" data-i="22" style="left:453px;top:785px" aria-label="Automotores Orletti"><img src="mapa/p22.webp" alt=""></button>
+    <div class="mp-card" id="mpc22" data-i="22" style="left:485px;top:775px"><img src="mapa/t22.webp" alt="Automotores Orletti" loading="eager"><a class="vi" href="#automotores-orletti" aria-label="Ver info de Automotores Orletti"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Automotores+Orletti,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Automotores Orletti (Google Maps)"></a></div>
+    <span class="mp-late" style="left:448px;top:326px;--d:0.79s"></span>
+    <button class="mp-pt" data-i="23" style="left:436px;top:314px" aria-label="Plaza Rabino Marshall Meyer"><img src="mapa/p23.webp" alt=""></button>
+    <div class="mp-card" id="mpc23" data-i="23" style="left:468px;top:304px"><img src="mapa/t23.webp" alt="Plaza Rabino Marshall Meyer" loading="eager"><a class="vi" href="#plaza-rabino-marshall-meyer" aria-label="Ver info de Plaza Rabino Marshall Meyer"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Plaza+Rabino+Marshall+Meyer,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Plaza Rabino Marshall Meyer (Google Maps)"></a></div>
+    <span class="mp-late" style="left:1041px;top:562px;--d:1.52s"></span>
+    <button class="mp-pt" data-i="24" style="left:1029px;top:550px" aria-label="Cenotafio a los Caídos en Malvinas"><img src="mapa/p24.webp" alt=""></button>
+    <div class="mp-card" id="mpc24" data-i="24" style="left:1061px;top:540px"><img src="mapa/t24.webp" alt="Cenotafio a los Caídos en Malvinas" loading="eager"><a class="vi" href="#cenotafio-malvinas" aria-label="Ver info de Cenotafio a los Caídos en Malvinas"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Cenotafio+a+los+Caídos+en+Malvinas,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Cenotafio a los Caídos en Malvinas (Google Maps)"></a></div>
+    <span class="mp-late" style="left:862px;top:618px;--d:2.25s"></span>
+    <button class="mp-pt" data-i="25" style="left:850px;top:606px" aria-label="Museo Casa Gardel"><img src="mapa/p25.webp" alt=""></button>
+    <div class="mp-card" id="mpc25" data-i="25" style="left:882px;top:596px"><img src="mapa/t25.webp" alt="Museo Casa Gardel" loading="eager"><a class="vi" href="#museo-casa-gardel" aria-label="Ver info de Museo Casa Gardel"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Museo+Casa+Gardel,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Museo Casa Gardel (Google Maps)"></a></div>
+    <span class="mp-late" style="left:552px;top:249px;--d:2.98s"></span>
+    <button class="mp-pt" data-i="26" style="left:540px;top:237px" aria-label="Plazoleta Lucila Yaconis"><img src="mapa/p26.webp" alt=""></button>
+    <div class="mp-card" id="mpc26" data-i="26" style="left:572px;top:227px"><img src="mapa/t26.webp" alt="Plazoleta Lucila Yaconis" loading="eager"><a class="vi" href="#plazoleta-lucila-yaconis" aria-label="Ver info de Plazoleta Lucila Yaconis"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Plazoleta+Lucila+Yaconis,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Plazoleta Lucila Yaconis (Google Maps)"></a></div>
+    <span class="mp-late" style="left:834px;top:439px;--d:3.71s"></span>
+    <button class="mp-pt" data-i="27" style="left:822px;top:427px" aria-label="Plaza de la Shoá"><img src="mapa/p27.webp" alt=""></button>
+    <div class="mp-card" id="mpc27" data-i="27" style="left:854px;top:417px"><img src="mapa/t27.webp" alt="Plaza de la Shoá" loading="eager"><a class="vi" href="#plaza-de-la-shoa" aria-label="Ver info de Plaza de la Shoá"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Plaza+de+la+Shoá,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Plaza de la Shoá (Google Maps)"></a></div>
+    <span class="mp-late" style="left:1089px;top:767px;--d:0.44s"></span>
+    <button class="mp-pt" data-i="28" style="left:1077px;top:755px" aria-label="El Atlético"><img src="mapa/p28.webp" alt=""></button>
+    <div class="mp-card" id="mpc28" data-i="28" style="left:1109px;top:745px"><img src="mapa/t28.webp" alt="El Atlético" loading="eager"><a class="vi" href="#el-atletico" aria-label="Ver info de El Atlético"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=El+Atlético,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a El Atlético (Google Maps)"></a></div>
+    <span class="mp-late" style="left:1063px;top:686px;--d:1.17s"></span>
+    <button class="mp-pt" data-i="29" style="left:1051px;top:674px" aria-label="Último domicilio de Luca Prodan"><img src="mapa/p29.webp" alt=""></button>
+    <div class="mp-card" id="mpc29" data-i="29" style="left:1083px;top:664px"><img src="mapa/t29.webp" alt="Último domicilio de Luca Prodan" loading="eager"><a class="vi" href="#luca-prodan" aria-label="Ver info de Último domicilio de Luca Prodan"></a><a class="ir2" href="https://www.google.com/maps/search/?api=1&query=Último+domicilio+de+Luca+Prodan,+Buenos+Aires" target="_blank" rel="noopener" aria-label="Ir a Último domicilio de Luca Prodan (Google Maps)"></a></div>
+  </section>
+
+  <!-- ================= MEMORIALES ================= -->
+  <section class="screen" id="s-memoriales" data-route="memoriales" style="height:1440px">
+<img class="abs " src="p/m_automotores.webp" style="left:693.66px;top:133.05px;width:65.144px;height:65.144px;" alt="" decoding="async">
+<img class="abs " src="p/m_borges.webp" style="left:1243.79px;top:133.05px;width:65.144px;height:65.144px;" alt="" decoding="async">
+<img class="abs " src="p/m_papa.webp" style="left:55.0px;top:215.76px;width:65.511px;height:65.511px;" alt="" decoding="async">
+<img class="abs " src="p/m_clinicas.webp" style="left:653.45px;top:214.83px;width:67.376px;height:67.376px;" alt="" decoding="async">
+<img class="abs " src="p/m_moura.webp" style="left:548.61px;top:296.32px;width:70.219px;height:70.219px;" alt="" decoding="async">
+<img class="abs " src="p/m_parque.webp" style="left:1237.33px;top:296.32px;width:70.219px;height:70.219px;" alt="" decoding="async">
+<img class="abs " src="p/m_luca.webp" style="left:442.04px;top:381.41px;width:65.837px;height:65.837px;" alt="" decoding="async">
+<img class="abs " src="p/m_quinquela.webp" style="left:615.66px;top:381.41px;width:65.837px;height:65.837px;" alt="" decoding="async">
+<img class="abs " src="p/m_victoria.webp" style="left:75.73px;top:463.3px;width:67.883px;height:67.883px;" alt="" decoding="async">
+<img class="abs " src="p/m_cenotafio.webp" style="left:835.56px;top:545.97px;width:68.329px;height:68.329px;" alt="" decoding="async">
+<img class="abs " src="p/m_plazaamia.webp" style="left:989.62px;top:545.97px;width:68.329px;height:68.329px;" alt="" decoding="async">
+<img class="abs " src="p/m_clubatl.webp" style="left:55.0px;top:629.55px;width:66.979px;height:66.979px;" alt="" decoding="async">
+<img class="abs " src="p/m_yaconis.webp" style="left:1265.64px;top:629.55px;width:66.979px;height:66.979px;" alt="" decoding="async">
+<img class="abs " src="p/m_charly.webp" style="left:55.0px;top:711.73px;width:68.417px;height:68.417px;" alt="" decoding="async">
+<img class="abs " src="p/m_inmigracion.webp" style="left:712.5px;top:711.73px;width:68.417px;height:68.417px;" alt="" decoding="async">
+<img class="abs " src="p/m_once.webp" style="left:738.96px;top:794.82px;width:68.293px;height:68.293px;" alt="" decoding="async">
+<img class="abs " src="p/m_d10s.webp" style="left:1240.9px;top:794.82px;width:68.293px;height:68.293px;" alt="" decoding="async">
+<img class="abs " src="p/m_jauregui.webp" style="left:55.0px;top:876.4px;width:70.8px;height:70.8px;" alt="" decoding="async">
+<img class="abs " src="p/m_diversidad.webp" style="left:1220.53px;top:463.3px;width:67.883px;height:67.883px;" alt="" decoding="async">
+<img class="abs " src="p/m_52.webp" style="left:531.09px;top:958.74px;width:72.076px;height:72.076px;" alt="" decoding="async">
+<img class="abs " src="p/m_rabino.webp" style="left:713.51px;top:958.74px;width:72.076px;height:72.076px;" alt="" decoding="async">
+<img class="abs " src="p/m_gardel.webp" style="left:656.73px;top:1043.46px;width:68.467px;height:68.467px;" alt="" decoding="async">
+<img class="abs " src="p/m_embajada.webp" style="left:55.0px;top:1127.09px;width:66.985px;height:66.985px;" alt="" decoding="async">
+<img class="abs " src="p/m_clic.webp" style="left:1223.13px;top:1127.09px;width:66.985px;height:66.985px;" alt="" decoding="async">
+<img class="abs " src="p/m_cromanon.webp" style="left:711.58px;top:1209.8px;width:67.394px;height:67.394px;" alt="" decoding="async">
+<img class="abs " src="p/m_shoa.webp" style="left:882.06px;top:1209.8px;width:67.394px;height:67.394px;" alt="" decoding="async">
+<img class="abs " src="p/m_pasteur.webp" style="left:55.0px;top:1293.78px;width:65.232px;height:65.232px;" alt="" decoding="async">
+<img class="abs " src="p/m_memorialamia.webp" style="left:713.25px;top:1293.78px;width:65.232px;height:65.232px;" alt="" decoding="async">
+<img class="abs " src="p/m_esma.webp" style="left:1263.48px;top:1043.46px;width:68.467px;height:68.467px;" alt="" decoding="async">
+<img class="abs " src="p/m_olimpo.webp" style="left:1234.95px;top:878.54px;width:70.8px;height:70.8px;" alt="" decoding="async">
+<p class="abs dm nowrap" style="left:774.54px;top:165.77px;font-size:11.844px;line-height:normal;color:#1b1b1b">FLORESTA</p>
+<p class="abs dm nowrap" style="left:1323.84px;top:166.63px;font-size:11.844px;line-height:normal;color:#1b1b1b">RECOLETA</p>
+<p class="abs dm nowrap" style="left:134.41px;top:246.52px;font-size:11.911px;line-height:normal;color:#1b1b1b">FLORES</p>
+<p class="abs dm nowrap" style="left:735.08px;top:246.66px;font-size:12.25px;line-height:normal;color:#1b1b1b">BALVANERA</p>
+<p class="abs dm nowrap" style="left:634.89px;top:329.42px;font-size:12.767px;line-height:normal;color:#1b1b1b">MONTSERRAT</p>
+<p class="abs dm nowrap" style="left:1323.61px;top:328.42px;font-size:12.767px;line-height:normal;color:#1b1b1b">BELGRANO</p>
+<p class="abs dm nowrap" style="left:522.79px;top:411.33px;font-size:11.97px;line-height:normal;color:#1b1b1b">MONTSERRAT</p>
+<p class="abs dm nowrap" style="left:696.46px;top:411.33px;font-size:11.97px;line-height:normal;color:#1b1b1b">LA BOCA</p>
+<p class="abs dm nowrap" style="left:158.99px;top:496.37px;font-size:12.342px;line-height:normal;color:#1b1b1b">PALERMO</p>
+<p class="abs dm nowrap" style="left:919.42px;top:578.27px;font-size:12.424px;line-height:normal;color:#1b1b1b">RETIRO</p>
+<p class="abs dm nowrap" style="left:1073.47px;top:578.27px;font-size:12.424px;line-height:normal;color:#1b1b1b">BELGRANO</p>
+<p class="abs dm nowrap" style="left:136.18px;top:661.17px;font-size:12.178px;line-height:normal;color:#1b1b1b">SAN TELMO</p>
+<p class="abs dm nowrap" style="left:1347.95px;top:661.17px;font-size:12.178px;line-height:normal;color:#1b1b1b">NÚÑEZ</p>
+<p class="abs dm nowrap" style="left:138.48px;top:742.85px;font-size:12.439px;line-height:normal;color:#1b1b1b">PALERMO</p>
+<p class="abs dm nowrap" style="left:796.47px;top:744.09px;font-size:12.439px;line-height:normal;color:#1b1b1b">RETIRO</p>
+<p class="abs dm nowrap" style="left:821.74px;top:825.11px;font-size:12.417px;line-height:normal;color:#1b1b1b">BALVANERA</p>
+<p class="abs dm nowrap" style="left:1317.57px;top:811.54px;font-size:12.417px;line-height:normal;color:#1b1b1b">VILLA DEL<br>PARQUE</p>
+<p class="abs dm nowrap" style="left:141.89px;top:909.95px;font-size:12.873px;line-height:normal;color:#1b1b1b">RECOLETA</p>
+<p class="abs dm nowrap" style="left:1302.92px;top:497.37px;font-size:12.342px;line-height:normal;color:#1b1b1b">SAN NICOLÁS</p>
+<p class="abs dm nowrap" style="left:609.45px;top:992.56px;font-size:12.868px;line-height:normal;color:#1b1b1b">BALVANERA</p>
+<p class="abs dm nowrap" style="left:801.96px;top:993.59px;font-size:13.105px;line-height:normal;color:#1b1b1b">SAAVEDRA</p>
+<p class="abs dm nowrap" style="left:740.71px;top:1075.84px;font-size:12.448px;line-height:normal;color:#1b1b1b">BALVANERA</p>
+<p class="abs dm nowrap" style="left:137.21px;top:1159.72px;font-size:12.179px;line-height:normal;color:#1b1b1b">RETIRO</p>
+<p class="abs dm nowrap" style="left:1305.44px;top:1159.54px;font-size:12.179px;line-height:normal;color:#1b1b1b">SAN NICOLÁS</p>
+<p class="abs dm nowrap" style="left:794.29px;top:1241.45px;font-size:12.253px;line-height:normal;color:#1b1b1b">BALVANERA</p>
+<p class="abs dm nowrap" style="left:964.87px;top:1241.45px;font-size:12.253px;line-height:normal;color:#1b1b1b">PALERMO</p>
+<p class="abs dm nowrap" style="left:135.06px;top:1322.42px;font-size:11.86px;line-height:normal;color:#1b1b1b">BALVANERA</p>
+<p class="abs dm nowrap" style="left:793.31px;top:1322.42px;font-size:11.86px;line-height:normal;color:#1b1b1b">BALVANERA</p>
+<p class="abs dm nowrap" style="left:1347.6px;top:1075.84px;font-size:12.448px;line-height:normal;color:#1b1b1b">NÚÑEZ</p>
+<p class="abs dm nowrap" style="left:1321.94px;top:910.09px;font-size:12.873px;line-height:normal;color:#1b1b1b">FLORESTA</p>
+<a class="abs s-med nombre" href="#automotores-orletti" style="left:55.0px;top:147.11px;font-size:37.507px">Automotores Orletti /ex CCD/</a>
+<a class="abs s-med nombre" href="#fundacion-borges" style="left:850.95px;top:145.89px;font-size:37.507px">Fundación Borges</a>
+<a class="abs s-med nombre" href="#casa-papa-francisco" style="left:191.93px;top:225.96px;font-size:38.792px">Casa Papa Francisco</a>
+<a class="abs s-med nombre" href="#mural-hospital-de-clinicas" style="left:820.29px;top:225.85px;font-size:38.792px">mural hospital de clínicas</a>
+<a class="abs s-med nombre" href="#casa-federico-moura" style="left:55.0px;top:307.92px;font-size:40.429px">Casa federico moura</a>
+<a class="abs s-med nombre" href="#parque-de-la-memoria" style="left:728.83px;top:307.92px;font-size:40.429px">parque de la memoria</a>
+<a class="abs s-med nombre" href="#luca-prodan" style="left:55.0px;top:392.28px;font-size:37.906px">Casa luca prodan</a>
+<a class="abs s-med nombre" href="#casa-museo-quinquela-martin" style="left:766.49px;top:392.74px;font-size:37.906px">Casa museo quinquela martín</a>
+<a class="abs s-med nombre" href="#casa-victoria-ocampo" style="left:231.09px;top:474.61px;font-size:39.084px">Casa victoria Ocampo</a>
+<a class="abs s-med nombre" href="#cenotafio-malvinas" style="left:55.0px;top:557.25px;font-size:39.341px">Cenotafio a los Caídos en malvinas</a>
+<a class="abs s-med nombre" href="#plaza-amia" style="left:1153.2px;top:560.45px;font-size:39.341px">plaza amia</a>
+<a class="abs s-med nombre" href="#el-atletico" style="left:223.41px;top:640.6px;font-size:38.564px">Club atlético /ex CCD/</a>
+<a class="abs s-med nombre" href="#plazoleta-lucila-yaconis" style="left:712.61px;top:640.6px;font-size:38.564px">PlazoLeta lucila yaconis</a>
+<a class="abs s-med nombre" href="#esquina-charly-garcia" style="left:209.7px;top:723.14px;font-size:39.391px">Esquina Charly García</a>
+<a class="abs s-med nombre" href="#museo-de-la-inmigracion" style="left:861.95px;top:723.94px;font-size:39.391px">museo de la inmigración</a>
+<a class="abs s-med nombre" href="#estacion-once" style="left:55.0px;top:806.11px;font-size:39.32px">Estación Once - 30 de diciembre</a>
+<a class="abs s-med nombre" href="#la-casa-de-d10s" style="left:910.09px;top:806.11px;font-size:39.32px">la casa de d10s</a>
+<a class="abs s-med nombre" href="#estacion-carlos-jauregui" style="left:215.86px;top:888.19px;font-size:40.763px">Estación carlos jáuregui</a>
+<a class="abs s-med nombre" href="#mural-52-corazones" style="left:55.0px;top:970.65px;font-size:41.498px">Mural 52 corazones</a>
+<a class="abs s-med nombre" href="#plaza-rabino-marshall-meyer" style="left:881.64px;top:972.94px;font-size:41.498px">plaza rabino m. meyer</a>
+<a class="abs s-med nombre" href="#museo-casa-gardel" style="left:55.0px;top:1054.77px;font-size:39.42px">Museo casa carlos gardel</a>
+<a class="abs s-med nombre" href="#plaza-embajada-de-israel" style="left:191.97px;top:1138.25px;font-size:38.567px">Plaza Embajada de Israel</a>
+<a class="abs s-med nombre" href="#mural-clics-modernos" style="left:749.21px;top:1138.25px;font-size:38.567px">mural clic modernos</a>
+<a class="abs s-med nombre" href="#santuario-cromanon" style="left:55.0px;top:1220.93px;font-size:38.803px">Santuario víctimas cromañón</a>
+<a class="abs s-med nombre" href="#plaza-de-la-shoa" style="left:1034.31px;top:1221.03px;font-size:38.803px">plaza de la shoá</a>
+<a class="abs s-med nombre" href="#estacion-pasteur-amia" style="left:211.11px;top:1304.55px;font-size:37.558px">estación Pasteur - Amia</a>
+<a class="abs s-med nombre" href="#memorial-atentado-amia" style="left:878.26px;top:1303.67px;font-size:37.558px">memorial atentado Amia</a>
+<a class="abs s-med nombre" href="#paseo-de-la-diversidad" style="left:723.8px;top:474.61px;font-size:39.084px">paseo de la diversidad</a>
+<a class="abs s-med nombre" href="#museo-sitio-de-memoria-esma" style="left:830.89px;top:1054.77px;font-size:39.42px">Sitio memoria esma</a>
+<a class="abs s-med nombre" href="#el-olimpo" style="left:810.2px;top:890.23px;font-size:40.763px">El olimpo /ex CCD/</a>
+    <div class="fixed-ui" style="z-index:40"><div class="abs" style="left:0;top:0;width:1440px;height:88px;background:#fff"></div></div>
+  </section>
+
+  <!-- ================= SANTUARIO VÍCTIMAS DE CROMAÑÓN ================= -->
+  <section class="screen" id="s-cromanon" data-route="santuario-cromanon" style="height:6556px;background:#f7f7f7">
+<img class="abs " src="p/c_captura.webp" style="left:877px;top:5877px;width:314px;height:136px;" alt="Testimonio de María Eugenia López" decoding="async">
+<div class="abs" style="left:-40px;top:5957px;width:1627px;height:928px;background:linear-gradient(to bottom,#fff,#00855d);filter:blur(20.5px)"></div>
+<h1 class="abs s-med" style="left:40px;top:152.8px;font-size:119.007px;width:1245px;line-height:1.15;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:from-font;text-underline-position:from-font;color:#1b1b1b">Santuario Víctimas de Cromañon</h1>
+<img class="abs " src="p/c_gemini.webp" style="left:783px;top:568px;width:617px;height:384px;" alt="Render del memorial en Calle Bartolomé Mitre 3070" decoding="async">
+<div class="abs" style="left:783px;top:568px;width:617px;height:61px;background:#fde58b"></div>
+<div class="abs cc-b" style="left:799.21px;top:582.07px;width:325px;color:#000"><p style="font-size:17.234px;line-height:1.15">Calle Bartolomé Mitre 3070</p><p style="font-size:11.489px;line-height:1.15">Balvanera, CABA</p></div>
+<p class="abs g-xl" style="left:45px;top:583px;font-size:20px;width:445px;line-height:1.15;color:#000">Espacio de memoria y homenaje hacia las víctimas de la Tragedia de Cromañón.</p>
+<img class="abs " src="p/c_icon1.webp" style="left:1289px;top:586px;width:30.188px;height:30.188px;" alt="" decoding="async">
+<a class="abs ir" href="#mapa" data-punto="santuario-cromanon" style="left:1330px;top:586px;width:45.285px;height:30.187px"><img src="p/c_icon2.webp" alt="" style="width:100%;height:100%"><span class="cc" style="position:absolute;left:10.87px;top:1.07px;font-size:21.12px;line-height:normal;color:#fde58b">Ir</span></a>
+<div class="abs g-xl" style="left:40px;top:674.5px;width:670.05px;font-size:36px;line-height:1.15;color:#000"><p>La noche del 30 de diciembre de 2004, miles de jóvenes asistieron a un recital de Callejeros en el boliche República Cromañón, en el barrio de Once. </p><p>Durante el concierto, una bengala encendió el revestimiento del techo </p><p>y provocó un incendio. </p></div>
+<img class="abs " src="p/c_foto.webp" style="left:44px;top:1207px;width:1360px;height:775px;" alt="Foto de archivo de la noche de Cromañón" decoding="async">
+<img class="abs latido" src="p/c_glow.webp" style="left:415.2px;top:1230.2px;width:289.6px;height:289.6px;" alt="" decoding="async">
+<img class="abs " src="p/c_linea1.webp" style="left:39.9px;top:1373.9px;width:527.4px;height:1826.4px;" alt="" decoding="async">
+<img class="abs latido" src="p/c_glow.webp" style="left:736.2px;top:1584.2px;width:289.6px;height:289.6px;animation-delay:-1.3s" alt="" decoding="async">
+<img class="abs " src="p/c_linea2.webp" style="left:69px;top:1810.7px;width:742px;height:1747.2px;" alt="" decoding="async">
+<img class="abs " src="p/c_rot.webp" style="left:159px;top:2185px;width:555px;height:320px;" alt="Ambulancias frente a Cromañón" decoding="async">
+<p class="abs g-xl" style="left:734px;top:2185px;font-size:36px;width:555px;line-height:1.15;color:#000">En medio de la desesperación, cientos de personas intentaron escapar, pero la salida de emergencia estaba cerrada con candado, el boliche superaba ampliamente su capacidad permitida y las condiciones de seguridad eran deficientes.</p>
+<img class="abs " src="p/c_vec2154.webp" style="left:712.6px;top:2505px;width:136.9px;height:287.4px;" alt="" decoding="async">
+<img class="abs " src="p/c_g1303.webp" style="left:699.5px;top:2772.5px;width:33.1px;height:33.1px;" alt="" decoding="async">
+<p class="abs g-xl" style="left:159px;top:2789px;font-size:25px;width:440px;line-height:1.15;color:#000">Muchos quedaron atrapados y otros, que habían logrado salir, volvieron a entrar para intentar rescatar a sus amigos y a quienes seguían adentro. La tragedia provocó el fallecimiento de 194 personas y dejó 1.432 heridas. La mayoría de las víctimas eran jóvenes que habían ido a compartir una noche de música.</p>
+<img class="abs " src="p/c_crom3.webp" style="left:849px;top:2791px;width:440px;height:587px;" alt="Zapatillas colgadas" decoding="async">
+<img class="abs " src="p/c_mask1.webp" style="left:159px;top:3088px;width:236.6px;height:236.6px;" alt="" decoding="async">
+<img class="abs " src="p/c_crom5.webp" style="left:849px;top:3399px;width:440px;height:293.3px;" alt="Nombres de las víctimas" decoding="async">
+<img class="abs " src="p/c_mask2.webp" style="left:453.4px;top:3431.6px;width:236.6px;height:236.6px;" alt="" decoding="async">
+<div class="abs" style="left:40px;top:3930px;width:1360.47px;font-family:'Darker Grotesque',sans-serif;font-weight:600;font-size:45px;line-height:1;color:#000"><p>Después de la tragedia, familiares y sobrevivientes comenzaron una larga lucha por memoria, verdad y justicia. La investigación judicial reveló que el boliche funcionaba con graves irregularidades de seguridad y que hubo fallas en los controles del Estado. Tras años de juicios, fueron condenados Omar Chabán, responsable del local, integrantes de Callejeros, funcionarios públicos y otros involucrados. Chabán murió en 2014 mientras cumplía su condena y los demás condenados por Cromañón recuperaron la libertad con el tiempo.</p></div>
+<img class="abs " src="p/c_crom2.webp" style="left:44px;top:4543px;width:900px;height:587px;" alt="Fachada de Cromañón con murales" decoding="async">
+<img class="abs " src="p/c_crom8.webp" style="left:1078px;top:4543px;width:211px;height:140px;" alt="Homenaje con velas" decoding="async">
+<div class="abs" style="left:1079px;top:4776px;width:210px;height:90px;border:1px solid #8594ff"></div>
+<div class="abs" style="left:1068px;top:4803px;width:231px;text-align:center;color:#000"><p class="cc-b" style="font-size:15px;line-height:1.1">Gonzalo Zamudio</p><p class="cc" style="font-size:15px;line-height:1.1">Sobreviviente</p></div>
+<img class="abs " src="p/c_vec2214.webp" style="left:1174.7px;top:4864.8px;width:192px;height:509.6px;" alt="" decoding="async">
+<div class="abs cc-i" style="left:276px;top:5259px;width:900px;font-size:40px;line-height:1;text-align:center;color:#8594ff"><p>Me parece que es importante contar que el 40% de los pibes fallecidos fueron los que volvieron a entrar. </p><p>Habla sobre lo que era el rock, la cultura de la gente que seguía no sólo a Callejeros, si no a toda esa movida. Son las cosas con las que hay que quedarse.</p></div>
+<img class="abs " src="p/c_captura.webp" style="left:146px;top:6187px;width:314px;height:136px;" alt="Testimonio de María Eugenia López" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:1158.55px;top:5355.55px;width:33.1px;height:33.1px;animation-delay:-0.00s" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:1173px;top:5371px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:220.55px;top:5848.55px;width:33.1px;height:33.1px;animation-delay:-0.74s" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:235.3px;top:5863.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:1191.55px;top:5853.55px;width:33.1px;height:33.1px;animation-delay:-1.48s" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:1206.3px;top:5868.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:125.55px;top:5885.55px;width:33.1px;height:33.1px;animation-delay:-2.22s" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:140.3px;top:5900.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:602.55px;top:5899.55px;width:33.1px;height:33.1px;animation-delay:-2.96s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:993.55px;top:5903.55px;width:33.1px;height:33.1px;animation-delay:-0.33s" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:617.3px;top:5914.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:1008.3px;top:5918.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:1272.55px;top:5939.55px;width:33.1px;height:33.1px;animation-delay:-1.44s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:67.55px;top:5940.55px;width:33.1px;height:33.1px;animation-delay:-1.81s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:665.55px;top:5940.55px;width:33.1px;height:33.1px;animation-delay:-2.18s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:880.55px;top:5941.55px;width:33.1px;height:33.1px;animation-delay:-2.55s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:1085.55px;top:5944.55px;width:33.1px;height:33.1px;animation-delay:-2.92s" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:1287.3px;top:5954.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:82.3px;top:5955.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:680.3px;top:5955.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:895.3px;top:5956.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:1100.3px;top:5959.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:967.55px;top:5992.55px;width:33.1px;height:33.1px;animation-delay:-2.14s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:155.55px;top:6002.55px;width:33.1px;height:33.1px;animation-delay:-2.51s" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:982.3px;top:6007.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:428.55px;top:6009.55px;width:33.1px;height:33.1px;animation-delay:-0.25s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:1349.55px;top:6009.55px;width:33.1px;height:33.1px;animation-delay:-0.62s" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:170px;top:6018px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:1364.3px;top:6024.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:443px;top:6026px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:1150.55px;top:6023.55px;width:33.1px;height:33.1px;animation-delay:-2.10s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:770.55px;top:6025.55px;width:33.1px;height:33.1px;animation-delay:-2.47s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:639.55px;top:6306.55px;width:33.1px;height:33.1px;animation-delay:-2.84s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:500.55px;top:6240.55px;width:33.1px;height:33.1px;animation-delay:-0.21s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:312.55px;top:6332.55px;width:33.1px;height:33.1px;animation-delay:-0.58s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:211.55px;top:6374.55px;width:33.1px;height:33.1px;animation-delay:-0.95s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:1367.55px;top:6352.55px;width:33.1px;height:33.1px;animation-delay:-1.32s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:340.55px;top:6106.55px;width:33.1px;height:33.1px;animation-delay:-1.69s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:211.55px;top:6221.55px;width:33.1px;height:33.1px;animation-delay:-2.06s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:781.55px;top:6227.55px;width:33.1px;height:33.1px;animation-delay:-2.43s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:605.55px;top:6106.55px;width:33.1px;height:33.1px;animation-delay:-2.80s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:911.55px;top:6125.55px;width:33.1px;height:33.1px;animation-delay:-0.17s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:1004.55px;top:6293.55px;width:33.1px;height:33.1px;animation-delay:-0.54s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:1049.55px;top:6125.55px;width:33.1px;height:33.1px;animation-delay:-0.91s" alt="" decoding="async">
+<img class="abs titila" src="p/c_dotglow.webp" style="left:1260.55px;top:6253.55px;width:33.1px;height:33.1px;animation-delay:-1.28s" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:1165.3px;top:6038.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<img class="abs " src="p/c_dot.webp" style="left:785.3px;top:6040.3px;width:4.5px;height:4.5px;" alt="" decoding="async">
+<a class="abs sumate" href="#comunidad" data-memorial="Santuario Víctimas de Cromañón" style="left:270.72px;top:5673.7px;width:323.331px;height:315.846px;border-radius:157.923px;background:#fde58b;transform:rotate(.26deg)"></a>
+<p class="abs g-b" style="left:317.12px;top:5784px;width:230.508px;font-size:24.753px;line-height:1.1;text-align:center;color:#000;transform:rotate(.26deg);pointer-events:none">¡Sumate a nuestro archivo colectivo!</p>
+<a class="abs ir" href="#comunidad" data-memorial="Santuario Víctimas de Cromañón" style="left:409px;top:5849px;width:45.285px;height:30.187px"><img src="p/c_icon2.webp" alt="" style="width:100%;height:100%"><span class="cc" style="position:absolute;left:10.87px;top:1.07px;font-size:21.12px;line-height:normal;color:#fde58b">Ir</span></a>
+<img class="abs " src="p/c_crom1.webp" style="left:974px;top:4984px;width:210px;height:143px;" alt="Zapatillas y flores en el santuario" decoding="async">
+  </section>
+
+  <!-- ================= COMUNIDAD (archivo colectivo) ================= -->
+  <section class="screen" id="s-comunidad" data-route="comunidad" data-logo="claro" style="height:1024px;background:#1b1b1b">
+    <h1 class="abs s-reg ar-tit">Archivo colectivo</h1>
+    <button class="ar-pill" data-tag="Justicia" style="left:52px;top:266px"><span>Justicia</span><span class="n">8</span></button>
+    <button class="ar-pill" data-tag="Memoria" style="left:52px;top:293px"><span>Memoria</span><span class="n">6</span></button>
+    <button class="ar-pill" data-tag="Familia" style="left:52px;top:320px"><span>Familia</span><span class="n">5</span></button>
+    <button class="ar-pill" data-tag="Música" style="left:52px;top:347px"><span>Música</span><span class="n">5</span></button>
+    <button class="ar-pill" data-tag="AMIA" style="left:52px;top:374px"><span>AMIA</span><span class="n">4</span></button>
+    <button class="ar-pill" data-tag="Homenaje" style="left:52px;top:401px"><span>Homenaje</span><span class="n">4</span></button>
+    <button class="ar-pill" data-tag="Literatura" style="left:52px;top:428px"><span>Literatura</span><span class="n">4</span></button>
+    <button class="ar-pill" data-tag="Arte" style="left:52px;top:455px"><span>Arte</span><span class="n">3</span></button>
+    <button class="ar-pill" data-tag="Cromañón" style="left:52px;top:482px"><span>Cromañón</span><span class="n">3</span></button>
+    <button class="ar-pill" data-tag="Diversidad" style="left:52px;top:509px"><span>Diversidad</span><span class="n">3</span></button>
+    <button class="ar-pill" data-tag="Inmigración" style="left:52px;top:536px"><span>Inmigración</span><span class="n">3</span></button>
+    <button class="ar-pill" data-tag="NuncaMás" style="left:52px;top:563px"><span>NuncaMás</span><span class="n">3</span></button>
+    <button class="ar-pill" data-tag="Solidaridad" style="left:52px;top:590px"><span>Solidaridad</span><span class="n">3</span></button>
+    <button class="ar-pill" data-tag="Ausencia" style="left:52px;top:617px"><span>Ausencia</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="Fe" style="left:52px;top:644px"><span>Fe</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="Fútbol" style="left:52px;top:671px"><span>Fútbol</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="Generaciones" style="left:52px;top:698px"><span>Generaciones</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="La Boca" style="left:52px;top:725px"><span>La Boca</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="Legado" style="left:52px;top:752px"><span>Legado</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="Malvinas" style="left:52px;top:779px"><span>Malvinas</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="Mujeres" style="right:54px;top:266px"><span>Mujeres</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="Mundial 86" style="right:54px;top:293px"><span>Mundial 86</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="Orgullo" style="right:54px;top:320px"><span>Orgullo</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="Sumo" style="right:54px;top:347px"><span>Sumo</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="Tango" style="right:54px;top:374px"><span>Tango</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="Testimonio" style="right:54px;top:401px"><span>Testimonio</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="Tragedia de Once" style="right:54px;top:428px"><span>Tragedia de Once</span><span class="n">2</span></button>
+    <button class="ar-pill" data-tag="Amor" style="right:54px;top:455px"><span>Amor</span><span class="n">1</span></button>
+    <button class="ar-pill" data-tag="Barrio" style="right:54px;top:482px"><span>Barrio</span><span class="n">1</span></button>
+    <button class="ar-pill" data-tag="Convivencia" style="right:54px;top:509px"><span>Convivencia</span><span class="n">1</span></button>
+    <button class="ar-pill" data-tag="DDHH" style="right:54px;top:536px"><span>DDHH</span><span class="n">1</span></button>
+    <button class="ar-pill" data-tag="Holocausto" style="right:54px;top:563px"><span>Holocausto</span><span class="n">1</span></button>
+    <button class="ar-pill" data-tag="Huella" style="right:54px;top:590px"><span>Huella</span><span class="n">1</span></button>
+    <button class="ar-pill" data-tag="Libertad" style="right:54px;top:617px"><span>Libertad</span><span class="n">1</span></button>
+    <button class="ar-pill" data-tag="NiUnaMenos" style="right:54px;top:644px"><span>NiUnaMenos</span><span class="n">1</span></button>
+    <button class="ar-pill" data-tag="Recuerdo" style="right:54px;top:671px"><span>Recuerdo</span><span class="n">1</span></button>
+    <button class="ar-pill" data-tag="Respeto" style="right:54px;top:698px"><span>Respeto</span><span class="n">1</span></button>
+    <button class="ar-pill" data-tag="Rock nacional" style="right:54px;top:725px"><span>Rock nacional</span><span class="n">1</span></button>
+    <button class="ar-pill" data-tag="Tradición" style="right:54px;top:752px"><span>Tradición</span><span class="n">1</span></button>
+    <div id="ar-luces"></div>
+    <div class="ar-modal" id="ar-modal" aria-hidden="true"><div class="ar-card" role="dialog" aria-modal="true"><img class="ar-foto" alt=""><div class="ar-panel"><p class="ar-fecha dm"></p><h2 class="ar-titulo s-med"></h2><p class="ar-cita g-l"></p><p class="ar-autor dm"></p><div class="ar-tags"></div></div></div></div>
+    <div class="ar-form" id="ar-form" aria-hidden="true"><form class="fm" role="dialog" aria-modal="true" aria-labelledby="fm-tit" novalidate>
+      <label class="fm-foto"><input type="file" accept="image/jpeg,image/png" hidden><img class="fm-prev" alt="">
+        <span class="fm-btn"><i></i><i></i></span><span class="fm-l1 g-m">Insertar foto</span><span class="fm-l2 g-l">Arrastrá una imagen o elegí un archivo<br>JPG o PNG / máx 10 MB</span></label>
+      <div class="fm-der">
+        <p class="fm-lab cc" style="left:28px;top:25.5px">archivo colectivo</p>
+        <button type="button" class="fm-x" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1.5 1.5l11 11M12.5 1.5l-11 11" stroke="#1b1b1b" stroke-width="1.2"/></svg></button>
+        <h2 class="g-m" id="fm-tit" style="left:28px;top:54px">Sumá tu aporte</h2>
+        <p class="fm-sub g-l" style="left:28px;top:103px">Compartí un recuerdo, una foto o un relato sobre este memorial. Tu aporte se suma al mapa colectivo de Rastros.</p>
+        <label class="fm-campo" style="left:28px;top:151px;width:364px"><span class="fm-lab cc">memorial</span><input class="g-l" name="memorial" type="text"></label>
+        <label class="fm-campo" style="left:28px;top:220px;width:242px"><span class="fm-lab cc">nombre y apellido</span><input class="g-l" name="nombre" type="text" placeholder="Escribí tu nombre"></label>
+        <label class="fm-campo" style="left:282px;top:220px;width:110px"><span class="fm-lab cc">fecha</span><input class="g-l" name="fecha" type="text" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10"></label>
+        <div class="fm-campo" style="left:28px;top:289px"><span class="fm-lab cc">relación con el lugar</span>
+          <div class="fm-ops"><button type="button" class="fm-op g-l">vecino/a</button><button type="button" class="fm-op g-l">familiar</button><button type="button" class="fm-op g-l">sobreviviente</button><button type="button" class="fm-op g-l">visitante</button><button type="button" class="fm-op g-l">otro</button></div></div>
+        <label class="fm-campo" style="left:28px;top:344.6px;width:364px"><span class="fm-lab cc">tu aporte</span><textarea class="g-l" name="aporte" maxlength="600"></textarea><span class="fm-cont g-l">0 / 600</span></label>
+        <div class="fm-campo" style="left:28px;top:544.6px"><span class="fm-lab g-r">etiquetas</span><div class="fm-tags"><button type="button" class="fm-mas g-l">+ sumar etiqueta</button></div></div>
+        <label class="fm-ok" style="left:28px;top:596.2px"><input type="checkbox"><span class="box"></span><span class="g-l">Acepto que mi aporte se publique en el archivo colectivo</span></label>
+        <button type="button" class="fm-b fm-cancel g-r" style="left:229px;top:624.2px">Cancelar</button>
+        <button type="submit" class="fm-b fm-send g-r" style="left:323px;top:625.2px">Enviar </button>
+      </div></form></div>
+  </section>
+
+  <!-- ================= PÁGINAS DE CADA MEMORIAL ================= -->
+  <section class="screen mem" id="s-plaza-rabino-marshall-meyer" data-route="plaza-rabino-marshall-meyer" data-nombre="Plaza Rabino Marshall Meyer" style="height:6556px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/plaza-rabino-marshall-meyer.webp" alt="Plaza Rabino Marshall Meyer" style="left:0;top:0;width:1440px;height:6556px">
+    <a class="abs ir" href="#mapa" data-punto="plaza-rabino-marshall-meyer" style="left:1330px;top:586px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Plaza Rabino Marshall Meyer" style="left:271px;top:5688px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-plazoleta-lucila-yaconis" data-route="plazoleta-lucila-yaconis" data-nombre="Plazoleta Lucila Yaconis" style="height:4575px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/plazoleta-lucila-yaconis.webp" alt="Plazoleta Lucila Yaconis" style="left:0;top:0;width:1440px;height:4575px">
+    <a class="abs ir" href="#mapa" data-punto="plazoleta-lucila-yaconis" style="left:1330px;top:476px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Plazoleta Lucila Yaconis" style="left:271px;top:3944px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-museo-sitio-de-memoria-esma" data-route="museo-sitio-de-memoria-esma" data-nombre="Museo Sitio de Memoria ESMA" style="height:5931px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/museo-sitio-de-memoria-esma.webp" alt="Museo Sitio de Memoria ESMA" style="left:0;top:0;width:1440px;height:5931px">
+    <a class="abs ir" href="#mapa" data-punto="museo-sitio-de-memoria-esma" style="left:1330px;top:547px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Museo Sitio de Memoria ESMA" style="left:271px;top:5062px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-parque-de-la-memoria" data-route="parque-de-la-memoria" data-nombre="Parque de la Memoria" style="height:6478px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/parque-de-la-memoria.webp" alt="Parque de la Memoria" style="left:0;top:0;width:1440px;height:6478px">
+    <a class="abs ir" href="#mapa" data-punto="parque-de-la-memoria" style="left:1330px;top:578px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Parque de la Memoria" style="left:271px;top:5609px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-plaza-de-la-shoa" data-route="plaza-de-la-shoa" data-nombre="Plaza de la Shoá" style="height:5702px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/plaza-de-la-shoa.webp" alt="Plaza de la Shoá" style="left:0;top:0;width:1440px;height:5702px">
+    <a class="abs ir" href="#mapa" data-punto="plaza-de-la-shoa" style="left:587px;top:528px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Plaza de la Shoá" style="left:271px;top:4832px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-cenotafio-malvinas" data-route="cenotafio-malvinas" data-nombre="Cenotafio a los Caídos en Malvinas" style="height:6455px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/cenotafio-malvinas.webp" alt="Cenotafio a los Caídos en Malvinas" style="left:0;top:0;width:1440px;height:6455px">
+    <a class="abs ir" href="#mapa" data-punto="cenotafio-malvinas" style="left:1330px;top:579px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Cenotafio a los Caídos en Malvinas" style="left:271px;top:5586px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-plaza-embajada-de-israel" data-route="plaza-embajada-de-israel" data-nombre="Plaza Embajada de Israel" style="height:5145px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/plaza-embajada-de-israel.webp" alt="Plaza Embajada de Israel" style="left:0;top:0;width:1440px;height:5145px">
+    <a class="abs ir" href="#mapa" data-punto="plaza-embajada-de-israel" style="left:1330px;top:484px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Plaza Embajada de Israel" style="left:271px;top:4277px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-plaza-amia" data-route="plaza-amia" data-nombre="Plaza AMIA" style="height:5489px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/plaza-amia.webp" alt="Plaza AMIA" style="left:0;top:0;width:1440px;height:5489px">
+    <a class="abs ir" href="#mapa" data-punto="plaza-amia" style="left:1330px;top:511px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Plaza AMIA" style="left:271px;top:4620px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-memorial-atentado-amia" data-route="memorial-atentado-amia" data-nombre="Memorial Atentado AMIA" style="height:5228px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/memorial-atentado-amia.webp" alt="Memorial Atentado AMIA" style="left:0;top:0;width:1440px;height:5228px">
+    <a class="abs ir" href="#mapa" data-punto="memorial-atentado-amia" style="left:587px;top:493px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Memorial Atentado AMIA" style="left:271px;top:4359px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-mural-hospital-de-clinicas" data-route="mural-hospital-de-clinicas" data-nombre="Mural Hospital de Clínicas" style="height:5344px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/mural-hospital-de-clinicas.webp" alt="Mural Hospital de Clínicas" style="left:0;top:0;width:1440px;height:5344px">
+    <a class="abs ir" href="#mapa" data-punto="mural-hospital-de-clinicas" style="left:1330px;top:505px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Mural Hospital de Clínicas" style="left:271px;top:4475px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-estacion-pasteur-amia" data-route="estacion-pasteur-amia" data-nombre="Estación Pasteur–AMIA" style="height:4935px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/estacion-pasteur-amia.webp" alt="Estación Pasteur–AMIA" style="left:0;top:0;width:1440px;height:4935px">
+    <a class="abs ir" href="#mapa" data-punto="estacion-pasteur-amia" style="left:1330px;top:461px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Estación Pasteur–AMIA" style="left:271px;top:4066px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-mural-52-corazones" data-route="mural-52-corazones" data-nombre="Mural 52 corazones" style="height:5966px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/mural-52-corazones.webp" alt="Mural 52 corazones" style="left:0;top:0;width:1440px;height:5966px">
+    <a class="abs ir" href="#mapa" data-punto="mural-52-corazones" style="left:1330px;top:550px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Mural 52 corazones" style="left:271px;top:5097px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-estacion-once" data-route="estacion-once" data-nombre="Estación Once–30 de Diciembre" style="height:5279px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/estacion-once.webp" alt="Estación Once–30 de Diciembre" style="left:0;top:0;width:1440px;height:5279px">
+    <a class="abs ir" href="#mapa" data-punto="estacion-once" style="left:587px;top:493px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Estación Once–30 de Diciembre" style="left:271px;top:4410px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-el-atletico" data-route="el-atletico" data-nombre="El Atlético" style="height:6723px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/el-atletico.webp" alt="El Atlético" style="left:0;top:0;width:1440px;height:6723px">
+    <a class="abs ir" href="#mapa" data-punto="el-atletico" style="left:1330px;top:601px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="El Atlético" style="left:271px;top:5854px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-automotores-orletti" data-route="automotores-orletti" data-nombre="Automotores Orletti" style="height:6281px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/automotores-orletti.webp" alt="Automotores Orletti" style="left:0;top:0;width:1440px;height:6281px">
+    <a class="abs ir" href="#mapa" data-punto="automotores-orletti" style="left:1330px;top:562px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Automotores Orletti" style="left:271px;top:5413px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-el-olimpo" data-route="el-olimpo" data-nombre="El Olimpo" style="height:6574px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/el-olimpo.webp" alt="El Olimpo" style="left:0;top:0;width:1440px;height:6574px">
+    <a class="abs ir" href="#mapa" data-punto="el-olimpo" style="left:1330px;top:590px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="El Olimpo" style="left:271px;top:5706px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-casa-victoria-ocampo" data-route="casa-victoria-ocampo" data-nombre="Casa Victoria Ocampo" style="height:5605px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/casa-victoria-ocampo.webp" alt="Casa Victoria Ocampo" style="left:0;top:0;width:1440px;height:5605px">
+    <a class="abs ir" href="#mapa" data-punto="casa-victoria-ocampo" style="left:587px;top:521px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Casa Victoria Ocampo" style="left:271px;top:4737px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-esquina-charly-garcia" data-route="esquina-charly-garcia" data-nombre="Esquina Charly García" style="height:5252px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/esquina-charly-garcia.webp" alt="Esquina Charly García" style="left:0;top:0;width:1440px;height:5252px">
+    <a class="abs ir" href="#mapa" data-punto="esquina-charly-garcia" style="left:1330px;top:495px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Esquina Charly García" style="left:271px;top:4384px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-fundacion-borges" data-route="fundacion-borges" data-nombre="Fundación Borges" style="height:6510px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/fundacion-borges.webp" alt="Fundación Borges" style="left:0;top:0;width:1440px;height:6510px">
+    <a class="abs ir" href="#mapa" data-punto="fundacion-borges" style="left:1330px;top:584px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Fundación Borges" style="left:271px;top:5641px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-estacion-carlos-jauregui" data-route="estacion-carlos-jauregui" data-nombre="Estación Carlos Jáuregui" style="height:4989px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/estacion-carlos-jauregui.webp" alt="Estación Carlos Jáuregui" style="left:0;top:0;width:1440px;height:4989px">
+    <a class="abs ir" href="#mapa" data-punto="estacion-carlos-jauregui" style="left:1330px;top:487px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Estación Carlos Jáuregui" style="left:271px;top:4121px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-museo-casa-gardel" data-route="museo-casa-gardel" data-nombre="Museo Casa Gardel" style="height:5591px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/museo-casa-gardel.webp" alt="Museo Casa Gardel" style="left:0;top:0;width:1440px;height:5591px">
+    <a class="abs ir" href="#mapa" data-punto="museo-casa-gardel" style="left:587px;top:521px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Museo Casa Gardel" style="left:271px;top:4723px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-mural-clics-modernos" data-route="mural-clics-modernos" data-nombre="Mural Clics Modernos" style="height:4783px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/mural-clics-modernos.webp" alt="Mural Clics Modernos" style="left:0;top:0;width:1440px;height:4783px">
+    <a class="abs ir" href="#mapa" data-punto="mural-clics-modernos" style="left:1330px;top:469px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Mural Clics Modernos" style="left:271px;top:3915px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-museo-de-la-inmigracion" data-route="museo-de-la-inmigracion" data-nombre="Museo de la Inmigración" style="height:6167px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/museo-de-la-inmigracion.webp" alt="Museo de la Inmigración" style="left:0;top:0;width:1440px;height:6167px">
+    <a class="abs ir" href="#mapa" data-punto="museo-de-la-inmigracion" style="left:1330px;top:551px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Museo de la Inmigración" style="left:271px;top:5299px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-luca-prodan" data-route="luca-prodan" data-nombre="Último domicilio de Luca Prodan" style="height:5391px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/luca-prodan.webp" alt="Último domicilio de Luca Prodan" style="left:0;top:0;width:1440px;height:5391px">
+    <a class="abs ir" href="#mapa" data-punto="luca-prodan" style="left:1330px;top:506px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Último domicilio de Luca Prodan" style="left:271px;top:4523px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-casa-federico-moura" data-route="casa-federico-moura" data-nombre="Casa Federico Moura" style="height:6177px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/casa-federico-moura.webp" alt="Casa Federico Moura" style="left:0;top:0;width:1440px;height:6177px">
+    <a class="abs ir" href="#mapa" data-punto="casa-federico-moura" style="left:587px;top:557px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Casa Federico Moura" style="left:271px;top:5308px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-paseo-de-la-diversidad" data-route="paseo-de-la-diversidad" data-nombre="Paseo de la Diversidad" style="height:5379px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/paseo-de-la-diversidad.webp" alt="Paseo de la Diversidad" style="left:0;top:0;width:1440px;height:5379px">
+    <a class="abs ir" href="#mapa" data-punto="paseo-de-la-diversidad" style="left:1330px;top:505px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Paseo de la Diversidad" style="left:271px;top:4510px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-casa-museo-quinquela-martin" data-route="casa-museo-quinquela-martin" data-nombre="Casa Museo Quinquela Martín" style="height:6595px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/casa-museo-quinquela-martin.webp" alt="Casa Museo Quinquela Martín" style="left:0;top:0;width:1440px;height:6595px">
+    <a class="abs ir" href="#mapa" data-punto="casa-museo-quinquela-martin" style="left:1330px;top:590px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Casa Museo Quinquela Martín" style="left:271px;top:5726px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-casa-papa-francisco" data-route="casa-papa-francisco" data-nombre="Casa Papa Francisco" style="height:5354px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/casa-papa-francisco.webp" alt="Casa Papa Francisco" style="left:0;top:0;width:1440px;height:5354px">
+    <a class="abs ir" href="#mapa" data-punto="casa-papa-francisco" style="left:1330px;top:501px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="Casa Papa Francisco" style="left:271px;top:4486px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+  <section class="screen mem" id="s-la-casa-de-d10s" data-route="la-casa-de-d10s" data-nombre="La Casa de D10S" style="height:5414px;background:#f7f7f7">
+    <img class="abs mem-img" data-src="mem/la-casa-de-d10s.webp" alt="La Casa de D10S" style="left:0;top:0;width:1440px;height:5414px">
+    <a class="abs ir" href="#mapa" data-punto="la-casa-de-d10s" style="left:587px;top:507px;width:46px;height:31px" aria-label="Ir al mapa"></a>
+    <a class="abs sumate" href="#comunidad" data-memorial="La Casa de D10S" style="left:271px;top:4546px;width:323px;height:316px;border-radius:50%" aria-label="¡Sumate a nuestro archivo colectivo!"></a>
+  </section>
+
+  <!-- ================= PERFIL ================= -->
+  <section class="screen" id="s-perfil" data-route="perfil" style="height:1024px;background:#fde58b">
+<img class="abs " src="p/perfil_foto.webp" style="left:55px;top:146.99px;width:414px;height:409px;" alt="Foto de perfil" decoding="async">
+<div class="abs" style="left:55px;top:146.99px;width:414px;height:409px;border:1px solid #000"></div>
+<div class="abs g-l" style="left:37px;top:576.04px;font-size:190px;letter-spacing:-7.6px;color:#1b1b1b;white-space:nowrap"><p style="line-height:.88">Lucía</p><p style="line-height:.88">Ferreyra</p></div>
+<p class="abs cc nowrap" style="left:506px;top:154.99px;font-size:9px;line-height:normal;color:rgba(27,27,27,.4)">EDAD</p>
+<p class="abs g-xl" style="left:506px;top:170.99px;font-size:13px;width:200px;line-height:normal;color:#1b1b1b">24 años</p>
+<div class="abs" style="left:506px;top:200.99px;width:200px;height:0.8px;background:rgba(27,27,27,.4)"></div>
+<p class="abs cc nowrap" style="left:506px;top:208.99px;font-size:9px;line-height:normal;color:rgba(27,27,27,.4)">BARRIO</p>
+<p class="abs g-xl" style="left:506px;top:224.99px;font-size:13px;width:200px;line-height:normal;color:#1b1b1b">Moreno</p>
+<div class="abs" style="left:506px;top:254.97px;width:200px;height:0.8px;background:rgba(27,27,27,.4)"></div>
+<p class="abs cc nowrap" style="left:506px;top:262.97px;font-size:9px;line-height:normal;color:rgba(27,27,27,.4)">OCUPACIÓN</p>
+<p class="abs g-xl" style="left:506px;top:278.97px;font-size:13px;width:200px;line-height:normal;color:#1b1b1b">Estudiante de Diseño Gráfico</p>
+<div class="abs" style="left:506px;top:308.97px;width:200px;height:0.8px;background:rgba(27,27,27,.4)"></div>
+<p class="abs cc nowrap" style="left:506px;top:316.97px;font-size:9px;line-height:normal;color:rgba(27,27,27,.4)">TRABAJO</p>
+<p class="abs g-xl" style="left:506px;top:332.97px;font-size:13px;width:200px;line-height:normal;color:#1b1b1b">Librería, medio tiempo</p>
+<div class="abs" style="left:506px;top:362.97px;width:200px;height:0.8px;background:rgba(27,27,27,.4)"></div>
+<div class="abs" style="left:506px;top:555.96px;width:200px;height:0.8px;background:rgba(27,27,27,.4)"></div>
+<p class="abs cc nowrap" style="left:225.95px;top:345.97px;font-size:9px;line-height:normal;color:rgba(27,27,27,.6);display:none">FOTO DE PERFIL</p>
+<p class="abs cc nowrap" style="left:506px;top:370.97px;font-size:9px;line-height:normal;color:rgba(27,27,27,.4)">SOBRE MI</p>
+<p class="abs g-xli" style="left:506px;top:386.97px;font-size:13px;width:200px;line-height:normal;color:#1b1b1b">Me gusta sacar fotos y conocer la historia de los barrios. En Instagram sigo varias cuentas de memoria y derechos humanos, y los últimos tres años fui a la marcha del 24 de marzo. Vivo en Moreno y todos los días me tomo el Sarmiento hasta Once y desde ahí camino a la facultad y al trabajo.</p>
+<div class="abs" style="left:777.0px;top:781.03px;width:81px;height:8px;background:#fde58b"></div>
+<div class="abs" style="left:777.0px;top:827.03px;width:88px;height:8px;background:#fde58b"></div>
+<div class="abs" style="left:915.95px;top:147.72px;width:0.556px;height:124.272px;background:rgba(27,27,27,.4)"></div>
+<div class="abs" style="left:1142.39px;top:148.72px;width:0.556px;height:124.272px;background:rgba(27,27,27,.4)"></div>
+<p class="abs g-l nowrap" style="left:780.0px;top:151.99px;font-size:72px;line-height:normal;letter-spacing:-2.16px;color:#1b1b1b">3</p>
+<p class="abs cc nowrap" style="left:780.0px;top:239.97px;font-size:9px;line-height:normal;color:#1b1b1b">APORTES</p>
+<p class="abs g-l nowrap" style="left:982.72px;top:151.99px;font-size:72px;line-height:normal;letter-spacing:-2.16px;color:#1b1b1b">3</p>
+<p class="abs cc nowrap" style="left:982.72px;top:239.97px;font-size:9px;line-height:normal;color:#1b1b1b">BARRIOS RECORRIDOS</p>
+<p class="abs g-l nowrap" style="left:1185.28px;top:151.99px;font-size:72px;line-height:normal;letter-spacing:-2.16px;color:#1b1b1b">7</p>
+<p class="abs cc nowrap" style="left:1185.28px;top:239.97px;font-size:9px;line-height:normal;color:#1b1b1b">LUGARES GUARDADOS</p>
+<div class="abs" style="left:780.0px;top:289.97px;width:608px;height:0.8px;background:rgba(27,27,27,.4)"></div>
+<p class="abs cc nowrap" style="left:780.0px;top:297.97px;font-size:9px;line-height:normal;color:rgba(27,27,27,.6)">MIS APORTES</p>
+<img class="abs " src="p/perfil_cromanon.webp" style="left:780.0px;top:317.97px;width:120px;height:88px;object-fit:cover" alt="Santuario Víctimas de Cromañón" decoding="async">
+<p class="abs g-l" style="left:915.95px;top:317.97px;font-size:17px;width:340px;line-height:normal;color:#1b1b1b">Santuario Víctimas de Cromañón</p>
+<p class="abs cc nowrap" style="left:1330.05px;top:325.97px;font-size:9px;line-height:normal;color:#1b1b1b">12/03/2026</p>
+<p class="abs g-l" style="left:915.95px;top:343.97px;font-size:12px;width:400px;line-height:1.4;color:rgba(27,27,27,.85)">Paso todos los días y siempre me frena. Dejé una foto de las zapatillas colgadas.</p>
+<button class="abs cc-b nowrap ver-aporte" data-aporte="{&quot;f&quot;: &quot;12/03/2026&quot;, &quot;t&quot;: &quot;Santuario Víctimas de Cromañón&quot;, &quot;q&quot;: &quot;Paso todos los días y siempre me frena. Dejé una foto de las zapatillas colgadas.&quot;, &quot;a&quot;: &quot;— LUCÍA FERREYRA&quot;, &quot;tags&quot;: [], &quot;img&quot;: &quot;p/perfil_cromanon.webp&quot;}" style="left:915.95px;top:390.97px;font-size:10px;line-height:normal;color:#1b1b1b;text-decoration:underline">ver aporte →</button>
+<div class="abs" style="left:780.0px;top:417.97px;width:608px;height:0.8px;background:rgba(27,27,27,.4)"></div>
+<img class="abs " src="p/perfil_amia.webp" style="left:780.0px;top:429.97px;width:120px;height:88px;object-fit:cover" alt="Memorial Atentado AMIA" decoding="async">
+<p class="abs g-l" style="left:915.95px;top:429.97px;font-size:17px;width:340px;line-height:normal;color:#1b1b1b">Memorial Atentado AMIA</p>
+<p class="abs cc nowrap" style="left:1330.05px;top:429.97px;font-size:9px;line-height:normal;color:#1b1b1b">18/07/2026</p>
+<p class="abs g-l" style="left:915.95px;top:455.96px;font-size:12px;width:377px;line-height:1.4;color:rgba(27,27,27,.85)">Fui al acto del aniversario por primera vez. Comparto lo que escuché ahí.</p>
+<button class="abs cc-b nowrap ver-aporte" data-aporte="{&quot;f&quot;: &quot;18/07/2026&quot;, &quot;t&quot;: &quot;Memorial Atentado AMIA&quot;, &quot;q&quot;: &quot;Fui al acto del aniversario por primera vez. Comparto lo que escuché ahí.&quot;, &quot;a&quot;: &quot;— LUCÍA FERREYRA&quot;, &quot;tags&quot;: [], &quot;img&quot;: &quot;p/perfil_amia.webp&quot;}" style="left:915.95px;top:503.96px;font-size:10px;line-height:normal;color:#1b1b1b;text-decoration:underline">ver aporte →</button>
+<div class="abs" style="left:780.0px;top:529.96px;width:608px;height:0.8px;background:rgba(27,27,27,.4)"></div>
+<img class="abs " src="p/perfil_once.webp" style="left:780.0px;top:544.96px;width:120px;height:88px;object-fit:cover" alt="Estación Once / 30 de Diciembre" decoding="async">
+<p class="abs g-l" style="left:915.95px;top:544.96px;font-size:17px;width:340px;line-height:normal;color:#1b1b1b">Estación Once / 30 de Diciembre</p>
+<p class="abs cc nowrap" style="left:1330.05px;top:533.96px;font-size:9px;line-height:normal;color:#1b1b1b">22/02/2026</p>
+<p class="abs g-l" style="left:915.95px;top:571.04px;font-size:12px;width:400px;line-height:1.4;color:rgba(27,27,27,.85)">Bajo acá todos los días. El mural del andén me hace pensar en los que viajaban como yo.</p>
+<button class="abs cc-b nowrap ver-aporte" data-aporte="{&quot;f&quot;: &quot;22/02/2026&quot;, &quot;t&quot;: &quot;Estación Once / 30 de Diciembre&quot;, &quot;q&quot;: &quot;Bajo acá todos los días. El mural del andén me hace pensar en los que viajaban como yo.&quot;, &quot;a&quot;: &quot;— LUCÍA FERREYRA&quot;, &quot;tags&quot;: [], &quot;img&quot;: &quot;p/perfil_once.webp&quot;}" style="left:915.95px;top:619.04px;font-size:10px;line-height:normal;color:#1b1b1b;text-decoration:underline">ver aporte →</button>
+<div class="abs" style="left:780.0px;top:647.04px;width:608px;height:0.8px;background:rgba(27,27,27,.4)"></div>
+<p class="abs cc nowrap" style="left:780.0px;top:658.04px;font-size:9px;line-height:normal;color:rgba(27,27,27,.6)">MIS GUARDADOS</p>
+<p class="abs g-l" style="left:780.0px;top:678.03px;font-size:13px;width:608px;line-height:1.5;color:#1b1b1b">Santuario Cromañón, Estación Once, Estación Pasteur / AMIA, Memorial AMIA, Mural 52 Corazones, Mural Clics Modernos, Plaza AMIA.</p>
+<div class="abs" style="left:780.0px;top:740.03px;width:608px;height:0.8px;background:rgba(27,27,27,.4)"></div>
+<p class="abs cc nowrap" style="left:780.0px;top:748.03px;font-size:9px;line-height:normal;color:rgba(27,27,27,.6)">MIS RECORRIDOS</p>
+<p class="abs g-l nowrap" style="left:780.0px;top:774.03px;font-size:15px;line-height:normal;color:#1b1b1b">Once a pie</p>
+<p class="abs g-l" style="left:929.95px;top:776.03px;font-size:12px;width:330px;line-height:normal;color:rgba(27,27,27,.85)">Cromañón → Estación Once → Pasteur / AMIA → Memorial AMIA</p>
+<p class="abs cc nowrap" style="left:1278.05px;top:778.03px;font-size:9px;line-height:normal;color:#1b1b1b">4 lugares - 1,2 km</p>
+<p class="abs g-l nowrap" style="left:780.0px;top:820.03px;font-size:15px;line-height:normal;color:#1b1b1b">Con amigas</p>
+<p class="abs g-l" style="left:929.95px;top:822.03px;font-size:12px;width:330px;line-height:normal;color:rgba(27,27,27,.85)">Mural 52 Corazones → Mural Clics Modernos</p>
+<p class="abs cc nowrap" style="left:1278.05px;top:824.03px;font-size:9px;line-height:normal;color:#1b1b1b">2 lugares - 2,8 km</p>
+<div class="ar-modal" id="pf-modal" aria-hidden="true"><div class="ar-card" role="dialog" aria-modal="true"><img class="ar-foto" alt=""><div class="ar-panel"><p class="ar-fecha dm"></p><h2 class="ar-titulo s-med"></h2><p class="ar-cita g-l"></p><p class="ar-autor dm"></p><div class="ar-tags"></div></div></div></div>
+  </section>
+
+  <!-- ================= ¿QUIÉNES SOMOS? ================= -->
+  <section class="screen" id="s-quienes" data-route="quienes-somos" data-logo="hero" style="height:3438px;background:#f7f7f7">
+<img class="abs " src="p/qs_hero.webp" style="left:0px;top:0px;width:1440px;height:720px;" alt="Render nocturno de la intervención Rastros" decoding="async">
+<div class="abs" style="left:0;top:0;width:1440px;height:720px;background:linear-gradient(to bottom,rgba(27,27,27,0),rgba(27,27,27,.75))"></div>
+<div class="abs s-med nowrap" style="left:51px;top:333px;font-size:174.514px;color:#f7f7f7"><p style="line-height:1.15;white-space:pre">  QUIÉNES</p><p style="line-height:.9">SOMOS?</p></div>
+<p class="abs s-med" style="left:55.02px;top:333px;font-size:174.514px;line-height:1.15;color:#f7f7f7"><span class="espejo">¿</span></p>
+<div class="abs" style="left:0;top:1161.89px;width:1440px;height:352px;background:#8894f8"></div>
+<div class="abs s-med" style="left:55px;top:1251.39px;width:377.8px;font-size:81.569px;line-height:1.15;color:#f7f7f7"><p>NUESTRA</p><p>MISIÓN</p></div>
+<p class="abs g-l" style="left:508.98px;top:1251.03px;font-size:33.732px;width:876.068px;line-height:1.3;color:#f7f7f7">Buscamos recuperar historias que muchas veces pasan desapercibidas, acercándolas a las personas a través de experiencias que invitan a descubrir, reconocer y conectar con las huellas del pasado.</p>
+<p class="abs s-med" style="left:55px;top:1593.85px;font-size:59.64px;width:518.9px;line-height:1.15;color:#1b1b1b;white-space:pre">  QUÉ HACEMOS?</p>
+<p class="abs s-med" style="left:55px;top:1593.85px;font-size:59.64px;line-height:1.15;color:#1b1b1b"><span class="espejo">¿</span></p>
+<div class="abs" style="left:0;top:2583.11px;width:1440px;height:367px;background:#f9e697"></div>
+<p class="abs s-med" style="left:80.5px;top:2643.11px;font-size:29.82px;width:331px;line-height:1.15;color:#1b1b1b;white-space:pre">  CÓMO LO HACEMOS?</p>
+<p class="abs s-med" style="left:80.5px;top:2643.11px;font-size:29.82px;line-height:1.15;color:#1b1b1b"><span class="espejo">¿</span></p>
+<p class="abs g-l" style="left:80px;top:2698.08px;font-size:40px;width:1100px;line-height:1.25;color:#1b1b1b">A través de la luz y la sombra, hacemos presentes a las personas que conmemoramos, generando una experiencia que invita a detenernos, permanecer y conectar con ellas.</p>
+<div class="abs" style="left:80px;top:3023.04px;width:620px;height:2px;background:#1b1b1b"></div>
+<div class="abs" style="left:740px;top:3023.04px;width:620px;height:2px;background:#1b1b1b"></div>
+<p class="abs s-med" style="left:80px;top:3047.04px;font-size:40px;width:291px;line-height:1.15;color:#1b1b1b;white-space:pre">  Para qué?</p>
+<p class="abs s-med" style="left:80px;top:3047.04px;font-size:40px;line-height:1.15;color:#1b1b1b"><span class="espejo">¿</span></p>
+<p class="abs s-med" style="left:740px;top:3047.04px;font-size:40px;width:291px;line-height:1.15;color:#1b1b1b;white-space:pre">  Para quien?</p>
+<p class="abs s-med" style="left:741px;top:3047.04px;font-size:40px;line-height:1.15;color:#1b1b1b"><span class="espejo">¿</span></p>
+<p class="abs g-l" style="left:80px;top:3113.04px;font-size:25px;width:530px;line-height:1.25;color:#1b1b1b;opacity:.75">Que perdure en el tiempo, sobre todo para las generaciones futuras.</p>
+<p class="abs g-l" style="left:740px;top:3113.04px;font-size:25px;width:616px;line-height:1.25;color:#1b1b1b;opacity:.75">Acercarse a lo que conmemora un memorial de modo accesible y sensible, para despertar una conexión emocional que perdure.</p>
+<p class="abs g-r nowrap" style="left:1000px;top:3385.04px;font-size:10px;line-height:normal;letter-spacing:.8px;color:#f7f7f7;opacity:.85">QUIÉNES SOMOS</p>
+<div class="abs" style="left:103.0px;top:2327.11px;width:315px;height:167px;background:#fde58b;border:1px solid #000"></div>
+<div class="abs" style="left:574.0px;top:2327.11px;width:315px;height:167px;background:#fde58b;border:1px solid #000"></div>
+<div class="abs" style="left:1023.0px;top:2327.11px;width:315px;height:167px;background:#fde58b;border:1px solid #000"></div>
+<img class="abs " src="p/qs_activar.webp" style="left:186.12px;top:2285.16px;width:175.444px;height:60.243px;" alt="" decoding="async">
+<img class="abs " src="p/qs_memorializar.webp" style="left:1087.29px;top:2284.17px;width:293.814px;height:60.244px;" alt="" decoding="async">
+<img class="abs " src="p/qs_guiar.webp" style="left:648.29px;top:2285.17px;width:140.566px;height:60.243px;" alt="" decoding="async">
+<p class="abs s-med nowrap" style="left:206.2px;top:2290.45px;font-size:42.276px;line-height:1.15;color:#1b1b1b">Activar</p>
+<p class="abs s-med nowrap" style="left:1107.37px;top:2289.45px;font-size:42.276px;line-height:1.15;color:#1b1b1b">Memorializar</p>
+<p class="abs s-med nowrap" style="left:668.4px;top:2290.45px;font-size:42.276px;line-height:1.15;color:#1b1b1b">Guiar</p>
+<p class="abs g-xl" style="left:125px;top:2361.11px;font-size:16px;width:279px;line-height:1.15;color:#1b1b1b">En las zonas de llegada más frecuentes del barrio, generamos curiosidad por los hechos y comunicamos la cercanía de los memoriales presentes.</p>
+<p class="abs g-xl" style="left:596px;top:2361.11px;font-size:16px;width:237px;line-height:1.15;color:#1b1b1b">A través de señalización en el piso, guiamos a las personas que transiten a 500 metros del memorial hacia el.</p>
+<p class="abs g-xl" style="left:1045px;top:2361.11px;font-size:16px;width:237px;line-height:1.15;color:#1b1b1b">Intervenimos memoriales con la propuesta objetual de Rastros para generar recorridos más sensibles que conecten a las personas con la memoria.</p>
+<img class="abs " src="p/qs_n1.webp" style="left:91px;top:2284.11px;width:62.357px;height:62.357px;" alt="" decoding="async">
+<div class="abs" style="left:550px;top:2284.11px;width:62.357px;height:62.357px;border-radius:50%;background:#fde58b;border:1.057px solid #1b1b1b"></div>
+<img class="abs " src="p/qs_n3.webp" style="left:988.95px;top:2283.11px;width:62.357px;height:62.357px;" alt="" decoding="async">
+<p class="abs s-semi" style="left:113.19999999999999px;top:2291.51px;font-size:42.276px;width:19.024px;line-height:1.15;text-align:center;color:#000">1</p>
+<p class="abs s-semi" style="left:572.2px;top:2291.51px;font-size:42.276px;width:19.024px;line-height:1.15;text-align:center;color:#000">2</p>
+<p class="abs s-semi" style="left:1011.15px;top:2290.51px;font-size:42.276px;width:19.024px;line-height:1.15;text-align:center;color:#000">3</p>
+<p class="abs s-reg" style="left:113px;top:810.92px;font-size:92.387px;width:1214px;line-height:.94;text-align:center;color:#1b1b1b">Proponemos una nueva forma de encontrarnos con la memoria en la ciudad.</p>
+<img class="abs " src="p/qs_c1.webp" style="left:55px;top:1748.85px;width:461px;height:461px;border-radius:50%" alt="Activar: cartel “Estás en zona de memorial”" decoding="async">
+<img class="abs " src="p/qs_c2.webp" style="left:500.95px;top:1748.85px;width:461px;height:461px;border-radius:50%" alt="Guiar: señalización en el piso" decoding="async">
+<img class="abs " src="p/qs_c3.webp" style="left:923.95px;top:1748.85px;width:461px;height:461px;border-radius:50%" alt="Memorializar: luces en el piso" decoding="async">
+  </section>
+
+  <!-- ================= PIE DE PÁGINA (todas las pantallas) ================= -->
+  <footer class="pie" id="pie">
+    <p class="pie-logo"><span class="s-reg-a">r</span><span class="s-reg">ast</span><span class="s-reg-a">r</span><span class="s-reg">os</span></p>
+    <p class="pie-lema g-l">Que queden rastros de la memoria, en tu memoria.</p>
+    <div class="pie-col"><p class="pie-dato g-l">@rastros.ba</p></div>
+    <div class="pie-col"><a class="pie-dato g-l" href="mailto:rastros@gmail.com">rastros@gmail.com</a></div>
+    <form class="pie-news" id="pie-news" novalidate>
+      <label class="pie-lab cc" for="pie-mail">suscribite a la newsletter</label>
+      <div class="pie-fila"><input class="g-l" id="pie-mail" type="email" placeholder="Tu mail" autocomplete="email"><button class="cc" type="submit">Suscribirme</button></div>
+    </form>
+  </footer>
+
+  <!-- ================= UI fija: logo + menú ================= -->
+  <div class="fixed-ui" id="ui-global">
+    <a class="logo" href="#quienes-somos" aria-label="rastros — ¿Quiénes somos?"><span class="s-reg-a">r</span><span class="s-reg">ast</span><span class="s-reg-a">r</span><span class="s-reg">os</span></a>
+    <button class="menu-btn" id="menu-btn" aria-haspopup="true" aria-expanded="false">
+      <svg width="63" height="63" viewBox="0 0 62.6 62.3" aria-hidden="true">
+        <g fill="#1b1b1b" stroke="#fff" stroke-width="2"><circle cx="16.9" cy="31.2" r="12"/><circle cx="31.8" cy="31.2" r="12"/><circle cx="45.7" cy="31.2" r="12"/></g>
+        <g fill="#1b1b1b"><circle cx="16.9" cy="31.2" r="12"/><circle cx="31.8" cy="31.2" r="12"/><circle cx="45.7" cy="31.2" r="12"/></g>
+      </svg>
+      <span class="lbl cc-b">Menú</span>
+    </button>
+    <nav class="menu-pop" id="menu-pop" aria-label="Menú">
+      <a href="#inicio" style="left:49px;top:12px;width:68px"><span class="cc" style="left:8px">Inicio</span></a>
+      <a href="#mapa" style="left:65px;top:42px;width:52px"><span class="cc" style="left:10px">Mapa</span></a>
+      <a href="#memoriales" style="left:16px;top:73px;width:101px"><span class="cc" style="left:8px">Memoriales</span></a>
+      <a class="k" href="#comunidad" style="left:24px;top:104px;width:93px"><span class="cc" style="left:8px">Comunidad</span></a>
+      <a class="k" href="#perfil" style="left:49px;top:135px;width:68px"><span class="cc" style="left:8px">Perfil</span></a>
+    </nav>
+  </div>
+</div>
+<script src="js/data-home.js"></script>
+<script src="js/data-archivo.js"></script>
+<script src="js/app.js"></script>
+<script src="js/secciones.js"></script>
+</body>
+</html>
