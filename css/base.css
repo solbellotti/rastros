@@ -1,0 +1,76 @@
+/* ===== Tipografías =====
+   Seismic y Calling Code vienen del kit de Adobe Fonts (pcq1izl).
+   Los @font-face locales son solo respaldo por si el kit no carga
+   (por ejemplo, si el dominio todavía no está habilitado en Adobe). */
+@font-face{font-family:"SeismicLocal";src:url("../fonts/SeismicLatinVF.otf") format("opentype");font-weight:100 700;font-display:swap}
+@font-face{font-family:"CallingLocal";src:url("../fonts/CallingCode-Regular.otf") format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Geologica";src:url("../fonts/Geologica-VF.ttf") format("truetype");font-weight:100 900;font-display:swap}
+
+:root{
+  --amarillo:#fde58b;
+  --negro:#1b1b1b;
+  --z:1;
+  --seismic:"seismic-latin-variable","SeismicLocal",sans-serif;
+  --calling:"calling-code","CallingLocal",monospace;
+  --geologica:"Geologica",sans-serif;
+  --e-quick:cubic-bezier(.25,.1,.25,1);
+  --e-out:cubic-bezier(.16,1,.3,1);
+  --e-inout:cubic-bezier(.65,0,.35,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;overflow-x:hidden}
+body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+#app{width:1440px;zoom:var(--z);position:relative}
+img{display:block;user-select:none;-webkit-user-drag:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+/* Estilos tipográficos (equivalentes a los estilos de Figma) */
+.s-reg{font-family:var(--seismic);font-variation-settings:'wght' 400,'SEIS' 0;font-weight:400}
+.s-reg-a{font-family:var(--seismic);font-variation-settings:'wght' 400,'SEIS' 50;font-weight:400}
+.s-med{font-family:var(--seismic);font-variation-settings:'wght' 500,'SEIS' 0;font-weight:500}
+.s-semi{font-family:var(--seismic);font-variation-settings:'wght' 600,'SEIS' 0;font-weight:600}
+.s-semi-a{font-family:var(--seismic);font-variation-settings:'wght' 600,'SEIS' 50;font-weight:600}
+.cc{font-family:var(--calling);font-weight:400;font-style:normal}
+.cc-b{font-family:var(--calling);font-weight:700;font-style:normal}
+.cc-i{font-family:var(--calling);font-weight:400;font-style:italic}
+.g{font-family:var(--geologica);font-variation-settings:'CRSV' 0,'SHRP' 0,'slnt' 0}
+.g-xl{font-family:var(--geologica);font-weight:200;font-variation-settings:'wght' 200,'CRSV' 0,'SHRP' 0,'slnt' 0}
+.g-l{font-family:var(--geologica);font-weight:300;font-variation-settings:'wght' 300,'CRSV' 0,'SHRP' 0,'slnt' 0}
+.g-r{font-family:var(--geologica);font-weight:400;font-variation-settings:'wght' 400,'CRSV' 0,'SHRP' 0,'slnt' 0}
+.g-m{font-family:var(--geologica);font-weight:500;font-variation-settings:'wght' 500,'CRSV' 0,'SHRP' 0,'slnt' 0}
+.g-sb{font-family:var(--geologica);font-weight:600;font-variation-settings:'wght' 600,'CRSV' 0,'SHRP' 0,'slnt' 0}
+.g-b{font-family:var(--geologica);font-weight:700;font-variation-settings:'wght' 700,'CRSV' 0,'SHRP' 0,'slnt' 0}
+.g-xli{font-family:var(--geologica);font-weight:200;font-variation-settings:'wght' 200,'CRSV' 1,'SHRP' 0,'slnt' -12}
+.g-li{font-family:var(--geologica);font-weight:300;font-variation-settings:'wght' 300,'CRSV' 1,'SHRP' 0,'slnt' -12}
+
+.abs{position:absolute}
+.nowrap{white-space:nowrap}
+
+/* ===== Pantallas ===== */
+.screen{position:relative;width:1440px;display:none;overflow:hidden;background:#fff}
+.screen.on{display:block}
+.screen.fade-in{animation:screenIn .45s var(--e-quick) both}
+@keyframes screenIn{from{opacity:0}to{opacity:1}}
+
+/* Fondo con ruido (efecto NOISE 5% de Figma) */
+.noise{position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity:.05}
+
+/* ===== Logo rastros ===== */
+.logo{position:absolute;left:52px;top:31px;width:98.7px;height:28.46px;font-size:29.41px;line-height:normal;color:var(--negro);white-space:nowrap;z-index:50;cursor:pointer;text-decoration:none}
+.logo span{display:inline}
+
+/* ===== Botón Menú ===== */
+.menu-btn{position:absolute;left:1342px;top:17px;width:62.6px;height:62.3px;z-index:60}
+.menu-btn svg{position:absolute;left:0;top:0;overflow:visible}
+.menu-btn .lbl{position:absolute;left:15px;top:23.6px;font-size:15px;line-height:1;color:#fff;white-space:nowrap}
+.menu-pop{position:absolute;left:1284px;top:57px;width:136px;height:173px;z-index:61;opacity:0;pointer-events:none;transition:opacity .3s var(--e-quick)}
+.menu-pop.open{opacity:1;pointer-events:auto}
+.menu-pop a{position:absolute;height:24px;border-radius:12px;border:1px solid #fff;background:var(--negro);color:#fff;text-decoration:none;font-size:15px;line-height:1;transition:border-color .3s var(--e-quick),color .3s var(--e-quick)}
+.menu-pop a.k{background:#000}
+.menu-pop a span{position:absolute;left:8px;top:4px;white-space:nowrap}
+.menu-pop a:hover{border-color:var(--amarillo);color:var(--amarillo)}
+/* fijos (siguen al usuario cuando la página scrollea) */
+.fixed-ui{position:fixed;left:0;top:0;width:1440px;height:0;z-index:70;pointer-events:none}
+.fixed-ui > *{pointer-events:auto}

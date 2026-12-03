@@ -1,0 +1,224 @@
+/* ===================================================================
+   Logo: siempre el mismo tamaño; cambia solo el color según el fondo
+   =================================================================== */
+.logo{transition:color .45s var(--e-quick)}
+#app[data-logo="claro"] .logo,
+#app[data-logo="hero"] .logo{color:#f7f7f7}
+
+/* ===================================================================
+   MAPA animado
+   =================================================================== */
+#s-mapa{background:#fff}
+.mp-capa{position:absolute;left:0;top:0;width:1440px;height:1024px;pointer-events:none}
+.mp-capa img{position:absolute;max-width:none}
+svg.mp-capa{overflow:visible}
+
+/* estado inicial (antes de animar) */
+#s-mapa .mp-glow,#s-mapa .mp-barrios,#s-mapa .mp-puntos{opacity:0}
+#s-mapa .mp-con .mk{fill:none;stroke:#fff;stroke-width:8;stroke-dasharray:1 1;stroke-dashoffset:1}
+#s-mapa .mp-brotes path{stroke-dasharray:1 1;stroke-dashoffset:1}
+#s-mapa .mp-nom{clip-path:inset(0 100% 0 0)}
+#s-mapa .mp-nom.izq{clip-path:inset(0 0 0 100%)}
+#s-mapa .mp-pt{opacity:0;pointer-events:none}
+
+/* secuencia */
+#s-mapa.anim .mp-glow{animation:mpFade 1.6s var(--e-quick) .05s both}
+#s-mapa.anim .mp-barrios{animation:mpFade 1.4s var(--e-quick) .35s both}
+#s-mapa.anim .mp-con .mk{animation:mpDraw 2.1s var(--e-inout) both;animation-delay:calc(.6s + var(--i) * 55ms)}
+#s-mapa.anim .mp-puntos{animation:mpPuntos 1s var(--e-out) 1.5s both}
+#s-mapa.anim .mp-brotes path{animation:mpDraw .7s var(--e-inout) both;animation-delay:calc(2.2s + var(--i) * 45ms)}
+#s-mapa.anim .mp-nom{animation:mpNom .6s var(--e-out) both;animation-delay:calc(2.75s + var(--i) * 45ms)}
+#s-mapa.anim .mp-pt{animation:mpFade .3s linear 2s both;pointer-events:auto}
+@keyframes mpFade{from{opacity:0}to{opacity:1}}
+@keyframes mpDraw{to{stroke-dashoffset:0}}
+@keyframes mpPuntos{from{opacity:0;transform:scale(.985);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes mpNom{to{clip-path:inset(0 0 0 0)}}
+.mp-puntos{transform-origin:780px 530px}
+
+/* nombres de los memoriales */
+.mp-nom{position:absolute;font-size:13.084px;line-height:13px;text-transform:uppercase;color:#000;white-space:nowrap;pointer-events:none}
+
+/* botones de categoría (mismo componente del inicio) */
+#s-mapa .cat{top:37px}
+#s-mapa .cat:hover .box{background-color:var(--c)}
+#s-mapa .cat:hover .t{color:#fff}
+#s-mapa .cat.dash:hover svg rect{fill:var(--negro);stroke:#fff}
+#s-mapa .cat.dash:hover .box{background:none}
+/* al pasar por una categoría, sus recorridos quedan al frente */
+.mp-con .cx{transition:opacity .5s var(--e-quick)}
+#s-mapa[data-cat] .mp-con .cx{opacity:.12}
+#s-mapa[data-cat="tema"] .mp-con .cx[data-cat="tema"],
+#s-mapa[data-cat="tiempo"] .mp-con .cx[data-cat="tiempo"],
+#s-mapa[data-cat="valores"] .mp-con .cx[data-cat="valores"],
+#s-mapa[data-cat="territorio"] .mp-con .cx[data-cat="territorio"]{opacity:1}
+
+/* puntos con hover */
+.mp-pt{position:absolute;width:24px;height:24px;border-radius:50%;z-index:6}
+.mp-pt img{position:absolute;left:-12px;top:-12px;width:48px;height:48px;max-width:none;opacity:0;transform:scale(.6);transition:opacity .35s var(--e-quick),transform .45s var(--e-out);pointer-events:none}
+.mp-pt:hover img,.mp-pt.on img{opacity:1;transform:none}
+
+/* tarjeta (hover / Casa …) */
+.mp-card{position:absolute;width:260.8px;height:184px;z-index:8;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .2s ease-out,transform .25s ease-out}
+.mp-card img{width:260.8px;height:184px;max-width:none}
+.mp-card.on{opacity:1;pointer-events:auto;transform:none}
+.mp-card a{position:absolute;top:27px;height:15px;border-radius:8px}
+.mp-card .vi{left:32px;width:46px}
+.mp-card .ir2{left:78px;width:20px}
+
+/* ===================================================================
+   ARCHIVO COLECTIVO (Comunidad)
+   =================================================================== */
+#s-comunidad{color:#f7f7f7}
+.ar-tit{left:52px;top:95px;width:410px;margin:0;font-size:91.1px;line-height:.77;color:#fde58b;font-weight:400}
+
+.ar-pill{position:absolute;height:22.6px;display:flex;align-items:center;gap:6px;padding:0 10px;border:.8px solid rgba(198,198,198,.6);border-radius:20px;font-family:var(--calling);font-size:10px;line-height:13px;color:#c6c6c6;white-space:nowrap;z-index:3;transition:background-color .3s var(--e-quick),border-color .3s var(--e-quick),color .3s var(--e-quick)}
+.ar-pill .n{opacity:.6}
+.ar-pill:hover{border-color:#f9e697;color:#f9e697}
+.ar-pill.on{background:#f9e697;border-color:#f9e697;color:#1b1b1b}
+
+#ar-luces{position:absolute;left:0;top:0;width:1440px;height:1024px}
+.luz{position:absolute;width:37px;height:37px;z-index:2;transition:opacity .45s var(--e-quick)}
+.luz .o,.luz .i{position:absolute;border-radius:50%;background:#fde58b;transition:all .25s ease-out}
+.luz .o{left:0;top:0;width:37px;height:37px;opacity:.3;filter:blur(2.96px)}
+.luz .i{left:5px;top:5px;width:27.6px;height:27.6px}
+.luz .ring{position:absolute;left:-4px;top:-4px;width:45px;height:45px;border-radius:50%;border:.8px solid rgba(249,230,151,.6);opacity:0;transform:scale(.85);transition:opacity .35s var(--e-quick),transform .35s var(--e-out);pointer-events:none}
+.luz:hover{z-index:4}
+.luz:hover .o{left:-5.6px;top:-5.6px;width:48.1px;height:48.1px}
+.luz:hover .i{left:.55px;top:.55px;width:35.9px;height:35.9px}
+.luz .pv{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.luz .pv span{position:absolute;white-space:nowrap;line-height:normal;opacity:0;transform:translateY(3px);transition:opacity .25s ease-out,transform .3s ease-out;transition-delay:0s}
+.luz .pv .r{font-family:var(--geologica);font-weight:400;font-variation-settings:'wght' 400;font-size:10px;color:#f9e697}
+.luz .pv .l{font-family:var(--geologica);font-weight:300;font-variation-settings:'wght' 300;font-size:8.5px;color:#f7f7f7}
+.luz:hover .pv span{opacity:var(--o);transform:none;transition-delay:var(--d)}
+#s-comunidad.filtrando .luz{opacity:.12}
+#s-comunidad.filtrando .luz.si{opacity:1}
+#s-comunidad.filtrando .luz.si .ring{opacity:1;transform:none}
+
+/* modal de aporte */
+.ar-modal,.ar-form{position:absolute;left:0;top:0;width:1440px;height:1024px;z-index:80;opacity:0;pointer-events:none;transition:opacity .35s var(--e-quick)}
+.ar-modal{background:rgba(27,27,27,.7)}
+.ar-form{background:rgba(27,27,27,.9)}
+.ar-modal.open,.ar-form.open{opacity:1;pointer-events:auto}
+.ar-card{position:absolute;left:400px;top:372px;width:640px;min-height:280.6px;display:flex;background:#f7f7f7;color:#1b1b1b;transform:translateY(10px);transition:transform .45s var(--e-out)}
+.ar-modal.open .ar-card{transform:none}
+.ar-foto{width:300px;height:280.6px;object-fit:cover;flex:none}
+.ar-panel{width:340px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.ar-fecha{font-size:9px;line-height:12px;color:rgba(27,27,27,.6);text-align:right}
+.ar-titulo{margin:0;font-size:26px;line-height:1.05;letter-spacing:-.015em;text-transform:uppercase;font-weight:500}
+.ar-cita{font-size:10.5px;line-height:1.5;color:rgba(27,27,27,.9)}
+.ar-autor{font-size:9px;line-height:12px;font-weight:500}
+.ar-tags{display:flex;gap:3px;flex-wrap:wrap}
+.tag{position:relative;height:16.3px;display:inline-block}
+.tag svg{position:absolute;left:0;top:.5px;overflow:visible}
+.tag span{position:relative;display:block;padding:0 4px 0 4.1px;font-family:var(--geologica);font-weight:200;font-variation-settings:'wght' 200;font-size:13.16px;line-height:16px;color:#141414;white-space:nowrap}
+
+/* formulario "Sumá tu aporte" */
+.fm{position:absolute;left:350px;top:172px;width:740px;height:680.2px;background:#f7f7f7;color:#1b1b1b;box-shadow:0 12px 40px rgba(0,0,0,.2);transform:translateY(10px);transition:transform .45s var(--e-out)}
+.ar-form.open .fm{transform:none}
+.fm-foto{position:absolute;left:0;top:0;width:320px;height:680.2px;background:#ededed;cursor:pointer;overflow:hidden}
+.fm-foto::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  repeating-linear-gradient(90deg,rgba(27,27,27,.3) 0 6px,transparent 6px 11px) top/100% 1px no-repeat,
+  repeating-linear-gradient(90deg,rgba(27,27,27,.3) 0 6px,transparent 6px 11px) bottom/100% 1px no-repeat,
+  repeating-linear-gradient(180deg,rgba(27,27,27,.3) 0 6px,transparent 6px 11px) left/1px 100% no-repeat,
+  repeating-linear-gradient(180deg,rgba(27,27,27,.3) 0 6px,transparent 6px 11px) right/1px 100% no-repeat}
+.fm-foto.drag{background:#e4e4e4}
+.fm-prev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.fm-foto.con .fm-prev{display:block}
+.fm-foto.con .fm-btn,.fm-foto.con .fm-l1,.fm-foto.con .fm-l2{opacity:0}
+.fm-btn{position:absolute;left:132px;top:274.1px;width:56px;height:56px;border-radius:28px;background:#f9e697;transition:transform .3s var(--e-out)}
+.fm-foto:hover .fm-btn{transform:scale(1.06)}
+.fm-btn i{position:absolute;background:#1b1b1b}
+.fm-btn i:first-child{left:19px;top:27.2px;width:18px;height:1.5px}
+.fm-btn i:last-child{left:27.3px;top:19px;width:1.5px;height:18px}
+.fm-l1{position:absolute;left:0;width:320px;top:344.1px;text-align:center;font-size:14px;line-height:18px}
+.fm-l2{position:absolute;left:0;width:320px;top:376.1px;text-align:center;font-size:10px;line-height:1.5;opacity:.7}
+.fm-der{position:absolute;left:320px;top:0;width:420px;height:680.2px}
+.fm-der > *{position:absolute;margin:0}
+.fm-lab{font-size:9px;line-height:11px;letter-spacing:.04em;text-transform:uppercase;display:block}
+.fm-x{left:378px;top:24px;width:14px;height:14px}
+.fm-der h2{font-size:26px;line-height:33px;font-weight:500}
+.fm-sub{width:364px;font-size:10.5px;line-height:1.5}
+.fm-campo{display:flex;flex-direction:column;gap:6px}
+.fm-campo input,.fm-campo textarea{width:100%;height:36px;border:1px solid #c6c6c6;background:#fff;border-radius:0;padding:0 12px;font-size:11px;color:#1b1b1b;outline:none;transition:border-color .25s var(--e-quick)}
+.fm-campo input:focus,.fm-campo textarea:focus{border-color:#1b1b1b}
+.fm-campo input::placeholder{color:rgba(27,27,27,.4);opacity:1}
+.fm-campo textarea{height:150px;padding:10px 12px 0;resize:none;line-height:1.4}
+.fm-cont{font-size:9px;line-height:11px;text-align:right;opacity:.5}
+.fm-ops{display:flex;gap:6px}
+.fm-op,.fm-mas{height:22.6px;padding:0 10px;border:.8px solid #1b1b1b;border-radius:20px;font-size:10px;line-height:13px;white-space:nowrap;transition:background-color .25s var(--e-quick)}
+.fm-op:hover{background:rgba(249,230,151,.5)}
+.fm-op.on{background:#f9e697}
+.fm-tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;width:364px}
+.fm-mas{height:18.6px;padding:0 8px;border:.8px dashed rgba(27,27,27,.5)}
+.fm-tags input{height:18.6px;width:110px;border:.8px solid #1b1b1b;border-radius:20px;padding:0 8px;font-family:var(--geologica);font-weight:300;font-size:10px;outline:none;background:#fff}
+.fm-ok{display:flex;gap:8px;align-items:center;cursor:pointer}
+.fm-ok input{position:absolute;opacity:0;width:0;height:0}
+.fm-ok .box{width:12px;height:12px;background:#fff;border:.8px solid #1b1b1b;position:relative}
+.fm-ok input:checked + .box::after{content:"";position:absolute;left:3.2px;top:.6px;width:3.5px;height:7px;border:solid #1b1b1b;border-width:0 1.2px 1.2px 0;transform:rotate(45deg)}
+.fm-ok span:last-child{font-size:9.5px;line-height:12px}
+.fm-b{height:32px;padding:0 18px;border-radius:30px;font-size:11px;line-height:14px;transition:opacity .25s var(--e-quick),background-color .25s var(--e-quick)}
+.fm-cancel{border:1px solid #1b1b1b;width:84px}
+.fm-cancel:hover{background:rgba(27,27,27,.06)}
+.fm-send{height:30px;width:69px;background:#1b1b1b;color:#f7f7f7}
+.fm-send:hover{opacity:.85}
+
+/* ===================================================================
+   Páginas de cada memorial
+   =================================================================== */
+.mem-img{max-width:none}
+.mem .ir,.mem .sumate{z-index:3}
+
+/* con el modal o el formulario abiertos, la capa oscura también cubre logo y menú (como en Figma) */
+#ui-global{transition:opacity .35s var(--e-quick)}
+#app[data-capa="modal"] #ui-global{opacity:.3;pointer-events:none}
+#app[data-capa="form"] #ui-global{opacity:.1;pointer-events:none}
+#app[data-capa] #ui-global > *{pointer-events:none}
+
+/* ===================================================================
+   Pie de página (en todas las pantallas)
+   =================================================================== */
+.pie{position:relative;width:1440px;height:64px;padding:0 52px;background:#1b1b1b;color:#f7f7f7;border-top:1px solid rgba(247,247,247,.15);display:flex;align-items:center;justify-content:center;gap:40px}
+.pie > *{margin:0}
+.pie-logo{font-size:22px;line-height:1;color:#fde58b;white-space:nowrap}
+.pie-lema{font-size:12px;line-height:1;color:rgba(247,247,247,.7);white-space:nowrap}
+.pie-col{display:flex;align-items:baseline;gap:8px}
+.pie-lab{font-size:9px;line-height:11px;letter-spacing:.04em;text-transform:uppercase;color:rgba(247,247,247,.6);white-space:nowrap}
+.pie-dato{font-size:13px;line-height:1;color:#f7f7f7;text-decoration:none;white-space:nowrap;transition:color .3s var(--e-quick)}
+a.pie-dato:hover{color:#fde58b}
+.pie-news{display:flex;align-items:center;gap:10px}
+.pie-fila{display:flex;gap:8px;align-items:center}
+.pie-fila input{width:170px;height:26px;background:transparent;border:0;border-bottom:1px solid rgba(247,247,247,.5);color:#f7f7f7;font-size:12px;padding:0;outline:none;transition:border-color .3s var(--e-quick)}
+.pie-fila input::placeholder{color:rgba(247,247,247,.45)}
+.pie-fila input:focus{border-color:#fde58b}
+.pie-fila button{height:24px;padding:0 12px;border-radius:30px;background:#fde58b;color:#1b1b1b;font-size:11px;white-space:nowrap;transition:transform .3s var(--e-out)}
+.pie-fila button:hover{transform:scale(1.04)}
+#s-comunidad + .pie, .pie{z-index:1}
+
+/* ===== el mapa vivo: después de aparecer, sigue respirando ===== */
+/* glow: respira y se desplaza apenas */
+#s-mapa.anim .mp-glow img{animation:mpRespira 7s ease-in-out 3.6s infinite;transform-origin:50% 50%}
+@keyframes mpRespira{0%,100%{transform:translate(0,0) scale(1);opacity:1}33%{transform:translate(10px,-8px) scale(1.06);opacity:.75}66%{transform:translate(-8px,6px) scale(1.03);opacity:.9}}
+/* barrios: oscilan muy lento */
+#s-mapa.anim .mp-barrios img{animation:mpBarrios 9s ease-in-out 4s infinite}
+@keyframes mpBarrios{0%,100%{opacity:1;transform:translate(0,0)}50%{opacity:.55;transform:translate(3px,-2px)}}
+/* recorridos: laten a destiempo */
+#s-mapa.anim .mp-con .mk{animation:mpDraw 2.1s var(--e-inout) both,mpLatido 4.5s ease-in-out infinite;
+  animation-delay:calc(.6s + var(--i) * 55ms),calc(3.4s + var(--i) * -370ms)}
+@keyframes mpLatido{0%,100%{stroke-opacity:1}50%{stroke-opacity:.25}}
+/* pulsos de luz que viajan por cada recorrido */
+.mp-con .pulsos path{stroke-width:1.6;stroke-dasharray:.035 .965;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 2px rgba(246,231,161,.9))}
+#s-mapa.anim .mp-con .pulsos path{animation:mpViaja var(--t) linear infinite,mpFade 1.2s linear both;animation-delay:calc(3.2s + var(--i) * -.53s),calc(3.2s + var(--i) * 60ms)}
+@keyframes mpViaja{to{stroke-dashoffset:-1}}
+#s-mapa[data-cat] .mp-con .pulsos{opacity:.25;transition:opacity .5s}
+/* puntos: el conjunto late */
+#s-mapa.anim .mp-puntos img{animation:mpPuntosR 5s ease-in-out 3.5s infinite;transform-origin:50% 50%}
+@keyframes mpPuntosR{0%,100%{transform:scale(1);filter:none}50%{transform:scale(1.012);filter:brightness(1.06) saturate(1.3)}}
+/* cada punto emite una onda amarilla, como un latido */
+.mp-late{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(246,231,161,.9) 0,rgba(246,231,161,.4) 40%,rgba(246,231,161,0) 70%)}
+#s-mapa.anim .mp-late{animation:mpOnda 4s ease-out infinite;animation-delay:calc(3.4s + var(--d))}
+@keyframes mpOnda{0%{opacity:0;transform:scale(.4)}15%{opacity:.9}100%{opacity:0;transform:scale(1.9)}}
+/* nombres: respiran casi imperceptible */
+#s-mapa.anim .mp-nom{animation:mpNom .6s var(--e-out) both,mpNomR 6s ease-in-out infinite;animation-delay:calc(2.75s + var(--i) * 45ms),calc(4s + var(--i) * -310ms)}
+@keyframes mpNomR{0%,100%{opacity:1}50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){#s-mapa.anim *{animation-iteration-count:1!important}}

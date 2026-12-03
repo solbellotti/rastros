@@ -1,0 +1,103 @@
+/* ===== INICIO (intro 1 → 4) ===== */
+#s-inicio{height:1024px;background:#fff}
+#s-inicio .noise{opacity:0;transition:opacity 1.6s var(--e-inout)}
+#s-inicio:not(.st-c):not(.st-c2) .noise{opacity:.05}
+
+/* lienzo horizontal (frame "sin lineas", 3325 px) */
+#h-scroll{position:absolute;left:0;top:0;width:1440px;height:1024px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#h-scroll::-webkit-scrollbar{display:none}
+#canvas{position:relative;width:3325.4px;height:1024px}
+#lienzo{position:absolute;left:0;top:232px;width:3325.4px;height:792px}
+#s-inicio.st-c #h-scroll,#s-inicio.st-c2 #h-scroll{overflow-x:hidden}
+
+/* fotos */
+.foto{position:absolute;
+  transition:left 1.6s var(--e-inout),top 1.6s var(--e-inout),width 1.6s var(--e-inout),height 1.6s var(--e-inout)}
+.foto img{width:100%;height:100%;object-fit:contain}
+#s-inicio.st-f .foto{transition-duration:.6s;transition-timing-function:var(--e-out)}
+.foto.hit{cursor:pointer}
+
+/* halo amarillo que late detrás de la foto de Gardel (Ellipse 1356) */
+.halo{position:absolute;left:419.6px;top:83.3px;width:68.42px;height:68.42px;opacity:0;transition:opacity 1.2s var(--e-inout)}
+#s-inicio .halo.on{opacity:1;transition-duration:.6s}
+.halo i{position:absolute;inset:0;border-radius:50%;background:var(--amarillo)}
+.halo i.b{filter:blur(18.8px);animation:haloB 3.2s infinite}
+.halo i.a{animation:haloA 3.2s infinite}
+@keyframes haloA{0%,46.9%{opacity:1}56.25%,81.25%{opacity:0}100%{opacity:1}}
+@keyframes haloB{0%,46.9%{opacity:0}56.25%,81.25%{opacity:1}100%{opacity:0}}
+
+/* recorridos (líneas) */
+.linea{position:absolute;overflow:visible;pointer-events:none;opacity:0;transition:opacity .9s var(--e-inout)}
+.linea.on{opacity:1}
+.linea path{fill:none;stroke-width:.4;stroke-linecap:round;stroke-linejoin:miter}
+
+/* destellos */
+.destello{position:absolute;width:130px;height:130px;pointer-events:none;opacity:0;transition:opacity .9s var(--e-inout)}
+.destello.on{opacity:1}
+.destello i{position:absolute;inset:0;border-radius:50%;filter:blur(10px);
+  background:radial-gradient(closest-side,rgba(253,229,139,.8) 0%,rgba(253,229,139,.5) 35%,rgba(253,229,139,.15) 70%,rgba(253,229,139,0) 100%);
+  transform:scale(.5538);opacity:0}
+.destello.on i{animation-iteration-count:infinite;animation-fill-mode:both}
+.destello.r1.on i{animation-name:d1;animation-duration:5.9s}
+.destello.r2.on i{animation-name:d2;animation-duration:6.8s}
+.destello.r3.on i{animation-name:d3;animation-duration:7.7s}
+.destello.r4.on i{animation-name:d4;animation-duration:8.6s}
+.destello.r5.on i{animation-name:d5;animation-duration:9.5s}
+/* apagado T s → crece 1.8 s → prendido 0.8 s → baja 2.6 s */
+@keyframes d1{0%,11.86%{transform:scale(.5538);opacity:0;animation-timing-function:cubic-bezier(.42,0,.58,1)}42.37%,55.93%{transform:scale(1);opacity:1;animation-timing-function:cubic-bezier(0,0,.58,1)}100%{transform:scale(.5538);opacity:0}}
+@keyframes d2{0%,23.53%{transform:scale(.5538);opacity:0;animation-timing-function:cubic-bezier(.42,0,.58,1)}50%,61.76%{transform:scale(1);opacity:1;animation-timing-function:cubic-bezier(0,0,.58,1)}100%{transform:scale(.5538);opacity:0}}
+@keyframes d3{0%,32.47%{transform:scale(.5538);opacity:0;animation-timing-function:cubic-bezier(.42,0,.58,1)}55.84%,66.23%{transform:scale(1);opacity:1;animation-timing-function:cubic-bezier(0,0,.58,1)}100%{transform:scale(.5538);opacity:0}}
+@keyframes d4{0%,39.53%{transform:scale(.5538);opacity:0;animation-timing-function:cubic-bezier(.42,0,.58,1)}60.47%,69.77%{transform:scale(1);opacity:1;animation-timing-function:cubic-bezier(0,0,.58,1)}100%{transform:scale(.5538);opacity:0}}
+@keyframes d5{0%,45.26%{transform:scale(.5538);opacity:0;animation-timing-function:cubic-bezier(.42,0,.58,1)}64.21%,72.63%{transform:scale(1);opacity:1;animation-timing-function:cubic-bezier(0,0,.58,1)}100%{transform:scale(.5538);opacity:0}}
+
+/* tarjetas al pasar el mouse */
+.card{position:absolute;pointer-events:none;opacity:0;transition:opacity .45s var(--e-quick);z-index:20}
+.card.on{opacity:1}
+.card img{width:100%;height:100%}
+
+/* franjas (zonas de hover que mueven la ventana del mini mapa) */
+.franja{position:absolute;top:0;height:792px}
+
+/* ===== UI fija del inicio ===== */
+#titulo{left:145px;top:171px;width:1151px;height:62px;font-size:48.5px;line-height:103.302%;text-align:center;color:var(--negro);
+  transition:opacity .9s var(--e-out),filter .9s var(--e-out)}
+#s-inicio:not(.st-c) #titulo{opacity:0;filter:blur(16px);pointer-events:none}
+#empezar{position:absolute;left:583.8px;top:837.9px;width:252.4px;height:65.3px;transition:opacity .9s var(--e-out),filter .9s var(--e-out)}
+#empezar .glow{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(253,229,139,1) 44%,rgba(253,229,139,0) 100%);transition:transform .4s var(--e-out)}
+#empezar:hover .glow{transform:scale(1.06)}
+#empezar .txt{position:absolute;left:27.2px;top:4.3px;width:198px;height:50px;font-size:48.5px;line-height:103.302%;text-align:center;color:#000;white-space:nowrap}
+#s-inicio:not(.st-c) #empezar{opacity:0;filter:blur(8px);pointer-events:none}
+
+.ui-tardia{opacity:0;pointer-events:none;transition:opacity .8s var(--e-inout)}
+#s-inicio.st-s .ui-tardia.s,#s-inicio.st-f .ui-tardia{opacity:1;pointer-events:auto}
+
+/* botones Tema / Tiempo / Valores / Territorio */
+.cat{position:absolute;top:133px;height:32.06px;cursor:pointer}
+.cat .box{position:absolute;inset:0;border:1.46px solid var(--c);background:transparent;transition:background-color .35s var(--e-quick),border-color .35s var(--e-quick)}
+.cat.dash .box{border:none}
+.cat.dash svg{position:absolute;left:0;top:0;overflow:visible}
+.cat.dash svg rect{fill:transparent;stroke:#000;stroke-width:1.46;stroke-dasharray:2.92 2.92;transition:fill .35s var(--e-quick),stroke .35s var(--e-quick)}
+.cat .t{position:absolute;top:6.5px;font-size:18.975px;line-height:1;color:var(--c);white-space:nowrap;transition:color .35s var(--e-quick)}
+.cat.act .box{background-color:var(--c)}
+.cat.act .t{color:#fff}
+.cat.dash.act svg rect{fill:var(--negro);stroke:#fff}
+.cat.dash.act .box{background:none}
+
+/* listas */
+.lista{position:absolute;left:52px;top:959px;height:25px;opacity:0;pointer-events:none;transition:opacity .35s var(--e-quick)}
+.lista.on{opacity:1;pointer-events:auto}
+.item{position:absolute;top:0;font-size:20px;line-height:normal;color:#000;white-space:nowrap;cursor:pointer;
+  font-family:var(--geologica);font-variation-settings:'wght' 300,'CRSV' 0,'SHRP' 0,'slnt' 0;transition:font-variation-settings .3s var(--e-quick)}
+.item.sel{font-variation-settings:'wght' 600,'CRSV' 0,'SHRP' 0,'slnt' 0}
+
+/* mini mapa */
+#minimapa{position:absolute;left:1114px;top:136px;width:271px;height:132px;background:#f7f7f7;overflow:hidden}
+#minimapa::after{content:"";position:absolute;inset:0;border:1px solid #1f1f1f;pointer-events:none}
+#ventana{position:absolute;top:0;left:0;width:24px;height:132px;transition:left .35s var(--e-out),width .35s var(--e-out);
+  background:linear-gradient(90deg,rgba(253,229,139,.55),rgba(253,229,139,.85) 50%,rgba(253,229,139,.55))}
+.punto{position:absolute;width:4px;height:4px;border-radius:50%;background:#1f1f1f;z-index:2;transition:transform .3s var(--e-out)}
+.punto.on{transform:scale(1.5)}
+.marca{position:absolute;width:16px;height:16px;z-index:1;opacity:0;transition:opacity .3s var(--e-quick),left .35s var(--e-out),top .35s var(--e-out)}
+.marca.on{opacity:1}
+.marca .h{position:absolute;inset:-4px;border-radius:50%;background:rgba(253,229,139,1);filter:blur(4px)}
+.marca .p{position:absolute;left:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#1f1f1f}
