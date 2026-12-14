@@ -4,20 +4,9 @@
    Los recuadros amarillos (o sin foto) no se tocan nunca. */
 (function () {
   'use strict';
-  var FICHAS = {
-    // la foto vieja (la de la escultura con el edificio de vidrio) se cambia:
-    // donde aparece primero va la placa con los nombres; donde se repite, la pasarela
-    'plaza-amia': { poner: [], cajas: [
-      { left: 889, top: 255, src: 'assets/img/nuevas/amia-muro.webp' },
-      { left: 268, top: 1645, src: 'assets/img/nuevas/amia-pasarela.webp' },
-      { left: 820, top: 2126, src: 'assets/img/nuevas/amia-muro.webp' }] },
-    // la primera foto de la ficha (sin contar los recuadros amarillos) pasa a ser la nueva
-    // la foto grande de arriba (la de los botones guardar / Ir) pasa a ser la del muro "Memoria y Justicia"
-    'memorial-atentado-amia': { poner: [], cajas: [{ left: 889, top: 329, principal: true, src: 'assets/img/nuevas/memorial-amia.webp' }] },
-    'parque-de-la-memoria': { primera: true, poner: ['assets/img/nuevas/parque-1.webp'],
-      // la foto del camino con bancos verdes (al lado del texto "El Parque de la Memoria…")
-      cajas: [{ left: 268, top: 1756, junto: 'El Parque de la Memoria se encuentra', src: 'assets/img/nuevas/parque-2.webp' }] }
-  };
+  // Las fotos nuevas de Plaza AMIA, Parque de la Memoria y Memorial Atentado AMIA ya están
+  // dentro de la imagen de fondo de cada ficha (assets/img/mem/*.webp), sin la foto vieja detrás.
+  var FICHAS = {};
 
   function cargar(src) {
     return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; });
