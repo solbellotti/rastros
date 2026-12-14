@@ -1,0 +1,219 @@
+/* ===================================================================
+   rastros — versión celular (solo con html.mob, que pone js/mobile.js)
+   --z: escala de la pantalla · --km: zoom que deja algo a tamaño real de celular
+   --l0: borde izquierdo de la pantalla · --vw / --vh: tamaño de la pantalla (px de celular)
+   =================================================================== */
+html.mob,html.mob body{overflow-x:hidden;overflow-x:clip}
+html.mob{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html.mob,html.mob *{cursor:auto!important}
+html.mob .cursor,html.mob .rastro{display:none!important}
+
+/* ---------- barra superior: logo + menú (nube de círculos) ---------- */
+html.mob #ui-global{left:0;width:var(--vw);zoom:var(--km)}
+html.mob .barra{left:0;width:100%;height:56px}
+html.mob .logo{left:16px;top:19.5px;width:74px;height:17.1px;transform:none!important}
+html.mob .logo-svg{width:74px;height:17.1px}
+html.mob .nav-intro,html.mob #app.intro .nav-intro{display:none!important}
+html.mob .menu-btn,html.mob #app.intro .menu-btn{display:block!important;left:auto;right:6px;top:-3px;transform:scale(.82);transform-origin:100% 50%}
+html.mob .menu-pop,html.mob #app.intro .menu-pop{display:flex!important;left:auto;right:12px;top:60px;gap:8px}
+html.mob .menu-pop a{height:38px;line-height:36px;padding:0 16px;border-radius:19px;font-size:17px}
+
+/* ---------- pie: compacto ---------- */
+html.mob .pie{zoom:var(--km);width:var(--vw);margin-left:var(--l0);height:auto;padding:14px 16px 16px;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:8px 16px;border-top:0}
+html.mob .pie > *{position:relative!important;left:auto!important;top:auto!important}
+html.mob .pie-lema{grid-column:1/-1;width:auto;font-size:13px;line-height:1.2}
+html.mob .pie-col{gap:1px}
+html.mob .pie-lab,html.mob .pie-dato{font-size:10px;line-height:14px}
+html.mob .pie-dato{flex-wrap:wrap;white-space:normal}
+html.mob .pie-sep{height:11px;margin:0 6px}
+html.mob .pie-news{grid-column:1/-1;width:auto;height:auto;display:flex;align-items:center;gap:10px}
+html.mob .pie-news > *{position:relative!important;left:auto!important;top:auto!important}
+html.mob .pie-nl{width:auto;font-size:11px;line-height:1.2;flex:none;max-width:90px}
+html.mob .pie-news input{flex:1;min-width:0;width:auto;height:24px;font-size:16px}
+html.mob .pie-btn{flex:none;width:95px;height:26px;transform:scale(.85);transform-origin:100% 50%}
+html.mob .pie-btn:hover{transform:scale(.85)}
+
+/* ---------- pop-ups "?" ---------- */
+html.mob .q-pop .q-card{zoom:var(--km);width:calc(var(--vw) - 28px);max-height:calc(var(--vh) * .84);padding:26px 20px 22px}
+html.mob .q-tit{font-size:19px;margin-bottom:16px}
+html.mob .q-txt p{font-size:15px;margin-bottom:16px}
+html.mob .q-txt b{font-size:14px}
+
+/* ---------- botones de categoría (inicio y mapa): en fila, a tamaño de dedo ---------- */
+html.mob #s-inicio .cat,html.mob #s-mapa .mp-cat{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:24px!important;padding:0 7px;display:inline-flex;align-items:center;transform:none!important;flex:none}
+html.mob #s-inicio .cat .t,html.mob #s-mapa .mp-cat .t{position:relative!important;left:auto!important;top:auto!important;font-size:12px!important;line-height:1}
+html.mob #s-inicio .cat .box,html.mob #s-mapa .mp-cat .box{border-width:1.2px!important}
+html.mob #s-inicio .cat.dash svg,html.mob #s-mapa .mp-cat.dash svg{display:none}
+html.mob #s-inicio .cat.dash .box,html.mob #s-mapa .mp-cat.dash .box{border:1.2px dashed #000!important}
+html.mob #s-inicio .cat.dash.act .box,html.mob #s-mapa .mp-cat.dash.on .box{background:var(--negro)!important}
+
+/* ================= INICIO ================= */
+html.mob #s-inicio > .ui-tardia.s{position:absolute;zoom:var(--km);left:calc(var(--l0) + 12px);top:64px;width:calc(var(--vw) - 66px);display:flex;flex-wrap:wrap;justify-content:flex-start;gap:5px 4px;z-index:9}
+html.mob #s-inicio .lista{position:relative!important;left:auto!important;top:auto!important;width:calc(var(--vw) - 24px)!important;transform:none!important;margin-top:4px;padding:10px 12px;gap:6px 16px}
+html.mob #s-inicio .lista:not(.on){display:none!important}
+html.mob #s-inicio .lista .item{font-size:13px}
+html.mob #s-inicio .lista{padding:8px 10px;gap:4px 12px}
+/* "?" arriba a la derecha, donde estaba el mini mapa */
+html.mob #ini-q{zoom:var(--km);left:calc(var(--l0) + var(--vw) - 42px)!important;top:62px!important;transform:none!important;width:30px;height:30px;font-size:18px;background-color:#f7f7f7}
+html.mob #minimapa{display:none!important}
+html.mob #ini-conex{zoom:var(--km);left:12px!important;bottom:14px!important;height:28px;font-size:12px;gap:7px;padding:0 10px 0 7px;transition:opacity .4s var(--e-quick)}
+html.mob #ini-conex.m-oculto{opacity:0!important;pointer-events:none!important}
+
+/* ================= MAPA ================= */
+html.mob #s-mapa{height:max(calc(var(--vh) / var(--z)),calc(660px / var(--z)))!important;touch-action:pan-y}
+html.mob #s-mapa.zoom{touch-action:none}
+html.mob #s-mapa .mp-clip{top:-88px}
+html.mob .mp-top{display:none!important}
+html.mob .mp-zoombtns{zoom:var(--km);left:calc(var(--l0) + var(--vw) - 52px)!important;top:68px!important;transform:none!important}
+html.mob .mp-zoombtns button{width:38px;height:38px;font-size:22px}
+/* tocar un punto: el área de toque es más grande que el punto */
+html.mob .mp-pt::after{content:"";position:absolute;inset:-14px;border-radius:50%}
+/* controles debajo del mapa */
+html.mob .m-ctrl{position:absolute;zoom:var(--km);left:calc(var(--l0) + 12px);top:calc(var(--z) * 732px + 8px);width:calc(var(--vw) - 24px);z-index:20}
+html.mob .m-fila{display:flex;align-items:center;gap:10px}
+html.mob #s-mapa .mp-filtro{position:static!important;transform:none!important;height:auto}
+html.mob #s-mapa #mp-q,html.mob #s-mapa.tipologias #mp-q{position:static!important;transform:none!important;width:34px;height:34px;font-size:20px;flex:none}
+html.mob #s-mapa .mp-guard,html.mob #s-mapa:not(.tipologias) .mp-guard{position:static!important;transform:none!important;margin-left:auto;width:32px;height:40px;flex:none}
+html.mob #s-mapa .mp-guard svg{width:28px;height:36px}
+html.mob .m-chips{display:flex;flex-wrap:wrap;gap:7px 6px;margin-top:14px}
+html.mob #s-mapa .mp-cat.g-con{display:inline-flex}
+html.mob #s-mapa.tipologias .mp-cat.g-con{display:none}
+html.mob #s-mapa .mp-cat.g-tip{display:none}
+html.mob #s-mapa.tipologias .mp-cat.g-tip{display:inline-flex}
+/* tarjeta del punto: una hoja que sube desde abajo; otro toque en el punto (o en la hoja) abre la ficha */
+html.mob #s-mapa .mp-card,html.mob #s-mapa:not(.tipologias) .mp-card{position:fixed!important;zoom:var(--km);left:0!important;top:auto!important;bottom:0;width:var(--vw)!important;height:auto;border:0;opacity:1;pointer-events:none;
+  transform:translateY(105%)!important;transition:transform .35s var(--e-out);z-index:85;box-shadow:0 -8px 26px rgba(0,0,0,.18)}
+html.mob #s-mapa .mp-card.on{transform:none!important;pointer-events:auto}
+html.mob #s-mapa .mp-card img{width:100%;height:190px}
+html.mob .mp-dir{padding:14px 16px 20px}
+html.mob .mp-dir strong{font-size:20px}
+html.mob .mp-dir b{font-size:14px}
+html.mob .mp-dir small{font-size:11px}
+html.mob .mp-dir::after{content:"Ver ficha →";display:inline-block;margin-top:12px;padding:6px 14px;border:1.2px solid #000;border-radius:16px;font-family:var(--calling);font-size:14px;font-weight:400}
+/* fotos del zoom (carrusel) */
+html.mob .mp-fpop .mp-fcard{zoom:var(--km);width:calc(var(--vw) - 24px);height:auto;flex-direction:column}
+html.mob .mp-fvis{width:100%;height:250px}
+html.mob .mp-fpop .ar-panel{width:auto;padding:18px 18px 20px}
+html.mob .mp-fpop .ar-titulo{font-size:22px}
+
+/* ================= MEMORIALES (lista) ================= */
+/* en estas pantallas 1 px del diseño = 1 px del celu; -var(--ox) es el borde izquierdo */
+html.mob .lt-sel,html.mob #s-memoriales .lt-sel{left:calc(-1 * var(--ox) + 12px);top:68px!important;transform:none}
+html.mob #s-memoriales > *:not(.fixed-ui):not(.lt-sel):not(.m-lista){display:none!important}
+html.mob .m-lista{position:absolute;zoom:var(--km);left:var(--l0);top:118px;width:var(--vw);padding:0 16px;display:flex;flex-direction:column}
+html.mob .m-mem{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(27,27,27,.18);color:#1b1b1b;text-decoration:none}
+html.mob .m-mem:first-child{border-top:1px solid rgba(27,27,27,.18)}
+html.mob .m-mem img{width:56px;height:56px;flex:none;border-radius:50%;object-fit:cover;background:#e8e8e8}
+html.mob .m-mem-t{display:flex;flex-direction:column;gap:5px;min-width:0}
+html.mob .m-mem b{font-size:22px;line-height:1;font-weight:500;text-transform:uppercase}
+html.mob .m-mem small{font-size:11px;line-height:1;color:#1b1b1b;letter-spacing:.02em}
+html.mob .m-mem:active b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* ================= LÍNEA DE TIEMPO ================= */
+html.mob #s-linea{height:840px!important;touch-action:pan-y}
+html.mob .lt-panel{left:calc(-1 * var(--ox) + 26px);top:116px;width:350px;transform:none}
+html.mob .lt-tit{font-size:26px}
+html.mob .lt-bajada{font-size:13px}
+html.mob .lt-ctrl{left:calc(-1 * var(--ox) + 12px);top:226px;width:378px;flex-direction:column;gap:14px;transform:none}
+html.mob .lt-c1 .lt-filtros{flex-wrap:wrap;gap:7px}
+html.mob .lt-f{height:30px;font-size:11px;padding:0 10px}
+html.mob .lt-c2{width:100%}
+html.mob .lt-rango{height:28px}
+html.mob .lt-riel,html.mob .lt-sel-r{top:13px}
+html.mob .lt-rango input{height:28px}
+html.mob .lt-rango input::-webkit-slider-thumb{width:24px;height:24px}
+html.mob .lt-rango input::-moz-range-thumb{width:22px;height:22px}
+html.mob .lt-vista{top:232px}
+html.mob .lt-p::before{left:-18px;width:36px;height:36px;top:calc(-20px - var(--k) * 18px)}
+html.mob .lt-p .lt-ic{top:calc(-8px - var(--k) * 18px)}
+html.mob .lt-grande{top:768px}
+html.mob .lt-grande span{font-size:48px}
+html.mob .lt-ayuda{display:none}
+html.mob #ini-conex .sw{width:28px;height:15px}
+html.mob #ini-conex .sw i{width:10px;height:10px;top:1.5px;left:14px}
+html.mob #ini-conex[aria-pressed="false"] .sw i{left:1.5px}
+
+/* logo de la intro: más grande en el celu, centrado en el círculo */
+html.mob .intro-rastros{left:1490.4px;top:306.5px}
+html.mob .intro-rastros .logo-svg{width:360px;height:83.2px}
+
+/* ================= ARCHIVO COLECTIVO ================= */
+html.mob #s-comunidad .ar-tit{top:56px;padding:12px 0 11px 16px;font-size:20px}
+html.mob .ar-filtros,html.mob #s-comunidad .ar-filtros{left:calc(-1 * var(--ox));top:112px;width:402px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:7px;padding:0 16px 6px;transform:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html.mob .ar-filtros::-webkit-scrollbar{display:none}
+html.mob #s-comunidad .ar-filtros .ar-pill{flex:none;height:30px;padding:0 12px;font-size:13px}
+html.mob #s-comunidad .ar-filtros::after{content:"";flex:none;width:4px}
+/* luz tocada: se agranda y muestra sus palabras (como el hover) */
+html.mob .luz{animation:none}
+html.mob .luz.m-on{z-index:4}
+html.mob .luz.m-on .o{left:-5.6px;top:-5.6px;width:48.1px;height:48.1px}
+html.mob .luz.m-on .i{left:.55px;top:.55px;width:35.9px;height:35.9px}
+html.mob .luz.m-on .pv span{opacity:var(--o);transform:none;transition-delay:var(--d)}
+html.mob .luz::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+
+/* aporte abierto (archivo y perfil): ventana a pantalla de celular */
+html.mob .ar-modal{position:fixed;zoom:var(--km);left:0;top:0;width:var(--vw);height:var(--vh);display:flex;align-items:center;justify-content:center;padding:16px}
+html.mob .ar-card{position:relative;left:auto;top:auto;width:100%;max-height:calc(var(--vh) - 32px);overflow:auto;flex-direction:column;min-height:0}
+html.mob .ar-foto{width:100%;height:230px}
+html.mob .ar-panel{width:auto;padding:18px 18px 20px;gap:10px}
+html.mob .ar-fecha{text-align:left;font-size:11px}
+html.mob .ar-titulo{font-size:22px}
+html.mob .ar-cita{font-size:14px}
+html.mob .ar-autor{font-size:11px}
+
+/* formulario "Sumá tu aporte": en columna, se scrollea */
+html.mob .ar-form{position:fixed;zoom:var(--km);left:0;top:0;width:var(--vw);height:var(--vh);overflow-y:auto;-webkit-overflow-scrolling:touch}
+html.mob .fm{position:relative;left:auto;top:auto;width:calc(100% - 20px);height:auto;margin:10px auto 40px}
+html.mob .fm-foto{position:relative;width:100%;height:150px}
+html.mob .fm-btn{left:50%;top:26px;margin-left:-28px}
+html.mob .fm-l1{top:92px;width:100%}
+html.mob .fm-l2{top:114px;width:100%}
+html.mob .fm-der{position:relative;left:auto;top:auto;width:auto;height:auto;padding:20px 16px 22px;display:flex;flex-direction:column;gap:14px}
+html.mob .fm-der > *{position:relative!important;left:auto!important;top:auto!important;width:auto!important;max-width:100%}
+html.mob .fm-der > .fm-x{position:absolute!important;right:16px;top:20px!important;left:auto!important;width:28px!important;height:28px;display:flex;align-items:center;justify-content:center}
+html.mob .fm-der h2{font-size:24px;line-height:1.2}
+html.mob .fm-sub{width:auto;font-size:13px}
+html.mob .fm-campo input{height:40px;font-size:16px}
+html.mob .fm-campo textarea{height:140px;font-size:16px}
+html.mob .fm-ops,html.mob .fm-tags{flex-wrap:wrap;width:auto}
+html.mob .fm-op{height:30px;font-size:13px}
+html.mob .fm-ok span:last-child{font-size:12px}
+html.mob .fm-b{height:40px!important;font-size:14px}
+html.mob .fm-cancel{width:auto!important}
+html.mob .fm-send{width:auto!important}
+
+/* ================= PERFIL ================= */
+html.mob #s-perfil .pf-escala{display:none}
+html.mob .m-pf{position:absolute;zoom:var(--km);left:var(--l0);top:72px;width:var(--vw);padding:0 16px;display:flex;flex-direction:column;gap:22px;color:#1b1b1b}
+html.mob .m-pf p,html.mob .m-pf img,html.mob .m-pf button,html.mob .m-pf div,html.mob .m-pf a{position:relative!important;left:auto!important;top:auto!important}
+html.mob .m-pf-cab{display:flex;align-items:flex-end;gap:14px}
+html.mob .m-pf-cab img{width:130px!important;height:130px!important;flex:none;object-fit:cover;border:1px solid #000}
+html.mob .m-pf-nom{font-size:50px!important;letter-spacing:-2px!important;white-space:normal!important;line-height:.9}
+html.mob .m-pf-nom p{line-height:.9!important}
+html.mob .m-pf-datos{display:flex;flex-direction:column}
+html.mob .m-pf-dato{display:flex;flex-direction:column;gap:3px;padding:9px 0;border-bottom:.8px solid rgba(27,27,27,.4)}
+html.mob .m-pf-dato p{width:auto!important}
+html.mob .m-pf-dato p:first-child{font-size:10px!important}
+html.mob .m-pf-dato p:last-child{font-size:15px!important;line-height:1.35!important}
+html.mob .m-pf-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:.8px solid rgba(27,27,27,.4);border-bottom:.8px solid rgba(27,27,27,.4)}
+html.mob .m-pf-stat{padding:10px 8px 12px;display:flex;flex-direction:column;gap:2px}
+html.mob .m-pf-stat + .m-pf-stat{border-left:.8px solid rgba(27,27,27,.4)}
+html.mob .m-pf-stat p:first-child{font-size:46px!important;line-height:1!important;letter-spacing:-1.4px!important}
+html.mob .m-pf-stat p:last-child{font-size:9px!important;white-space:normal!important;line-height:1.25!important}
+html.mob .m-pf-sec{display:flex;flex-direction:column;gap:12px}
+html.mob .m-pf-h{font-size:10px!important}
+html.mob .m-pf-ap{display:flex;gap:12px;padding-bottom:12px;border-bottom:.8px solid rgba(27,27,27,.4)}
+html.mob .m-pf-ap img{width:96px!important;height:76px!important;flex:none}
+html.mob .m-pf-apt{display:flex;flex-direction:column;gap:4px;min-width:0}
+html.mob .m-pf-apt p,html.mob .m-pf-apt button{width:auto!important;white-space:normal!important}
+html.mob .m-pf-apt p:nth-child(1){font-size:16px!important;line-height:1.15!important}
+html.mob .m-pf-apt p:nth-child(2){font-size:10px!important;order:-1}
+html.mob .m-pf-apt p:nth-child(3){font-size:12.5px!important}
+html.mob .m-pf-apt button{align-self:flex-start;font-size:12px!important;padding:4px 0}
+html.mob .m-pf .pf-guard-lista{width:auto!important;font-size:14px!important}
+html.mob .m-pf .pf-ver-guard{display:block;transform:scale(1.15);transform-origin:0 50%}
+html.mob .m-pf-rec{display:flex;flex-direction:column;gap:3px;padding-bottom:10px;border-bottom:.8px solid rgba(27,27,27,.4)}
+html.mob .m-pf-rec p{width:auto!important;white-space:normal!important}
+html.mob .m-pf-rec p:first-child{font-size:17px!important}
+html.mob .m-pf-rec p:nth-child(2){font-size:13px!important}
+html.mob .m-pf-rec p:nth-child(3){font-size:10px!important}

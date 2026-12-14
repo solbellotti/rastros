@@ -1,0 +1,19 @@
+/* ===== Pantallas internas ===== */
+.dm{font-family:"DM Mono",monospace;font-weight:400}
+.espejo{display:inline-block;transform:scaleX(-1)}
+p{margin:0}
+h1{margin:0;font-weight:inherit}
+
+/* Memoriales: subrayado al pasar el mouse (variante "hover" del componente nombre) */
+.nombre{line-height:1;text-transform:uppercase;color:#1b1b1b;white-space:nowrap;text-decoration:none;cursor:pointer}
+.nombre::after{content:"";position:absolute;left:1.6px;right:1.6px;top:.978em;height:2px;background:#1b1b1b;opacity:0;transition:opacity .3s var(--e-quick)}
+.nombre:hover::after{opacity:1}
+
+/* Mapa */
+.hot{background:transparent;cursor:pointer;z-index:5}
+.pop{opacity:0;pointer-events:none;transition:opacity .3s var(--e-quick);z-index:10}
+.pop.open{opacity:1;pointer-events:auto}
+
+/* links “Ir” y círculo “Sumate” */
+.ir,.sumate{cursor:pointer}
+
