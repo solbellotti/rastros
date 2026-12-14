@@ -19,7 +19,7 @@
   /* ---------- fichas: en el celu se usa una versión más liviana de la imagen de fondo ---------- */
   // (las originales miden casi 3000 × 10000 px y el iPhone se queda sin memoria al abrirlas)
   $$('.mem-img').forEach(function (im) {
-    if (im.dataset.src) im.dataset.src = im.dataset.src.replace('/img/mem/', '/img/mem-m/');
+    if (im.dataset.src && !/el-olimpo/.test(im.dataset.src)) im.dataset.src = im.dataset.src.replace('/img/mem/', '/img/mem-m/');
     var s0 = im.getAttribute('src'); if (s0 && s0.indexOf('/img/mem/') >= 0) im.setAttribute('src', s0.replace('/img/mem/', '/img/mem-m/'));
   });
   $$('.ff-i,.ln-im').forEach(function (n) {
