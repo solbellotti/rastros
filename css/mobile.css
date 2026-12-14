@@ -217,3 +217,206 @@ html.mob .m-pf-rec p{width:auto!important;white-space:normal!important}
 html.mob .m-pf-rec p:first-child{font-size:17px!important}
 html.mob .m-pf-rec p:nth-child(2){font-size:13px!important}
 html.mob .m-pf-rec p:nth-child(3){font-size:10px!important}
+
+/* =====================================================================
+   CELULAR · columnas a tamaño de celu: fichas, "¿Qué es rastros?", guardados
+   ===================================================================== */
+html.mob .m-flujo{position:absolute;zoom:var(--km);left:var(--l0);top:64px;width:var(--vw);padding:0 16px;box-sizing:border-box;color:#1b1b1b;z-index:3}
+
+/* ---------- fichas ---------- */
+html.mob .screen.mem > :not(.m-flujo):not(.fixed-ui){display:none!important}
+html.mob .screen.mem{overflow:hidden!important}
+html.mob .m-ficha{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:8px}
+html.mob .m-ficha > .ft,html.mob .m-ficha .m-t{position:static!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;transform:none!important;translate:none!important;
+  opacity:1!important;margin:0;text-align:left!important;text-align-last:auto!important;white-space:pre-line!important;align-self:stretch}
+html.mob .m-ficha .m-t *{white-space:pre-line!important}
+html.mob .m-ficha .m-t-gr{text-align:center!important;margin-top:6px}
+html.mob .m-ficha .ft.tit1{white-space:normal!important}
+html.mob .m-ficha .ft.tit1 span{white-space:normal!important}
+html.mob .m-ficha .ft .c{visibility:visible!important}
+html.mob .m-foto{position:relative;flex:none;overflow:hidden;max-width:100%}
+html.mob .m-foto > .ff{position:absolute!important;left:0!important;top:0!important;transform-origin:0 0!important;display:block!important}
+html.mob .m-foto .ff-i{opacity:1!important;transform:none!important;filter:none!important}
+html.mob .m-botones{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:-6px}
+html.mob .m-botones > *{position:relative!important;left:auto!important;top:auto!important;display:block!important;margin:0!important}
+html.mob .m-testis{align-self:stretch;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+html.mob .m-testis-t{margin:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+html.mob .m-testi{padding:12px 14px;border:1px solid var(--mc,#769f92);background:#f7f7f7}
+html.mob .m-testi p{margin:0;font-size:13.5px;line-height:1.45}
+html.mob .m-testi .mf-a{margin-top:8px;font-size:10px;letter-spacing:.03em;opacity:.75}
+html.mob a.m-sumate{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;display:block!important;margin:10px 0 8px!important;
+  padding:14px 22px;border-radius:40px;background:#fde58b;color:#1b1b1b;font-size:18px;line-height:1.15;text-align:center;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- ¿qué es rastros? ---------- */
+html.mob #s-quienes > :not(.m-flujo):not(.fixed-ui){display:none!important}
+html.mob .m-qs{top:56px;padding:0 16px 10px}
+html.mob .m-qs .espejo{display:inline-block}
+html.mob .mq-hero{position:relative;margin:0 -16px;height:230px;overflow:hidden}
+html.mob .mq-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+html.mob .mq-hero i{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(27,27,27,0),rgba(27,27,27,.75))}
+html.mob .mq-hero h1{position:absolute;left:16px;bottom:16px;margin:0;font-size:38px;line-height:.95;font-weight:500;color:#f7f7f7}
+html.mob .mq-caja{margin:18px 0 0;padding:14px 16px;background:#f7f7f7;border:1px solid rgba(27,27,27,.15);font-size:13.5px;line-height:1.4}
+html.mob .mq-prop{margin:26px 0 22px;font-size:28px;line-height:1;text-align:center}
+html.mob .mq-banda{margin:0 -16px;padding:34px 16px 22px;position:relative}
+html.mob .mq-mision{background:#fde58b;margin-top:30px}
+html.mob .mq-mision .m-nube{position:absolute;left:50%;top:0;transform:translate(-50%,-50%)}
+html.mob .mq-mision p{margin:0;font-size:17px;line-height:1.3;text-align:center}
+html.mob .m-nube{display:inline-block;padding:4px 16px 5px;border:1px solid #1b1b1b;border-radius:30px;background:#fde58b;font-size:19px;line-height:1.15;white-space:nowrap}
+html.mob .m-qs h2{margin:34px 0 14px;font-size:32px;line-height:1.05;font-weight:500}
+html.mob .mq-inst{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0 0 26px}
+html.mob .mq-inst img{width:240px;height:240px;border-radius:50%;object-fit:cover}
+html.mob .mq-inst-t{display:flex;align-items:center;gap:8px}
+html.mob .mq-inst-t b{width:38px;height:38px;border-radius:50%;background:#fde58b;border:1px solid #1b1b1b;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600}
+html.mob .mq-inst p{margin:0;width:100%;max-width:330px;padding:14px 16px;background:#fde58b;border:1px solid #000;font-size:14px;line-height:1.3;box-sizing:border-box}
+html.mob .mq-como{background:#f9e697;margin-top:10px;padding:24px 16px}
+html.mob .mq-chico{margin:0 0 10px;font-size:17px}
+html.mob .mq-como p.g-l{margin:0;font-size:21px;line-height:1.25}
+html.mob .mq-para{border-top:2px solid #1b1b1b;margin-top:26px;padding-top:12px}
+html.mob .mq-para h3{margin:0 0 8px;font-size:25px;font-weight:500}
+html.mob .mq-para p{margin:0;font-size:16px;line-height:1.3}
+/* piezas 3D: una debajo de la otra */
+html.mob .mq-piezas .pz{position:static!important;width:auto!important;top:auto!important}
+html.mob .mq-piezas .pz-cab{margin:0!important;padding:0 0 12px!important}
+html.mob .mq-piezas .pz-cue{font-size:11px}
+html.mob .mq-piezas .pz-grilla{margin:0!important;grid-template-columns:1fr!important}
+html.mob .mq-piezas .pz-card{padding:14px 14px 20px}
+html.mob .mq-piezas .pz-vis{height:320px}
+
+/* ---------- mis guardados: una tarjeta por fila ---------- */
+html.mob #s-guardados .gd-volver{left:calc(-1 * var(--ox) + 16px);top:70px}
+html.mob #s-guardados .gd-tit{left:calc(-1 * var(--ox) + 16px);top:96px;font-size:34px}
+html.mob #s-guardados .gd-sub{left:calc(-1 * var(--ox) + 16px);top:140px;width:370px;font-size:13px}
+html.mob #s-guardados .gd-grilla{left:calc(-1 * var(--ox) + 16px);top:178px;width:370px;grid-template-columns:1fr;gap:26px}
+html.mob .gd-item{width:370px}
+html.mob .gd-mini{width:370px;height:246px}
+html.mob .gd-mini > .screen{transform:scale(.25695)!important}
+html.mob .gd-nom{font-size:15px}
+/* las miniaturas de "Mis guardados" muestran la ficha como en la compu (achicada) */
+html.mob .gd-mini .screen.mem > :not(.m-flujo){display:block!important}
+html.mob .gd-mini .m-flujo{display:none!important}
+html.mob .m-ficha .m-foto .ff-nueva,html.mob .m-ficha .m-foto .ff-franja{display:block}
+html.mob .m-qs h2:last-of-type{margin-top:44px}
+html.mob .pie{box-sizing:border-box}
+
+/* ===== ajustes celular v2: todo un poco más chico ===== */
+html.mob #ui-global{zoom:calc(var(--km) * .9);width:calc(var(--vw) / .9)}
+html.mob .pie{zoom:calc(var(--km) * .9);width:calc(var(--vw) / .9);margin-left:calc(var(--l0) / .9)}
+html.mob .m-lista,html.mob .m-pf,html.mob .m-flujo{zoom:calc(var(--km) * .9);left:calc(var(--l0) / .9);width:calc(var(--vw) / .9)}
+
+/* nubes de círculos (como en la compu) */
+html.mob .m-nube{position:relative;display:inline-block;flex:none;padding:0;border:0;border-radius:0;background:none;vertical-align:middle}
+html.mob .m-nube svg{position:absolute;left:0;top:0}
+html.mob .m-nube b{position:absolute;white-space:nowrap;font-weight:500;line-height:1.15;color:#1b1b1b}
+html.mob .mq-mision .m-nube{position:absolute;left:50%;top:0;transform:translate(-50%,-50%)}
+
+/* ¿qué es rastros?: letra más chica y textos centrados, sin caja */
+html.mob .mq-hero{height:200px}
+html.mob .mq-hero h1{font-size:30px}
+html.mob .mq-texto{margin:20px auto 0;max-width:330px;font-size:12px;line-height:1.4;text-align:center}
+html.mob .mq-prop{margin:22px 0 20px;font-size:21px}
+html.mob .mq-mision{margin-top:26px;padding:28px 16px 18px}
+html.mob .mq-mision p{font-size:14px}
+html.mob .m-qs h2{margin:28px 0 12px;font-size:24px;text-align:center}
+html.mob .mq-inst{gap:10px;margin-bottom:22px}
+html.mob .mq-inst img{width:190px;height:190px}
+html.mob .mq-inst-t{gap:6px}
+html.mob .mq-inst-t > b{width:28px;height:28px;font-size:17px;border-width:1px}
+html.mob .mq-inst p{max-width:280px;padding:10px 12px;font-size:12px;text-align:center}
+html.mob .mq-como{padding:20px 16px}
+html.mob .mq-chico{font-size:13px;text-align:center}
+html.mob .mq-como p.g-l{font-size:16px;text-align:center}
+html.mob .mq-para{margin-top:20px;text-align:center}
+html.mob .mq-para h3{font-size:19px}
+html.mob .mq-para p{font-size:13px}
+html.mob .m-ficha{gap:15px}
+html.mob .m-testi p{font-size:12px}
+html.mob a.m-sumate{font-size:15px;padding:12px 20px}
+
+/* inicio: la tarjeta que aparece al tocar un círculo se puede tocar y lleva a su ficha */
+html.mob #s-inicio .card.on{pointer-events:auto;z-index:30}
+
+/* archivo colectivo: primer toque muestra las palabras de la luz */
+html.mob .luz.m-on{z-index:4;animation-play-state:paused}
+html.mob .luz.m-on .o{animation:none;left:-5.6px;top:-5.6px;width:48.1px;height:48.1px}
+html.mob .luz.m-on .i{left:.55px;top:.55px;width:35.9px;height:35.9px}
+html.mob .luz.m-on .pv span{opacity:var(--o);transform:none;transition-delay:var(--d)}
+/* sin "hover pegado" en las luces: lo que se ve lo decide el toque */
+html.mob .luz:hover:not(.m-on) .pv span{opacity:0}
+html.mob .luz:hover:not(.m-on) .o{left:0;top:0;width:37px;height:37px}
+html.mob .luz:hover:not(.m-on) .i{left:5px;top:5px;width:27.6px;height:27.6px}
+/* el "+" del archivo no se pega al borde */
+html.mob #s-comunidad .ar-tit{padding-right:14px!important}
+html.mob .m-nube b{display:block;width:auto!important;height:auto!important;background:none!important;border:0!important;border-radius:0!important;padding:0;margin:0}
+html.mob .mq-inst-t{align-items:center}
+html.mob .mq-texto{margin:16px auto 0}
+html.mob .mq-prop{margin:26px 0 24px}
+html.mob .m-qs h2.mq-sistema{margin:40px 0 10px}
+
+/* ===== ajustes celular v3 ===== */
+/* menú desplegable del mismo tamaño que el botón "Menú" */
+html.mob .menu-pop,html.mob #app.intro .menu-pop{top:46px;gap:5px}
+html.mob .menu-pop a{height:22px!important;line-height:20px!important;padding:0 9px!important;border-radius:11px!important;font-size:11.5px!important}
+
+/* inicio: filtros chiquitos a la izquierda y el "?" debajo */
+html.mob #s-inicio > .ui-tardia.s{zoom:calc(var(--km) * .74);left:calc((var(--l0) + 12px) / .74);top:calc(62px / .74);width:auto;flex-wrap:nowrap;gap:4px}
+html.mob #ini-q{zoom:calc(var(--km) * .74);left:calc((var(--l0) + 12px) / .74)!important;top:calc(94px / .74)!important;right:auto!important;width:30px!important;height:30px!important;min-width:0!important;padding:1px 0 0!important;font-size:19px!important;border-radius:50%!important;background-size:0 0}
+html.mob #ini-conex{zoom:calc(var(--km) * .85)}
+
+/* mapa: botones y filtros más chicos; con dos dedos se hace zoom en el mapa, no en la página */
+html.mob .m-ctrl{zoom:calc(var(--km) * .78);left:calc((var(--l0) + 12px) / .78);top:calc((var(--z) * 732px + 8px) / .78);width:calc((var(--vw) - 24px) / .78)}
+html.mob .mp-zoombtns{zoom:calc(var(--km) * .8);left:calc((var(--l0) + var(--vw) - 46px) / .8)!important;top:calc(64px / .8)!important}
+html.mob #s-mapa{touch-action:pan-y}
+html.mob #s-mapa.zoom{touch-action:none}
+
+/* archivo colectivo: el aporte más chico */
+html.mob .ar-modal{zoom:calc(var(--km) * .8);width:calc(var(--vw) / .8);height:calc(var(--vh) / .8)}
+html.mob .ar-form{zoom:calc(var(--km) * .85);width:calc(var(--vw) / .85);height:calc(var(--vh) / .85)}
+
+/* ===== ajustes celular v4 (proporciones del Figma "iPhone 18 Pro") ===== */
+/* inicio: primero los filtros (chiquitos), debajo el "?" y debajo los nombres del recorrido */
+html.mob #s-inicio > .ui-tardia.s{zoom:calc(var(--km) * .62);left:calc((var(--l0) + 16px) / .62);top:calc(66px / .62);gap:6px}
+html.mob #s-inicio .cat{height:22px!important;padding:0 8px}
+html.mob #s-inicio .cat .t{font-size:12px!important}
+html.mob #ini-q{zoom:calc(var(--km) * .62);left:calc((var(--l0) + 16px) / .62)!important;top:calc(86px / .62)!important;width:28px!important;height:28px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;line-height:1!important;font-size:17px!important;text-align:center;flex-wrap:nowrap!important;gap:0!important}
+html.mob #s-inicio .lista{zoom:calc(var(--km) * .62)!important;left:calc((var(--l0) + 16px) / .62)!important;top:calc(112px / .62)!important;width:calc((var(--vw) - 32px) / .62)!important;padding:8px 12px!important;gap:6px 18px!important}
+html.mob #s-inicio .lista .item{font-size:16px!important}
+
+/* mapa: ocupa el ancho de la pantalla, más abajo; los controles van debajo del mapa */
+html.mob #s-mapa .mp-clip{top:calc(120px * var(--km))}
+html.mob #s-mapa .mp-zoombtns{top:calc(128px / .8)!important}
+html.mob .m-ctrl{top:calc((120px + var(--z) * 900px + 18px) / .78)}
+html.mob #s-mapa{height:max(calc(var(--vh) * var(--km)),calc((120px + var(--z) * 900px + 170px) * var(--km)))!important}
+/* "Territorio": la caja punteada completa, con sus cuatro lados */
+html.mob #s-mapa .mp-cat.dash,html.mob #s-inicio .cat.dash{border:1.2px dashed #000;box-sizing:border-box}
+html.mob #s-mapa .mp-cat.dash .box,html.mob #s-inicio .cat.dash .box{border:0!important}
+html.mob #s-mapa .mp-cat.dash.on,html.mob #s-inicio .cat.dash.act{background:var(--negro)}
+/* "?" del mapa: el signo centrado en su círculo */
+html.mob .q-btn{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;line-height:1!important;text-align:center}
+
+/* ¿qué es rastros?: más aire entre los textos */
+html.mob .mq-texto{margin:28px auto 0;line-height:1.55}
+html.mob .mq-prop{margin:40px 0 46px;line-height:1.1}
+html.mob .mq-mision{margin-top:0;padding:36px 20px 30px}
+html.mob .mq-mision p{line-height:1.45}
+html.mob .m-qs h2{margin:48px 0 22px}
+html.mob .mq-inst{gap:14px;margin-bottom:40px}
+html.mob .mq-inst p{line-height:1.45}
+html.mob .mq-como{margin-top:16px;padding:30px 20px}
+html.mob .mq-chico{margin-bottom:14px}
+html.mob .mq-como p.g-l{line-height:1.35}
+html.mob .mq-para{margin-top:34px;padding-top:16px}
+html.mob .mq-para h3{margin-bottom:12px}
+html.mob .mq-para p{line-height:1.5}
+html.mob .m-qs h2.mq-sistema{margin:56px 0 16px}
+/* (qs.js pone margin:0 a todos los p y h2 de #s-quienes: acá ganan los márgenes del celu) */
+html.mob #s-quienes .mq-texto{margin:28px auto 0}
+html.mob #s-quienes .mq-prop{margin:40px 0 50px}
+html.mob #s-quienes .mq-mision p{margin:0}
+html.mob #s-quienes .m-qs h2{margin:50px 0 24px}
+html.mob #s-quienes .mq-inst p{margin:0}
+html.mob #s-quienes .mq-chico{margin:0 0 14px}
+html.mob #s-quienes .mq-como p.g-l{margin:0}
+html.mob #s-quienes .mq-para h3{margin:0 0 12px}
+html.mob #s-quienes .mq-para p{margin:0}
+html.mob #s-quienes .m-qs h2.mq-sistema{margin:60px 0 16px}

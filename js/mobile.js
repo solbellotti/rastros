@@ -18,7 +18,7 @@
 
   /* ---------- escala por pantalla: cuánto del ancho de 1440 se ve ---------- */
   // 402 = el ancho del iPhone: esas pantallas se dibujan a tamaño real
-  var VISIBLE = { inicio: 440, mapa: 680, memoriales: 402, 'linea-de-tiempo': 402, comunidad: 402, perfil: 402 };
+  var VISIBLE = { inicio: 600, mapa: 1120, memoriales: 402, 'linea-de-tiempo': 402, comunidad: 402, perfil: 402, 'quienes-somos': 402, guardados: 402 };
   function rutaAct() {
     var r = (location.hash || '').replace(/^#\/?/, '') || 'inicio';
     var s = document.querySelector('.screen[data-route="' + r + '"]');
@@ -28,7 +28,8 @@
   function escalar() {
     var w = root.clientWidth || window.innerWidth;
     var h = window.innerHeight;
-    var d = VISIBLE[rutaAct()] || 1440;
+    var sAct = document.querySelector('.screen[data-route="' + rutaAct() + '"]');
+    var d = VISIBLE[rutaAct()] || (sAct && sAct.classList.contains('mem') ? 402 : 1440);  // fichas: a tamaño de celu
     var z = w / d, ox = (w - 1440 * z) / 2; // ox < 0: se recortan los costados
     zAct = z;
     var st = root.style;
@@ -207,9 +208,7 @@
   window.addEventListener('resize', function () { setTimeout(ubicarLuces, 40); });
   setTimeout(ubicarLuces, 300);
   // primer toque: la luz se agranda y muestra sus palabras; segundo toque: abre el aporte
-  dobleToque('#s-comunidad .luz',
-    function (b) { return b.classList.contains('m-on'); },
-    function (b) { $$('#s-comunidad .luz.m-on').forEach(function (o) { o.classList.remove('m-on'); }); b.classList.add('m-on'); });
+  // (las luces del archivo se manejan en js/mobile-flujo.js)
   document.addEventListener('click', function (e) {
     if (e.target.closest('#s-comunidad .luz')) return;
     $$('#s-comunidad .luz.m-on').forEach(function (o) { o.classList.remove('m-on'); });

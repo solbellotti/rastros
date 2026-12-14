@@ -182,7 +182,7 @@
       pz = null; mapa.classList.remove('arrastrando');
       var mejor = 0;
       PASOS.forEach(function (p, i) { if (Math.abs(Math.log(p / s)) < Math.abs(Math.log(PASOS[mejor] / s))) mejor = i; });
-      k = mejor; pintarZ(false);
+      k = mejor; pintarZ(true);  // se acomoda suave al paso de zoom más cercano
     }
     mapa.addEventListener('touchend', function (e) { if (e.touches.length < 2) finPinch(); });
     mapa.addEventListener('touchcancel', finPinch);
