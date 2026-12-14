@@ -132,6 +132,10 @@ function armarSeccion() {
   const ajustar = () => { qs.style.height = (alto0 + pz.offsetHeight + 110) + 'px'; };
   ajustar(); setTimeout(ajustar, 300);
   window.addEventListener('resize', ajustar);
+  // si la página arrancó en otra pantalla, "¿Qué es rastros?" estaba oculta y las piezas medían 0:
+  // se vuelve a medir al entrar y cada vez que cambia el alto de las piezas
+  document.addEventListener('ruta', () => { setTimeout(ajustar, 30); setTimeout(ajustar, 600); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => { if (pz.offsetHeight) ajustar(); }).observe(pz);
 }
 
 function inyectar(mat, u, ds) {
