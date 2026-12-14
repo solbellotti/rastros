@@ -520,3 +520,6 @@ html.mob .pie-nl{flex:0 0 100%;text-align:center!important}
 html.mob .pie-news input{flex:none!important;width:260px!important;margin-right:-104px!important;transform:scale(.6);transform-origin:0 50%}
 html.mob .pie-btn{transform:scale(.7);transform-origin:50% 50%;margin:0 -12px}
 html.mob .pie-btn:hover{transform:scale(.7)}
+/* al estirar la página hacia abajo (rebote de iPhone) y detrás de la barra de Safari se ve negro, no claro */
+html.mob{background:#1b1b1b}
+html.mob body{background:#f7f7f7;min-height:100%}

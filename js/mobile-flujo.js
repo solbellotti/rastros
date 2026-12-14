@@ -309,3 +309,27 @@
     luces.addEventListener('touchend', function (e) { if (!e.touches.length) g = null; }, { passive: true });
   }
 })();
+
+/* pie: en el celu el negro llega hasta abajo de la pantalla (sin franja clara debajo) */
+(function () {
+  if (!document.documentElement.classList.contains('mob')) return;
+  var pie = document.getElementById('pie'); if (!pie) return;
+  var base = null;
+  function pegar() {
+    pie.style.paddingBottom = '';
+    if (base == null) base = parseFloat(getComputedStyle(pie).paddingBottom) || 0;
+    var r = pie.getBoundingClientRect(), fin = r.bottom + window.scrollY;
+    var alto = Math.max(document.documentElement.scrollHeight, fin);
+    var falta = window.innerHeight - fin;
+    if (falta <= 1 || alto > fin + 1 && falta <= 0) return;
+    // cuánto crece el pie en pantalla por cada px de relleno (el pie está escalado)
+    pie.style.paddingBottom = (base + 100) + 'px';
+    var k = (pie.getBoundingClientRect().height - r.height) / 100 || 1;
+    pie.style.paddingBottom = (base + falta / k) + 'px';
+  }
+  function luego() { setTimeout(pegar, 60); setTimeout(pegar, 600); }
+  document.addEventListener('ruta', luego);
+  window.addEventListener('resize', luego);
+  window.addEventListener('load', luego);
+  luego();
+})();
