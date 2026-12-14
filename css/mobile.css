@@ -504,3 +504,19 @@ html.mob .m-ficha .m-t{margin-left:auto!important;margin-right:auto!important}
 html.mob .m-testi,html.mob .m-testis-t{text-align:center!important}
 html.mob .m-seg{width:86%;max-width:360px}
 html.mob .m-ficha,html.mob .m-ficha > .ft,html.mob .m-ficha .m-t,html.mob .m-ficha .m-t *,html.mob .m-ficha .ft span{text-align:center!important}
+
+/* ===== v8 pie del celu: lema centrado, redes y contacto chicos y centrados ===== */
+html.mob .pie{grid-template-columns:1fr 1fr;justify-content:center;justify-items:center;text-align:center;padding:16px 18px 14px;gap:0 10px}
+html.mob .pie-lema{grid-column:1/-1;font-size:12.5px;line-height:1.25;text-align:center;margin:0 0 12px!important;letter-spacing:.01em}
+html.mob .pie-col{align-items:center;text-align:center;gap:2px}
+html.mob .pie-lab{font-size:7px!important;line-height:9px!important;letter-spacing:.12em;opacity:.55}
+html.mob .pie-dato{font-size:8.5px!important;line-height:11px!important;justify-content:center;flex-direction:column;align-items:center;gap:1px}
+html.mob .pie-sep{display:none}
+html.mob .pie-news{grid-column:1/-1;justify-content:center;width:100%;margin-top:12px;padding-top:10px;border-top:1px solid rgba(247,247,247,.15)}
+html.mob .pie-nl{font-size:8.5px!important;max-width:none;text-align:left}
+html.mob .pie-news input{width:130%;margin-right:-52%;flex:0 1 170px}
+html.mob .pie-news{flex-wrap:wrap;row-gap:6px;column-gap:6px}
+html.mob .pie-nl{flex:0 0 100%;text-align:center!important}
+html.mob .pie-news input{flex:none!important;width:260px!important;margin-right:-104px!important;transform:scale(.6);transform-origin:0 50%}
+html.mob .pie-btn{transform:scale(.7);transform-origin:50% 50%;margin:0 -12px}
+html.mob .pie-btn:hover{transform:scale(.7)}
