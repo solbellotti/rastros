@@ -315,7 +315,14 @@
   if (!document.documentElement.classList.contains('mob')) return;
   var pie = document.getElementById('pie'); if (!pie) return;
   var base = null;
+  function marcar() {
+    // lo claro de la página llega hasta donde empieza el pie; de ahí para abajo, todo negro
+    var y = pie.getBoundingClientRect().top + window.scrollY - document.body.getBoundingClientRect().top - window.scrollY;
+    document.body.style.setProperty('--pie-top', Math.max(0, Math.round(y)) + 'px');
+    document.body.style.setProperty('--pagina', document.body.style.backgroundColor || '#f7f7f7');
+  }
   function pegar() {
+    marcar();
     pie.style.paddingBottom = '';
     if (base == null) base = parseFloat(getComputedStyle(pie).paddingBottom) || 0;
     var r = pie.getBoundingClientRect(), fin = r.bottom + window.scrollY;
@@ -332,4 +339,5 @@
   window.addEventListener('resize', luego);
   window.addEventListener('load', luego);
   luego();
+  if (window.ResizeObserver) new ResizeObserver(function () { marcar(); }).observe(document.body);
 })();

@@ -523,3 +523,6 @@ html.mob .pie-btn:hover{transform:scale(.7)}
 /* al estirar la página hacia abajo (rebote de iPhone) y detrás de la barra de Safari se ve negro, no claro */
 html.mob{background:#1b1b1b}
 html.mob body{background:#f7f7f7;min-height:100%}
+/* debajo del pie (detrás de la barra de Safari y al rebotar) todo es negro */
+html.mob,html.mob body{background-color:#1b1b1b!important}
+html.mob body{background-image:linear-gradient(var(--pagina,#f7f7f7),var(--pagina,#f7f7f7))!important;background-repeat:no-repeat!important;background-position:0 0!important;background-size:100% var(--pie-top,100%)!important;min-height:0}
