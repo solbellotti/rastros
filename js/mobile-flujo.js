@@ -40,53 +40,102 @@
     ft.classList.add('m-t');
     if (base * k >= 40) ft.classList.add('m-t-gr');
   }
-  function fotoMovil(ff, ancho) {
-    var W = px(ff.style.width), H = px(ff.style.height);
-    var w = W >= 300 ? ancho : Math.min(ancho, Math.round(W * 1.35));
-    var sc = Math.min(w / W, 440 / H);  // las fotos muy altas no ocupan toda la pantalla
-    w = Math.round(W * sc);
-    var cont = el('div', 'm-foto');
-    cont.style.width = w + 'px'; cont.style.height = (H * sc).toFixed(1) + 'px';
-    cont.appendChild(ff);
-    ff.style.transform = 'scale(' + sc.toFixed(5) + ')';
-    ff.classList.add('ya');
-    return cont;
+  function listaImg(img) {
+    return new Promise(function (ok) {
+      if (img.complete && img.naturalWidth) return ok(img);
+      img.addEventListener('load', function () { ok(img); }, { once: true });
+      img.addEventListener('error', function () { ok(null); }, { once: true });
+    });
+  }
+  // dónde hay dibujo dentro del recuadro (sin el margen del color de fondo) y cuánto ocupa
+  function medir(img, k, L, T, W, H) {
+    // filas y columnas donde la mitad o más es foto: así quedan afuera las líneas y los puntitos de adorno
+    var w = Math.max(8, Math.round(W / 2)), h = Math.max(8, Math.round(H / 2));
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var x = c.getContext('2d'); x.drawImage(img, L * k, T * k, W * k, H * k, 0, 0, w, h);
+    var d = x.getImageData(0, 0, w, h).data, fil = new Array(h).fill(0), col = new Array(w).fill(0), X, Y;
+    for (Y = 0; Y < h; Y++) for (X = 0; X < w; X++) {
+      var p = (Y * w + X) * 4;
+      if (Math.abs(d[p] - 247) + Math.abs(d[p + 1] - 247) + Math.abs(d[p + 2] - 247) > 30) { fil[Y]++; col[X]++; }
+    }
+    var y0 = -1, y1 = -1, x0 = -1, x1 = -1;
+    for (Y = 0; Y < h; Y++) if (fil[Y] >= w * 0.45) { if (y0 < 0) y0 = Y; y1 = Y; }
+    for (X = 0; X < w; X++) if (col[X] >= h * 0.45) { if (x0 < 0) x0 = X; x1 = X; }
+    var f = W / w;
+    if (y0 < 0 || x0 < 0) return { foto: false };
+    var r = { l: x0 * f, t: y0 * f, w: (x1 - x0 + 1) * f, h: (y1 - y0 + 1) * f };
+    r.foto = r.w * r.h >= W * H * 0.3;
+    return r;
+  }
+  // la foto se dibuja una sola vez en un lienzo del tamaño justo (así el scroll no se traba)
+  function lienzo(img, k, L, T, W, H, ancho) {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var c = document.createElement('canvas'); c.className = 'm-lienzo';
+    c.width = Math.round(ancho * dpr); c.height = Math.round(ancho * H / W * dpr);
+    c.getContext('2d').drawImage(img, L * k, T * k, W * k, H * k, 0, 0, c.width, c.height);
+    return c;
   }
   // la ficha original queda intacta (la usan las miniaturas de "Mis guardados");
-  // la columna del celu se arma con copias de sus textos y fotos
-  function fichar(s) {
+  // la columna del celu se arma con copias de sus textos y recortes de sus fotos
+  function fichar(s, img) {
     if (!s || s.__flujo) return;
     s.__flujo = true;
-    var img = $('.mem-img', s); if (img && !img.getAttribute('src') && img.dataset.src) img.src = img.dataset.src;
-    var src = img && (img.getAttribute('src') || img.dataset.src);
     var col = el('div', 'm-flujo m-ficha');
-    var ANCHO = Math.min(window.innerWidth || 393, 600) - 32;
-    var items = [];
+    var ANCHO = Math.min(window.innerWidth || 393, 600) / 0.9 - 32;
+    var k = img ? img.naturalWidth / 1440 : 1;
+    var textos = [], fotos = [];
     $$(':scope > .ft', s).forEach(function (ft) {
       if (ft.classList.contains('sm-t')) return;
       if (ft.textContent.replace(/\s+/g, '').length < 3) return; // comillas sueltas y adornos
-      items.push({ el: ft, t: px(ft.style.top), l: px(ft.style.left), f: 0 });
+      textos.push({ el: ft, t: px(ft.style.top), l: px(ft.style.left), f: 0 });
     });
-    $$(':scope > .ff:not(.sm)', s).forEach(function (ff) { items.push({ el: ff, t: px(ff.style.top), l: px(ff.style.left), f: 1 }); });
+    $$(':scope > .ff:not(.sm)', s).forEach(function (ff) {
+      fotos.push({ el: ff, t: px(ff.style.top), l: px(ff.style.left), W: px(ff.style.width), H: px(ff.style.height), f: 1, dentro: [] });
+    });
+    // los textos que caen dentro de un recuadro (el nombre de una cita, por ejemplo) van adentro de ese recuadro
+    textos = textos.filter(function (t) {
+      var caja = null;
+      fotos.forEach(function (f) { if (!caja && t.l >= f.l - 6 && t.l <= f.l + f.W && t.t >= f.t - 6 && t.t <= f.t + f.H) caja = f; });
+      if (caja) { caja.dentro.push(t); return false; }
+      return true;
+    });
+    var g = $(':scope > .guardar', s), ir = $(':scope > .ir-pill', s) || $(':scope > a.ir', s);
+    var gTop = g ? px(g.style.top) : null;
+    var items = textos.concat(fotos);
     items.sort(function (a, b) { return Math.abs(a.t - b.t) < 45 ? a.l - b.l : a.t - b.t; });
     s.appendChild(col);
-    var tit = null;
     items.forEach(function (it) {
-      var k = it.el.cloneNode(true);
-      if (it.f) {
-        var fi = $('.ff-i', k); if (fi && src) fi.style.backgroundImage = 'url("' + src + '")';
-        col.appendChild(fotoMovil(k, ANCHO)); return;
+      if (!it.f) { var k2 = it.el.cloneNode(true); k2.classList.remove('tw', 'fd', 'pa'); col.appendChild(k2); textoMovil(k2); return; }
+      if (!img) return;
+      var m = medir(img, k, it.l, it.t, it.W, it.H);
+      var hero = gTop != null && gTop > it.t - 20 && gTop < it.t + it.H;
+      var marco = !m.foto && it.dentro.length > 0;               // recuadro de cita con el nombre adentro
+      // recuadros que son solo una línea o un punto (adornos), sin texto adentro: en el celu no van
+      if (!m.foto && !marco && !hero) return;
+      var L = m.foto ? it.l + m.l : it.l, T = m.foto ? it.t + m.t : it.t, W = m.foto ? m.w : it.W, H = m.foto ? m.h : it.H;
+      var w = marco ? Math.min(ANCHO * 0.62, W) : (W >= 300 ? ANCHO : Math.min(ANCHO, Math.round(W * 1.3)));
+      var sc = Math.min(w / W, 440 / H); w = Math.round(W * sc);
+      var cont = el('div', 'm-foto' + (marco ? ' m-marco' : ''));
+      cont.style.width = w + 'px'; cont.style.height = Math.round(H * sc) + 'px';
+      cont.appendChild(lienzo(img, k, L, T, W, H, w));
+      if (it.dentro.length) {
+        var capa = el('div', 'm-dentro');
+        capa.style.width = W + 'px'; capa.style.height = H + 'px'; capa.style.transform = 'scale(' + sc.toFixed(4) + ')';
+        it.dentro.forEach(function (t) {
+          var c2 = t.el.cloneNode(true); c2.classList.remove('tw', 'fd', 'pa');
+          c2.style.left = (t.l - L) + 'px'; c2.style.top = (t.t - T) + 'px';
+          capa.appendChild(c2);
+        });
+        cont.appendChild(capa);
       }
-      if (k.dataset) k.classList.remove('tw', 'fd', 'pa');
-      col.appendChild(k); textoMovil(k);
-      if (!tit && (k.classList.contains('tit1') || k.classList.contains('m-t-gr'))) {
-        tit = k;
-        // guardar e "Ir" debajo del título (los mismos botones, así siguen funcionando)
-        var bt = el('div', 'm-botones');
-        var g = $(':scope > .guardar', s), ir = $(':scope > .ir-pill', s) || $(':scope > a.ir', s);
+      if (hero && (g || ir)) {
+        // guardar e "Ir" sobre la franja amarilla de la foto, como en la compu
+        var bt = el('div', 'm-botones m-sobre');
         if (g) bt.appendChild(g); if (ir) bt.appendChild(ir);
-        if (bt.children.length) col.appendChild(bt);
+        bt.style.top = Math.round(H * 53 / 318 * sc / 2) + 'px';
+        cont.appendChild(bt);
       }
+      col.appendChild(cont);
     });
     // testimonios: en la compu suben flotando; en el celu, uno debajo del otro (sin repetir)
     var vistos = {}, mfs = $$('.mem-flota .mf-in', s).filter(function (m) {
@@ -99,7 +148,6 @@
       mfs.forEach(function (m) { var c = el('div', 'm-testi'); c.style.setProperty('--mc', mc); c.innerHTML = m.innerHTML; tl.appendChild(c); });
       col.appendChild(tl);
     }
-    // "¡Sumate a nuestro archivo colectivo!" como un botón amarillo
     var sm = $(':scope > a.sumate', s);
     if (sm) { var b = sm.cloneNode(false); b.removeAttribute('style'); b.className = 'm-sumate s-med'; b.innerHTML = '¡Sumate a nuestro archivo colectivo!'; col.appendChild(b); }
     seguirAlto(s, col, 120);
@@ -107,11 +155,9 @@
   // en las fichas con fotos nuevas, se espera a que estén puestas antes de copiarlas
   function prepararFicha(s) {
     if (!s || s.__flujo) return;
-    setTimeout(function () {
-      var listo = s.__prom || Promise.resolve();
-      var t = setTimeout(function () { fichar(s); }, 4000);
-      listo.then(function () { clearTimeout(t); fichar(s); });
-    }, 150);
+    var img = $('.mem-img', s);
+    if (img && !img.getAttribute('src') && img.dataset.src) img.src = img.dataset.src;
+    (img ? listaImg(img) : Promise.resolve(null)).then(function (im) { fichar(s, im); });
   }
   function verFicha() {
     var r = (location.hash || '').replace(/^#\/?/, ''), s = r && document.getElementById('s-' + r);
@@ -225,4 +271,64 @@
   document.addEventListener('touchend', function () {
     var a = document.activeElement; if (a && a.blur && a.closest && a.closest('.luz,.pz-card')) a.blur();
   }, { passive: true });
+
+  /* ======================= MAPA: grande, centrado y para recorrer ======================= */
+  function rutaAhora() { return (location.hash || '').replace(/^#\/?/, '') || 'inicio'; }
+  function armarMapa() {
+    if (rutaAhora() !== 'mapa') return;
+    var vh = window.innerHeight, vw = root.clientWidth || window.innerWidth, z = zAct();
+    var arriba = 52, abajo = 112;                               // barra arriba; filtros abajo
+    // el dibujo del mapa ocupa más o menos de y 120 a 520 del diseño: se centra eso en el espacio libre
+    var y0 = arriba + (vh - arriba - abajo - 400 * z) / 2 - 120 * z;
+    root.style.setProperty('--mp-top', y0.toFixed(1) + 'px');
+    root.style.setProperty('--mp-ctrl', (vh - abajo + 8).toFixed(1) + 'px');
+    var vis = vw / z;                                          // ancho del diseño que entra en la pantalla
+    window.mapaVista = { L: 720 - vis / 2, R: 720 + vis / 2 };
+    if (window.mapaCentrar) window.mapaCentrar(870); else if (window.mapaRepintar) window.mapaRepintar();
+  }
+  document.addEventListener('ruta', function () { setTimeout(armarMapa, 30); });
+  window.addEventListener('resize', function () { setTimeout(armarMapa, 60); });
+  setTimeout(armarMapa, 80);
+
+  /* ======================= ARCHIVO COLECTIVO: se recorre con el dedo y se acerca con dos dedos ======================= */
+  var luces = document.getElementById('ar-luces'), sComA = document.getElementById('s-comunidad');
+  if (luces && sComA) {
+    var LS = 0.6, LX = 0, LY = 0, base = null;
+    function pintarL() { luces.style.transformOrigin = '0 0'; luces.style.transform = 'translate(' + LX.toFixed(1) + 'px,' + LY.toFixed(1) + 'px) scale(' + LS.toFixed(3) + ')'; }
+    function centrarL() {
+      var ls = $$('.luz', luces); if (!ls.length) return;
+      var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      ls.forEach(function (b) { var x = px(b.style.left), y = px(b.style.top); x0 = Math.min(x0, x); x1 = Math.max(x1, x + 37); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 37); });
+      base = { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+      LS = 0.6; LX = base.cx - base.cx * LS; LY = base.cy - base.cy * LS + 10; pintarL();
+    }
+    document.addEventListener('ruta', function () { if (rutaAhora() === 'comunidad') setTimeout(centrarL, 120); });
+    setTimeout(centrarL, 500);
+    function enDiseno(cx, cy) { var r = sComA.getBoundingClientRect(), z = zAct(); return [(cx - r.left) / z, (cy - r.top) / z]; }
+    var g = null;
+    luces.addEventListener('touchstart', function (e) {
+      var t = e.touches;
+      if (t.length === 1) g = { m: 1, p: enDiseno(t[0].clientX, t[0].clientY), lx: LX, ly: LY };
+      else if (t.length === 2) {
+        var c = enDiseno((t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
+        g = { m: 2, c: c, d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1, ls: LS, lx: LX, ly: LY };
+      }
+    }, { passive: true });
+    luces.addEventListener('touchmove', function (e) {
+      if (!g) return;
+      var t = e.touches; e.preventDefault();
+      if (g.m === 1 && t.length === 1) {
+        var p = enDiseno(t[0].clientX, t[0].clientY); LX = g.lx + p[0] - g.p[0]; LY = g.ly + p[1] - g.p[1];
+      } else if (t.length === 2) {
+        if (g.m !== 2) { g = { m: 2, c: enDiseno((t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2), d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1, ls: LS, lx: LX, ly: LY }; return; }
+        var d = Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1;
+        var ns = Math.max(0.45, Math.min(3, g.ls * d / g.d));
+        var c = enDiseno((t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
+        // el punto entre los dedos queda quieto
+        LX = c[0] - (g.c[0] - g.lx) * (ns / g.ls); LY = c[1] - (g.c[1] - g.ly) * (ns / g.ls); LS = ns;
+      }
+      pintarL();
+    }, { passive: false });
+    luces.addEventListener('touchend', function (e) { if (!e.touches.length) g = null; }, { passive: true });
+  }
 })();

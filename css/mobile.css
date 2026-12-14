@@ -420,3 +420,35 @@ html.mob #s-quienes .mq-como p.g-l{margin:0}
 html.mob #s-quienes .mq-para h3{margin:0 0 12px}
 html.mob #s-quienes .mq-para p{margin:0}
 html.mob #s-quienes .m-qs h2.mq-sistema{margin:60px 0 16px}
+
+/* ===== ajustes celular v5 ===== */
+/* fichas: fotos dibujadas una vez (scroll fluido); recuadros de cita chicos con el nombre adentro */
+html.mob .m-foto{position:relative;flex:none;max-width:100%;overflow:hidden}
+html.mob .m-lienzo{display:block;width:100%;height:100%}
+html.mob .m-marco{margin:4px 0}
+html.mob .m-dentro{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+html.mob .m-dentro > .ft{position:absolute!important;margin:0}
+html.mob .m-dentro .c{visibility:visible!important}
+html.mob .m-sobre{position:absolute;right:10px;margin:0!important;transform:translateY(-50%);gap:6px;z-index:2}
+html.mob .m-sobre > *{zoom:.85}
+/* (el menú cerrado no se puede tocar: antes el "+" del archivo caía sobre "Mapa") */
+html.mob .menu-pop:not(.open){pointer-events:none!important;visibility:hidden}
+html.mob .menu-pop:not(.open) a{pointer-events:none!important}
+
+/* mapa: más grande y centrado; los filtros abajo; se corre con el dedo */
+html.mob #s-mapa{height:calc(var(--vh) * var(--km))!important;touch-action:none}
+html.mob #s-mapa .mp-clip{top:calc(var(--mp-top, 120px) * var(--km))}
+html.mob #s-mapa .mp-zoombtns{top:calc((var(--mp-top, 120px) + 8px) / .8)!important}
+html.mob .m-ctrl{top:calc(var(--mp-ctrl, 600px) / .78);touch-action:auto}
+html.mob .m-ctrl .m-fila{justify-content:center}
+html.mob .m-ctrl .m-chips{justify-content:center}
+
+/* archivo colectivo: luces más chicas, se recorre y se acerca */
+html.mob #ar-luces{touch-action:none}
+html.mob #s-comunidad{overflow:hidden!important}
+
+/* línea de tiempo: la línea más arriba y el título de la década debajo, sin taparla */
+html.mob .lt-vista{top:150px!important}
+html.mob .lt-grande{top:700px!important}
+html.mob .lt-grande span{font-size:40px}
+html.mob .m-ficha .ft{opacity:1!important;translate:none!important}

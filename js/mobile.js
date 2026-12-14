@@ -18,7 +18,7 @@
 
   /* ---------- escala por pantalla: cuánto del ancho de 1440 se ve ---------- */
   // 402 = el ancho del iPhone: esas pantallas se dibujan a tamaño real
-  var VISIBLE = { inicio: 600, mapa: 1120, memoriales: 402, 'linea-de-tiempo': 402, comunidad: 402, perfil: 402, 'quienes-somos': 402, guardados: 402 };
+  var VISIBLE = { inicio: 600, mapa: 520, memoriales: 402, 'linea-de-tiempo': 402, comunidad: 402, perfil: 402, 'quienes-somos': 402, guardados: 402 };
   function rutaAct() {
     var r = (location.hash || '').replace(/^#\/?/, '') || 'inicio';
     var s = document.querySelector('.screen[data-route="' + r + '"]');

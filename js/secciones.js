@@ -63,6 +63,12 @@
     var s0 = 1, tAnim = null, hd = false, fotosZ = false; // s0: zoom "real" (CSS zoom, se dibuja nítido a cualquier tamaño)
     var bMas = $('#mp-zmas'), bMenos = $('#mp-zmenos'), bReset = $('#mp-zreset');
     function limitar() {
+      var M = window.mapaVista;   // celular: se ve solo una parte del ancho, así que el mapa se puede correr de costado
+      if (M) {
+        tx = Math.min(M.L - 150 * s, Math.max(M.R - 1290 * s, tx));
+        ty = s === 1 ? 0 : Math.min(450 - 90 * s, Math.max(450 - 850 * s, ty));
+        return;
+      }
       tx = Math.min(720 - 250 * s, Math.max(720 - 1200 * s, tx));
       ty = Math.min(450 - 90 * s, Math.max(450 - 850 * s, ty));
       if (s === 1) { tx = 0; ty = 0; }
@@ -137,7 +143,7 @@
     // arrastrar
     var drag = null;
     mapa.addEventListener('pointerdown', function (e) {
-      if (s === 1 || e.button !== 0) return;
+      if ((s === 1 && !window.mapaVista) || e.button !== 0) return;
       if (e.target.closest('.mp-filtro,.mp-cat,.mp-guard,.mp-card,.mp-zoombtns,.mp-info,.mp-pt,.mp-nom,.zc-pista,.zc-f,.q-btn')) return;
       if (tAnim) fijar();
       var p = local(e); drag = { x: p[0], y: p[1], tx: tx, ty: ty, mov: false };
@@ -189,6 +195,9 @@
     // en iPhone, que el pellizco haga zoom en el mapa y no en toda la página
     ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) { mapa.addEventListener(ev, function (e) { e.preventDefault(); }); });
     pintarZ(false);
+    window.mapaRepintar = function () { pintarZ(false); };
+    // celular: al entrar, el mapa arranca centrado en la zona con más memoriales
+    window.mapaCentrar = function (x) { if (k === 0) { tx = 720 - x; } pintarZ(false); };
   })();
 
   /* ---- fotos del zoom: al hacer clic se abren en un pop-up tipo carrusel ---- */
