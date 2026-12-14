@@ -464,3 +464,32 @@ html.mob .pie-news{gap:8px}
 html.mob .pie-news input{height:18px;font-size:16px;transform:scale(.6);transform-origin:0 50%;width:166%;margin-right:-66%}
 html.mob .pie-btn{transform:scale(.7);transform-origin:100% 50%}
 html.mob .pie-btn:hover{transform:scale(.7)}
+
+/* ===== ajustes celular v6 ===== */
+/* pie: un poquito más grande que la vez anterior */
+html.mob .pie{zoom:calc(var(--km) * .9);width:calc(var(--vw) / .9);margin-left:calc(var(--l0) / .9);padding:10px 14px 11px;gap:4px 14px}
+html.mob .pie-lema{font-size:11.5px}
+html.mob .pie-lab,html.mob .pie-dato{font-size:9.5px;line-height:12.5px}
+html.mob .pie-nl{font-size:9.5px;max-width:78px}
+
+/* "Territorio": la caja punteada con los cuatro lados enteros (línea más gruesa para que no desaparezca al achicar) */
+html.mob #s-inicio .cat.dash{border:2px dashed #000}
+html.mob #s-mapa .mp-cat.dash{border:1.6px dashed #000}
+
+/* archivo colectivo: las nubes de categorías más abajo, despegadas de la franja amarilla */
+html.mob .ar-filtros,html.mob #s-comunidad .ar-filtros{top:132px}
+html.mob #ar-luces{transform:none!important;will-change:auto}
+html.mob #ar-luces .luz{will-change:auto}
+
+/* formulario "Sumá tu aporte": como en la compu, la foto arriba y los campos abajo, sin encimarse */
+html.mob .ar-form{zoom:var(--km)!important;width:var(--vw)!important;height:var(--vh)!important;overflow-y:auto}
+html.mob .ar-form .fm{position:relative!important;left:auto!important;top:auto!important;width:calc(100% - 24px)!important;height:auto!important;margin:16px auto 40px!important;transform:none!important}
+html.mob .ar-form .fm-foto{position:relative!important;left:0!important;top:0!important;width:100%!important;height:170px!important}
+html.mob .ar-form .fm-btn{left:50%!important;top:30px!important;margin-left:-28px!important}
+html.mob .ar-form .fm-l1{left:0!important;top:98px!important;width:100%!important;font-size:14px}
+html.mob .ar-form .fm-l2{left:0!important;top:122px!important;width:100%!important;padding:0 20px;box-sizing:border-box}
+html.mob .ar-form .fm-der{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;padding:22px 18px 24px;display:flex;flex-direction:column;gap:14px}
+html.mob .ar-form .fm-der > *{position:relative!important;left:auto!important;top:auto!important;width:auto!important;max-width:100%}
+html.mob .ar-form .fm-der > .fm-x{position:absolute!important;right:14px!important;top:18px!important;left:auto!important;width:28px!important}
+html.mob .ar-form .fm-foto{display:block!important}
+html.mob .ar-form .fm{margin-top:62px!important}

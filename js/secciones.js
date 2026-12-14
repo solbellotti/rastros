@@ -76,6 +76,11 @@
     function fijar() { // deja el mapa dibujado con zoom real, sin escalas de transform
       clearTimeout(tAnim); tAnim = null;
       zw.classList.remove('anim');
+      if (window.mapaVista) { // celular: solo escala por transform (el zoom real gasta demasiada memoria en el iPhone)
+        zin.style.zoom = 1; s0 = 1;
+        zw.style.transform = 'translate(' + Math.round(tx) + 'px,' + Math.round(ty) + 'px) scale(' + s + ')';
+        return;
+      }
       zin.style.zoom = s; s0 = s;
       zw.style.transform = 'translate(' + Math.round(tx) + 'px,' + Math.round(ty) + 'px)';
       $$('#mpblur feGaussianBlur', mapa).forEach(function (g) { g.setAttribute('stdDeviation', (1.526 / Math.pow(s, 0.9)).toFixed(3)); });
@@ -87,10 +92,10 @@
       mapa.style.setProperty('--zf', Math.max(1, 1 + 0.15 * Math.log2(s / 2.25)).toFixed(3));
       mapa.classList.toggle('zoom', s > 1);
       mapa.classList.toggle('zoom-cerca', s >= 2.2);
-      if (s > 1 && !hd) { hd = true; var gl = $('.mp-glow img', mapa); var im = new Image(); im.onload = function () { gl.src = im.src; }; im.src = 'assets/img/mapa/glow-hd.webp'; }
+      if (s > 1 && !hd && !window.mapaVista) { hd = true; var gl = $('.mp-glow img', mapa); var im = new Image(); im.onload = function () { gl.src = im.src; }; im.src = 'assets/img/mapa/glow-hd.webp'; }
       if (s >= 1.5 && !fotosZ) { fotosZ = true; $$('.zc-f', mapa).forEach(function (f) { f.src = f.dataset.src; }); }
       mapa.classList.toggle('zoom-max', s >= 3.2);
-      bMas.disabled = k === PASOS.length - 1; bMenos.disabled = k === 0; bReset.hidden = k === 0;
+      bMas.disabled = k === (window.mapaVista ? 3 : PASOS.length - 1); bMenos.disabled = k === 0; bReset.hidden = k === 0;
       if (!anim) { fijar(); return; }
       // transición suave (escala por transform); al terminar se redibuja nítido con zoom real
       zw.classList.add('anim');
@@ -99,7 +104,7 @@
     }
     function zoomA(nk, px, py) {
       if (tAnim) fijar();
-      nk = Math.max(0, Math.min(PASOS.length - 1, nk));
+      nk = Math.max(0, Math.min(window.mapaVista ? 3 : PASOS.length - 1, nk));
       var s2 = PASOS[nk];
       if (px == null) { if (k === 0) { px = 790; py = 470; } else { px = 720; py = 450; } }
       tx = px - (px - tx) * (s2 / s); ty = py - (py - ty) * (s2 / s);
@@ -176,7 +181,7 @@
       if (!pz || e.touches.length !== 2) return;
       e.preventDefault();
       var c = centroDedos(e.touches);
-      var s2 = Math.max(1, Math.min(PASOS[PASOS.length - 1], pz.s * c[2] / pz.d));
+      var s2 = Math.max(1, Math.min(PASOS[window.mapaVista ? 3 : PASOS.length - 1], pz.s * c[2] / pz.d));
       tx = c[0] - (pz.x - pz.tx) * (s2 / pz.s); ty = c[1] - (pz.y - pz.ty) * (s2 / pz.s); s = s2;
       limitar();
       mapa.classList.toggle('zoom', s > 1);

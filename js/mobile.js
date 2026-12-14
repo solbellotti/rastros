@@ -16,9 +16,20 @@
   if (!eraMob) return;
   root.classList.add('mob');
 
+  /* ---------- fichas: en el celu se usa una versión más liviana de la imagen de fondo ---------- */
+  // (las originales miden casi 3000 × 10000 px y el iPhone se queda sin memoria al abrirlas)
+  $$('.mem-img').forEach(function (im) {
+    if (im.dataset.src) im.dataset.src = im.dataset.src.replace('/img/mem/', '/img/mem-m/');
+    var s0 = im.getAttribute('src'); if (s0 && s0.indexOf('/img/mem/') >= 0) im.setAttribute('src', s0.replace('/img/mem/', '/img/mem-m/'));
+  });
+  $$('.ff-i,.ln-im').forEach(function (n) {
+    if (n.style && n.style.backgroundImage) n.style.backgroundImage = n.style.backgroundImage.replace('/img/mem/', '/img/mem-m/');
+    var h = n.getAttribute && n.getAttribute('href'); if (h && h.indexOf('/img/mem/') >= 0) n.setAttribute('href', h.replace('/img/mem/', '/img/mem-m/'));
+  });
+
   /* ---------- escala por pantalla: cuánto del ancho de 1440 se ve ---------- */
   // 402 = el ancho del iPhone: esas pantallas se dibujan a tamaño real
-  var VISIBLE = { inicio: 600, mapa: 520, memoriales: 402, 'linea-de-tiempo': 402, comunidad: 402, perfil: 402, 'quienes-somos': 402, guardados: 402 };
+  var VISIBLE = { inicio: 600, mapa: 470, memoriales: 402, 'linea-de-tiempo': 402, comunidad: 402, perfil: 402, 'quienes-somos': 402, guardados: 402 };
   function rutaAct() {
     var r = (location.hash || '').replace(/^#\/?/, '') || 'inicio';
     var s = document.querySelector('.screen[data-route="' + r + '"]');

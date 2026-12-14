@@ -92,6 +92,9 @@
     $$(':scope > .ff:not(.sm)', s).forEach(function (ff) {
       fotos.push({ el: ff, t: px(ff.style.top), l: px(ff.style.left), W: px(ff.style.width), H: px(ff.style.height), f: 1, dentro: [] });
     });
+    // fotos que en la compu están dibujadas en el fondo, sin recuadro propio
+    var EXTRA = { 'parque-de-la-memoria': [[268, 1756, 444, 288]] };
+    (EXTRA[(s.id || '').replace(/^s-/, '')] || []).forEach(function (r) { fotos.push({ el: null, l: r[0], t: r[1], W: r[2], H: r[3], f: 1, dentro: [] }); });
     // los textos que caen dentro de un recuadro (el nombre de una cita, por ejemplo) van adentro de ese recuadro
     textos = textos.filter(function (t) {
       var caja = null;
@@ -279,7 +282,7 @@
     var vh = window.innerHeight, vw = root.clientWidth || window.innerWidth, z = zAct();
     var arriba = 52, abajo = 112;                               // barra arriba; filtros abajo
     // el dibujo del mapa ocupa más o menos de y 120 a 520 del diseño: se centra eso en el espacio libre
-    var y0 = arriba + (vh - arriba - abajo - 400 * z) / 2 - 120 * z;
+    var y0 = arriba + Math.max(10, (vh - arriba - abajo - 400 * z) / 2 - 50) - 120 * z;
     root.style.setProperty('--mp-top', y0.toFixed(1) + 'px');
     root.style.setProperty('--mp-ctrl', (vh - abajo + 8).toFixed(1) + 'px');
     var vis = vw / z;                                          // ancho del diseño que entra en la pantalla
@@ -294,7 +297,8 @@
   var luces = document.getElementById('ar-luces'), sComA = document.getElementById('s-comunidad');
   if (luces && sComA) {
     var LS = 0.6, LX = 0, LY = 0, base = null;
-    function pintarL() { luces.style.transformOrigin = '0 0'; luces.style.transform = 'translate(' + LX.toFixed(1) + 'px,' + LY.toFixed(1) + 'px) scale(' + LS.toFixed(3) + ')'; }
+    // con zoom real (no se agranda una imagen): las luces y las palabras se redibujan nítidas
+    function pintarL() { luces.style.transform = 'none'; luces.style.zoom = LS.toFixed(3); luces.style.left = (LX / LS).toFixed(1) + 'px'; luces.style.top = (LY / LS).toFixed(1) + 'px'; }
     function centrarL() {
       var ls = $$('.luz', luces); if (!ls.length) return;
       var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
