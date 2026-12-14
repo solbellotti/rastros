@@ -76,66 +76,37 @@
     return c;
   }
   // la ficha original queda intacta (la usan las miniaturas de "Mis guardados");
-  // la columna del celu se arma con copias de sus textos y recortes de sus fotos
-  function fichar(s, img) {
+  // en el celu: una sola foto (la del principio, chica y nítida, con guardar e Ir sobre la franja) y los textos centrados
+  function fichar(s) {
     if (!s || s.__flujo) return;
     s.__flujo = true;
+    var id = (s.id || '').replace(/^s-/, '');
     var col = el('div', 'm-flujo m-ficha');
-    var ANCHO = Math.min(window.innerWidth || 393, 600) / 0.9 - 32;
-    var k = img ? img.naturalWidth / 1440 : 1;
-    var textos = [], fotos = [];
+    var g = $(':scope > .guardar', s), ir = $(':scope > .ir-pill', s) || $(':scope > a.ir', s);
+    var gTop = g ? px(g.style.top) : null, heroT = null, heroL = 0;
+    $$(':scope > .ff:not(.sm)', s).forEach(function (ff) {
+      var t = px(ff.style.top), h = px(ff.style.height);
+      if (heroT == null && gTop != null && gTop > t - 20 && gTop < t + h) { heroT = t; heroL = px(ff.style.left); }
+    });
+    var items = [];
     $$(':scope > .ft', s).forEach(function (ft) {
       if (ft.classList.contains('sm-t')) return;
       if (ft.textContent.replace(/\s+/g, '').length < 3) return; // comillas sueltas y adornos
-      textos.push({ el: ft, t: px(ft.style.top), l: px(ft.style.left), f: 0 });
+      items.push({ el: ft, t: px(ft.style.top), l: px(ft.style.left) });
     });
-    $$(':scope > .ff:not(.sm)', s).forEach(function (ff) {
-      fotos.push({ el: ff, t: px(ff.style.top), l: px(ff.style.left), W: px(ff.style.width), H: px(ff.style.height), f: 1, dentro: [] });
-    });
-    // fotos que en la compu están dibujadas en el fondo, sin recuadro propio
-    var EXTRA = { 'parque-de-la-memoria': [[268, 1756, 444, 288]] };
-    (EXTRA[(s.id || '').replace(/^s-/, '')] || []).forEach(function (r) { fotos.push({ el: null, l: r[0], t: r[1], W: r[2], H: r[3], f: 1, dentro: [] }); });
-    // los textos que caen dentro de un recuadro (el nombre de una cita, por ejemplo) van adentro de ese recuadro
-    textos = textos.filter(function (t) {
-      var caja = null;
-      fotos.forEach(function (f) { if (!caja && t.l >= f.l - 6 && t.l <= f.l + f.W && t.t >= f.t - 6 && t.t <= f.t + f.H) caja = f; });
-      if (caja) { caja.dentro.push(t); return false; }
-      return true;
-    });
-    var g = $(':scope > .guardar', s), ir = $(':scope > .ir-pill', s) || $(':scope > a.ir', s);
-    var gTop = g ? px(g.style.top) : null;
-    var items = textos.concat(fotos);
+    if (heroT != null) items.push({ hero: 1, t: heroT, l: heroL });
     items.sort(function (a, b) { return Math.abs(a.t - b.t) < 45 ? a.l - b.l : a.t - b.t; });
     s.appendChild(col);
     items.forEach(function (it) {
-      if (!it.f) { var k2 = it.el.cloneNode(true); k2.classList.remove('tw', 'fd', 'pa'); col.appendChild(k2); textoMovil(k2); return; }
-      if (!img) return;
-      var m = medir(img, k, it.l, it.t, it.W, it.H);
-      var hero = gTop != null && gTop > it.t - 20 && gTop < it.t + it.H;
-      var marco = !m.foto && it.dentro.length > 0;               // recuadro de cita con el nombre adentro
-      // recuadros que son solo una línea o un punto (adornos), sin texto adentro: en el celu no van
-      if (!m.foto && !marco && !hero) return;
-      var L = m.foto ? it.l + m.l : it.l, T = m.foto ? it.t + m.t : it.t, W = m.foto ? m.w : it.W, H = m.foto ? m.h : it.H;
-      var w = marco ? Math.min(ANCHO * 0.62, W) : (W >= 300 ? ANCHO : Math.min(ANCHO, Math.round(W * 1.3)));
-      var sc = Math.min(w / W, 440 / H); w = Math.round(W * sc);
-      var cont = el('div', 'm-foto' + (marco ? ' m-marco' : ''));
-      cont.style.width = w + 'px'; cont.style.height = Math.round(H * sc) + 'px';
-      cont.appendChild(lienzo(img, k, L, T, W, H, w));
-      if (it.dentro.length) {
-        var capa = el('div', 'm-dentro');
-        capa.style.width = W + 'px'; capa.style.height = H + 'px'; capa.style.transform = 'scale(' + sc.toFixed(4) + ')';
-        it.dentro.forEach(function (t) {
-          var c2 = t.el.cloneNode(true); c2.classList.remove('tw', 'fd', 'pa');
-          c2.style.left = (t.l - L) + 'px'; c2.style.top = (t.t - T) + 'px';
-          capa.appendChild(c2);
-        });
-        cont.appendChild(capa);
-      }
-      if (hero && (g || ir)) {
-        // guardar e "Ir" sobre la franja amarilla de la foto, como en la compu
+      if (!it.hero) { var k2 = it.el.cloneNode(true); k2.classList.remove('tw', 'fd', 'pa'); col.appendChild(k2); textoMovil(k2); return; }
+      var cont = el('div', 'm-hero');
+      var im = document.createElement('img'); im.alt = ''; im.decoding = 'async';
+      im.src = 'assets/img/mem-hero/' + id + '.webp';
+      cont.appendChild(im);
+      if (g || ir) {
+        // guardar e "Ir" adentro de la franja amarilla (arriba de la foto, 53/318 del alto), a la derecha
         var bt = el('div', 'm-botones m-sobre');
         if (g) bt.appendChild(g); if (ir) bt.appendChild(ir);
-        bt.style.top = Math.round(H * 53 / 318 * sc / 2) + 'px';
         cont.appendChild(bt);
       }
       col.appendChild(cont);
@@ -155,13 +126,7 @@
     if (sm) { var b = sm.cloneNode(false); b.removeAttribute('style'); b.className = 'm-sumate s-med'; b.innerHTML = '¡Sumate a nuestro archivo colectivo!'; col.appendChild(b); }
     seguirAlto(s, col, 120);
   }
-  // en las fichas con fotos nuevas, se espera a que estén puestas antes de copiarlas
-  function prepararFicha(s) {
-    if (!s || s.__flujo) return;
-    var img = $('.mem-img', s);
-    if (img && !img.getAttribute('src') && img.dataset.src) img.src = img.dataset.src;
-    (img ? listaImg(img) : Promise.resolve(null)).then(function (im) { fichar(s, im); });
-  }
+  function prepararFicha(s) { fichar(s); }
   function verFicha() {
     var r = (location.hash || '').replace(/^#\/?/, ''), s = r && document.getElementById('s-' + r);
     if (s && s.classList.contains('mem')) prepararFicha(s);

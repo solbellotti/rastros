@@ -493,3 +493,12 @@ html.mob .ar-form .fm-der > *{position:relative!important;left:auto!important;to
 html.mob .ar-form .fm-der > .fm-x{position:absolute!important;right:14px!important;top:18px!important;left:auto!important;width:28px!important}
 html.mob .ar-form .fm-foto{display:block!important}
 html.mob .ar-form .fm{margin-top:62px!important}
+
+/* ===== v7 fichas del celu: una sola foto chica y nítida, textos y citas centrados ===== */
+html.mob .m-hero{position:relative;flex:none;width:62%;max-width:260px;line-height:0}
+html.mob .m-hero > img{display:block;width:100%;height:auto}
+html.mob .m-hero .m-sobre{position:absolute;right:3.5%;top:8.33%;transform:translateY(-50%);display:flex;gap:4px;align-items:center;margin:0!important;z-index:2}
+html.mob .m-hero .m-sobre > *{zoom:.62}
+html.mob .m-ficha > .ft,html.mob .m-ficha .m-t,html.mob .m-ficha .m-t *{text-align:center!important}
+html.mob .m-ficha .m-t{margin-left:auto!important;margin-right:auto!important}
+html.mob .m-testi,html.mob .m-testis-t{text-align:center!important}
