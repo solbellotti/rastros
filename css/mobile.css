@@ -452,3 +452,15 @@ html.mob .lt-vista{top:150px!important}
 html.mob .lt-grande{top:700px!important}
 html.mob .lt-grande span{font-size:40px}
 html.mob .m-ficha .ft{opacity:1!important;translate:none!important}
+
+/* ===== pie (barra negra de abajo) en el celu: mucho más finito ===== */
+html.mob .pie{zoom:calc(var(--km) * .8);width:calc(var(--vw) / .8);margin-left:calc(var(--l0) / .8);padding:8px 14px 9px;gap:3px 14px}
+html.mob .pie-lema{font-size:10.5px;line-height:1.15}
+html.mob .pie-lab,html.mob .pie-dato{font-size:8.5px;line-height:11px}
+html.mob .pie-col{gap:0}
+html.mob .pie-sep{height:9px;margin:0 5px}
+html.mob .pie-nl{font-size:8.5px;line-height:1.1;max-width:70px}
+html.mob .pie-news{gap:8px}
+html.mob .pie-news input{height:18px;font-size:16px;transform:scale(.6);transform-origin:0 50%;width:166%;margin-right:-66%}
+html.mob .pie-btn{transform:scale(.7);transform-origin:100% 50%}
+html.mob .pie-btn:hover{transform:scale(.7)}
