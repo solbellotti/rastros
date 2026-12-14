@@ -502,3 +502,5 @@ html.mob .m-hero .m-sobre > *{zoom:.62}
 html.mob .m-ficha > .ft,html.mob .m-ficha .m-t,html.mob .m-ficha .m-t *{text-align:center!important}
 html.mob .m-ficha .m-t{margin-left:auto!important;margin-right:auto!important}
 html.mob .m-testi,html.mob .m-testis-t{text-align:center!important}
+html.mob .m-seg{width:86%;max-width:360px}
+html.mob .m-ficha,html.mob .m-ficha > .ft,html.mob .m-ficha .m-t,html.mob .m-ficha .m-t *,html.mob .m-ficha .ft span{text-align:center!important}

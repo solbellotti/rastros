@@ -95,9 +95,17 @@
       items.push({ el: ft, t: px(ft.style.top), l: px(ft.style.left) });
     });
     if (heroT != null) items.push({ hero: 1, t: heroT, l: heroL });
+    // una segunda foto, nítida (las demás no van en el celu)
+    var SEG = {"santuario-cromanon":[30,738,1.7188],"plaza-rabino-marshall-meyer":[34,882,1.7268],"plazoleta-lucila-yaconis":[38,786,1.5714],"museo-sitio-de-memoria-esma":[30,818,1.7296],"parque-de-la-memoria":[268,1756,1.5417],"cenotafio-malvinas":[30,790,1.7378],"plaza-embajada-de-israel":[30,790,1.7296],"plaza-amia":[30,710,1.735],"mural-hospital-de-clinicas":[30,810,1.7405],"estacion-pasteur-amia":[22,790,1.7433],"mural-52-corazones":[30,746,1.7544],"el-atletico":[30,750,1.5988],"automotores-orletti":[30,798,1.6012],"el-olimpo":[306,762,0.8622],"esquina-charly-garcia":[30,842,1.7323],"fundacion-borges":[30,766,1.7323],"museo-de-la-inmigracion":[30,822,1.7268],"luca-prodan":[30,790,1.8771],"paseo-de-la-diversidad":[30,782,1.7268],"casa-museo-quinquela-martin":[30,814,1.746],"casa-papa-francisco":[30,838,1.7405],"plaza-de-la-shoa":[30,754,1.9366],"memorial-atentado-amia":[30,746,1.7405],"estacion-once":[30,782,1.7188],"casa-victoria-ocampo":[30,782,1.735],"estacion-carlos-jauregui":[30,782,1.7323],"museo-casa-gardel":[34,786,1.6975],"mural-clics-modernos":[30,782,1.5873],"casa-federico-moura":[398,798,0.7097],"la-casa-de-d10s":[30,678,1.735]};
+    if (SEG[id]) items.push({ seg: 1, t: SEG[id][1], l: SEG[id][0], r: SEG[id][2] });
     items.sort(function (a, b) { return Math.abs(a.t - b.t) < 45 ? a.l - b.l : a.t - b.t; });
     s.appendChild(col);
     items.forEach(function (it) {
+      if (it.seg) {
+        var c2 = el('div', 'm-hero m-seg'), i2 = document.createElement('img');
+        i2.alt = ''; i2.decoding = 'async'; i2.loading = 'lazy'; i2.style.aspectRatio = it.r; i2.src = 'assets/img/mem-foto/' + id + '.webp';
+        c2.appendChild(i2); col.appendChild(c2); return;
+      }
       if (!it.hero) { var k2 = it.el.cloneNode(true); k2.classList.remove('tw', 'fd', 'pa'); col.appendChild(k2); textoMovil(k2); return; }
       var cont = el('div', 'm-hero');
       var im = document.createElement('img'); im.alt = ''; im.decoding = 'async';
